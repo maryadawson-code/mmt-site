@@ -122,13 +122,14 @@ describe("labels + content", () => {
   });
 });
 
-// Q1 FY27 campaign (2026-12-03): 30 text posts, all approved, Tue/Wed/Thu from
-// 2026-12-08 to 2027-02-18. Tuesday posts keep every URL out of the body and
+// Q1 FY27 campaign (2026-12-03): 30 text posts, all approved, Mon/Wed/Thu from
+// 2026-12-07 to 2027-02-18, never on a Tuesday or a Friday (issue days, Mary's
+// instruction 2026-12-03). Monday posts keep every URL out of the body and
 // carry the link in first_comment; Wednesday and Thursday posts carry the UTM
 // link in the body so the path to /pricing never depends on a human comment.
 describe("Q1 FY27 campaign", () => {
   const q1 = posts.filter((p) => p.campaign === "q1-fy27");
-  const dow = (d) => new Date(d + "T12:00:00Z").getUTCDay(); // 2 = Tue
+  const dow = (d) => new Date(d + "T12:00:00Z").getUTCDay(); // 1 = Mon
   it("is 30 approved text posts the autopilot can publish without a human", () => {
     expect(q1.length).toBe(30);
     for (const p of q1) {
@@ -138,18 +139,18 @@ describe("Q1 FY27 campaign", () => {
       expect(p.link_in_body, p.id).toBe(true);
     }
   });
-  it("runs Tue/Wed/Thu from 2026-12-08 to 2027-02-18 and never collides with another campaign", () => {
+  it("runs Mon/Wed/Thu from 2026-12-07 to 2027-02-18, never on an issue day, and never collides with another campaign", () => {
     const dates = q1.map((p) => p.publish_date).sort();
-    expect(dates[0]).toBe("2026-12-08");
+    expect(dates[0]).toBe("2026-12-07");
     expect(dates[dates.length - 1]).toBe("2027-02-18");
-    for (const d of dates) expect([2, 3, 4], d).toContain(dow(d));
+    for (const d of dates) expect([1, 3, 4], d).toContain(dow(d)); // Tue (2) and Fri (5) are issue days
     const others = new Set(posts.filter((p) => p.campaign !== "q1-fy27").map((p) => p.publish_date));
     expect(dates.filter((d) => others.has(d))).toEqual([]);
   });
-  it("Tuesday posts carry no URL in the body and a first_comment link; the rest carry the campaign UTM link", () => {
+  it("Monday posts carry no URL in the body and a first_comment link; the rest carry the campaign UTM link", () => {
     const utm = /utm_source=linkedin&utm_medium=social&utm_campaign=q1-fy27&utm_content=/;
     for (const p of q1) {
-      if (dow(p.publish_date) === 2) {
+      if (dow(p.publish_date) === 1) {
         expect(p.body, p.id).not.toMatch(/https?:\/\//);
         expect(p.first_comment, p.id).toMatch(utm);
         expect(p.link_target, p.id).toBe(null);
