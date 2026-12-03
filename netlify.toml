@@ -453,12 +453,13 @@
 [functions."premium-trial-expire"]
   schedule = "0 13 * * *"
 
-# linkedin-autopost — publishes the FY-End LinkedIn campaign (24 text posts)
-# to Mary's personal profile via PostPeer, one per day at 13:30 UTC (09:30 ET
-# during the EDT campaign window). GATED OFF by default: no-ops unless
-# LINKEDIN_AUTOPOST_ENABLED="true" AND POSTPEER_API_KEY + _ACCOUNT_ID are set.
-# Text-only (8 asset posts are skipped with an alert). Idempotent; fail-safe.
-# See CLAUDE.md sprint 2026-07-01.
+# linkedin-autopost — publishes whatever data/linkedin-campaign/posts.json
+# has approved for today (FY-End 2026, Ask MMT 2026 (paused), Q1 FY27 from
+# 2026-12-08 to 2027-02-18) to Mary's personal profile via PostPeer, one per
+# day at 13:30 UTC (09:30 ET in summer, 08:30 ET in winter). GATED OFF by
+# default: no-ops unless LINKEDIN_AUTOPOST_ENABLED="true" AND POSTPEER_API_KEY
+# + _ACCOUNT_ID are set. Text-only (asset posts are skipped with an alert).
+# Idempotent; fail-safe. See sprints 2026-07-01 and 2026-12-03.
 [functions."linkedin-autopost"]
   schedule = "30 13 * * *"
 
