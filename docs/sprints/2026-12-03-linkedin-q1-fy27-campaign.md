@@ -34,12 +34,14 @@ build the best campaign possible and then schedule it."
 ## What shipped
 
 - `data/linkedin-campaign/posts.json`: campaign `q1-fy27`, posts
-  `q1fy27-001..030`, 2026-12-08 to 2027-02-18, Tuesday/Wednesday/Thursday with
-  one post on each holiday week (12-22, 12-29, 12-30). All thirty are
+  `q1fy27-001..030`, 2026-12-07 to 2027-02-18, Monday/Wednesday/Thursday with
+  one post on each holiday week (12-21, 12-28, 12-30). Never a Tuesday or a
+  Friday: those are issue days, and Mary asked (2026-12-03, after the first
+  merge) that posts go out only on days without an article. All thirty are
   `format:text`, `approved:true`, so the autopilot publishes every one with no
   human step. `publish_time` is 08:30, which is what 13:30 UTC is in Eastern
   Standard Time.
-- Weekly shape: Tuesday is a story from a recent issue with no URL in the body
+- Weekly shape: Monday is a story from a recent issue with no URL in the body
   and a question at the end (reach); the link sits in `first_comment`, which
   the publish alert emails Mary to paste. Wednesday is a dated capture tactic
   and Thursday is a conversion post; both carry the UTM link in the body so the
@@ -57,8 +59,8 @@ build the best campaign possible and then schedule it."
   Founding-rate copy appears once, conditionally, because the live count is
   Stripe's.
 - `tests/unit/linkedin-campaign.test.js`: a Q1 FY27 block that fails if a
-  post is not text or not approved, if a date is not Tue/Wed/Thu or collides
-  with another campaign, if a Tuesday body carries a URL or a non-Tuesday body
+  post is not text or not approved, if a date is not Mon/Wed/Thu or collides
+  with another campaign, if a Monday body carries a URL or a non-Monday body
   lacks the campaign UTM, if a slug repeats, or if the copy carries an em dash,
   an exclamation point or a banned word.
 - `netlify.toml`: the schedule block's comment now says what the cron
@@ -68,7 +70,7 @@ build the best campaign possible and then schedule it."
 
 - Nothing before the first post. The Ask MMT campaign stays paused; its three
   unapproved posts are past their dates and the pause suppresses them.
-- Paste the first comment from the Tuesday publish alert within the first hour
+- Paste the first comment from the Monday publish alert within the first hour
   for reach, and reply to comments for about ninety minutes.
 - Read Plausible on `utm_campaign=q1-fy27` after the first two weeks and tell
   the next session which `utm_content` values converted, so the second half of
