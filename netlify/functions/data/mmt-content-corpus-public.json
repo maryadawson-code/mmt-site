@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-30T22:11:23.705Z",
-  "total": 307,
+  "generated_at": "2026-12-03T22:35:42.158Z",
+  "total": 308,
   "note": "Public subset of mmt-content-corpus.json (premium=false items only, entitlement-gated fields removed). For unauthenticated endpoints. Per Sprint C 2026-05-14 and 2026-11-15.",
   "counts": {
-    "articles": 150,
+    "articles": 151,
     "contracts": 70,
     "glossary": 52,
     "idiq_vehicles": 35
@@ -2708,6 +2708,30 @@
       "premium": false
     },
     {
+      "id": "article-it-cant-all-be-hype",
+      "type": "article",
+      "title": "It Can't All Be Hype",
+      "slug": "it-cant-all-be-hype",
+      "date": "2026-12-01",
+      "description": "I spent my Thanksgiving travel delays asking whether AI in healthcare is all hype, or whether it will stop short of its promise the way telehealth did. I came away hopeful. The tools already work in five jobs, somebody has stopped waiting in each one, and the bigger future is within reach if we count it right.",
+      "tags": [
+        "AI return on investment",
+        "agentic AI",
+        "ambient AI scribes",
+        "autonomous coding",
+        "revenue cycle",
+        "contact centers",
+        "radiology AI",
+        "community care",
+        "access to care",
+        "telehealth",
+        "DHA campaign order"
+      ],
+      "url": "/newsletter/it-cant-all-be-hype/",
+      "excerpt": "It Can't All Be Hype I spent my Thanksgiving travel delays asking whether AI in healthcare is all hype, or whether it will stop short of its promise the way telehealth did. I came away hopeful. The tools already work in five jobs, somebody has stopped waiting in each one, and the bigger future is within reach if we count it right. Friends, I spent my numerous Thanksgiving travel delays in the Admirals Club last week, along with everyone else trying to get somewhere for the holiday, and I used the time to dig into the questions that have been bugging me for a few weeks now. I have been reading everything the trade press prints about AI in healthcare, and somewhere in the run of nine-figure returns I had to ask myself an honest one. Is it really all hype? I ask as someone who has always been a champion for telehealth. It was the last digital revolution in medicine, and in May 2020 McKinsey estimated that as much as $250 billion of U.S. health spending could move to virtual care. [1] Six years later, telehealth accounts for about 5.5 percent of commercial medical claim lines, and about half of it is for mental health conditions. [2] It settled a long way short of that forecast, but it stuck. By 2021 its use had leveled off at 38 times the pre-pandemic level, and it became a regular door into mental health care. [1] While I waited I was monitoring my incoming plane. It was delayed several times, and I watched its arrival time slip two or three minutes at a time. When it finally arrived it was 22 minutes behind, but at the last minute the updated arrival time changed from 10:09 to 10:07 and the status changed to \"arrived early.\" It was late, and it was the first I knew of a trickle of problems that added up to a three-and-a-half-hour delay before I took off. A plane can be late and early at once if somebody moves the time it is measured against, and that sounded a lot like the numbers I had been reading. Sitting through a delay gives you time to think about waiting, and patients do a great deal of it. They wait on hold, they wait for a bed, they wait for a result, and they wait to hear whether their care was approved. So I put my question a plainer way. Is any of this technology making the wait shorter for somebody, and can anyone prove it? Where is the real return? What could it be worth if it works? And how do we get there? The answer starts with a hospital bill in Chicago. Since March, Rush University System for Health has run software that reads each coded chart before the bill goes out and flags what was missed, and its revenue staff now review those charts a second time. Rush's chief information officer, Jeff Gautney, says the tool has found about $5 million, which comes to $3.3 million once the vendor takes its fee. A second AI tool let Rush end a $1 million outsourcing contract. [3] Next to the numbers I had been reading, $3.3 million is small. It is also the first one in weeks that I believed, because it arrives net of cost, which is rare, and it comes with a check Rush stopped writing. The bigger numbers are harder to pin down. Mount Sinai's is about $50 million, CommonSpirit Health's is north of $100 million, Beacon Health System's is $95 million and Penn Medicine's is $105 million, and each one changes when you read a line further. [4][5] In May a Mount Sinai executive told Becker's the system expected a $50 million bottom-line impact from AI this year. Its chief digital information officer, Lisa Stump, has since described the same figure as estimated benefits, a mix of new revenue, avoided costs and clinical productivity, and \"not a direct bottom-line impact.\" I admire her for it, because it takes some nerve to say that out loud about your own number. CommonSpirit's total counts robotic process automation, which is scripted software with no AI in it. Beacon's comes from its vendor and runs back to 2019, and Penn's is what the system has budgeted to get back by fiscal 2028. So it can't all be hype, and Rush is the reason I can say so, because its number answers four questions that the bigger ones trip on. Is it net of what the tool costs? Was it measured, or is it an estimate or a budget line? Who did the counting? And where did the gain land? A handful of health systems can answer them, and nearly all were doing one of five jobs: checking the bill, answering the phone, finding a bed, reading the scan, or catching the patient who is getting worse. Where the real return is Checking the bill is Rush's job. Answering the phone is Tampa General's, and I will start there because all of us have been that caller. Thirty-four percent of the people who called Tampa General's contact center used to hang up before anyone answered, after an average wait of 6.2 minutes, and every one of them was somebody who needed something from a hospital and gave up. Once the hospital put voice agents on the lines, abandonment fell to 14.9 percent, the wait dropped to 2.4 minutes, and 21 percent more appointments got scheduled, by the figures Becker's reported. [6] At Michigan Medicine the wait was for a bed. The system built a command center to manage beds and transfers, staffed it, and gave the staff AI tools. Afterward waits for a bed fell by a third, and the share of transfer requests the hospital could accept rose from 70 percent to 80, which matters because behind each transfer request is a patient another hospital is trying to move. The estimated return through 2024 is $19.5 million on a center that cost $2.1 million to build and $1.5 million a year to run, and that estimate covers the people and the software together. [7] Tampa General's own command center, opened in August 2019, was credited with $40 million in savings over its first 14 months on $13 million spent to build it. [4] Reading the scan has the best trial behind it, and its returns are the most refined of the five because radiology has been at this far longer. FDA approved the first detection software for mammograms in 1998. [8] In Sweden, a randomized trial of more than 105,000 women found that radiologists reading mammograms with AI support caught 80.5 percent of cancers, against 73.8 percent without it, and had less reading to do. [9] That is the rare result where the software made the work lighter and the care better in the same stroke. Then there is the job with lives in it. Kaiser Permanente built a program for its Northern California hospitals that watches ward patients for signs of trouble, and when it flags someone, a specially trained nurse reviews the chart and calls the rapid-response nurse on the unit. A 2020 study in the New England Journal of Medicine checked whether flagged patients were alive 30 days later, across 19 hospitals, and estimated that the program prevented three deaths for every thousand patients it covered. That comes to about 520 people a year. [10] I keep thinking about the two nurses in that chain, because the software did the watching and a person still had to pick up the phone. The same job goes wrong when the alarm is bad. Outside researchers found that the first version of Epic's sepsis model missed two of every three cases. The second version is better at picking out the sick patients, but the team that tested it across four health systems reported \"high institutional variability, low positive predictive value, and high alert burden.\" [11] In plain terms, it behaved differently from one hospital to the next and a large share of its alarms were false, and any nurse can tell you what happens to an alarm like that. So the scan and the sick patient have a randomized trial and a major journal study behind them and no dollar figure, because a life saved is hard to invoice. The bill and the bed have the dollars and the phone has the hold times, and all three rest on the health systems' own counts, which I weigh above a vendor's slide and below a journal. What all five share is the way they were built. Each is one job with a number that existed before the software arri",
+      "premium": false
+    },
+    {
       "id": "contract-community-care-network-next-gen-ccn-ng-",
       "type": "contract_intel",
       "title": "Community Care Network Next Gen (CCN NG)",
@@ -2760,7 +2784,7 @@
       "type": "contract_intel",
       "title": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "slug": "dha-data-governance-data-methods-and-strategy-ht001126ce015-",
-      "date": "2026-11-29",
+      "date": "2026-12-02",
       "description": "Update Oct 19, 2026: awarded. USASpending carries contract HT001126CE015 to Taurian Consulting 2 LLC (the Guidehouse and ReefPoint joint venture I reported in the Sep 11, 2026 brief) at $8,466,696,",
       "tags": [
         "Defense Health Agency (DHA)",
@@ -2904,7 +2928,7 @@
       "type": "contract_intel",
       "title": "VA IE&O (TISTA, task order 36C10B26F0468)",
       "slug": "va-ie-o-tista-task-order-36c10b26f0468-",
-      "date": "2026-11-29",
+      "date": "2026-12-02",
       "description": "Update Oct 5, 2026: OrangeSlices reported on Oct 2, 2026 that TISTA Science and Technology won a 5-year VA IE&O award, task order 36C10B26F0468 at about $164.1M, over 14 other",
       "tags": [
         "Department of Veterans Affairs / VA TAC",
@@ -3048,7 +3072,7 @@
       "type": "contract_intel",
       "title": "VA Health Connect / IHT 2.0",
       "slug": "va-health-connect-iht-2-0",
-      "date": "2026-11-29",
+      "date": "2026-12-02",
       "description": "Update Oct 5, 2026: OrangeSlices reports that the IHT 2.0 protest forced VHA to award sole-source bridges for continuity, including a health informatics professional and technical services bridge to SDVOSB",
       "tags": [
         "Department of Veterans Affairs / VHA",
@@ -3384,7 +3408,7 @@
       "type": "contract_intel",
       "title": "Swingtide — Market Intelligence Support",
       "slug": "swingtide-market-intelligence-support",
-      "date": "2026-11-29",
+      "date": "2026-12-02",
       "description": "Update Aug 17, 2026: Swingtide Inc awarded a 10-month DHA PEO DHMS Market Intelligence Support Services contract, HT003826CE001, $745,000, single bidder, posted January 2026. Market intelligence support, ~$745K, awarded Jan",
       "tags": [
         "Defense Health Agency",
@@ -3496,7 +3520,7 @@
       "type": "contract_intel",
       "title": "IHS Four Directions Warehouse (4DW) — Clinical Data Repository",
       "slug": "ihs-four-directions-warehouse-4dw-clinical-data-repository",
-      "date": "2026-11-29",
+      "date": "2026-12-02",
       "description": "Update Aug 17, 2026: Cherokee Nation Integrated Health, LLC won the IHS 4DW modernization contract (140D0424C0039), $36,367,134.84, PoP Sept 24, 2024 to Sept 23, 2029; ISBEE set-aside. IHS Health IT",
       "tags": [
         "Indian Health Service (IHS) / HHS",
