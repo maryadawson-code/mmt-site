@@ -510,12 +510,17 @@ describe("committed corpus", () => {
     return searchCorpus(t.corrected || q, 5, t.phrase);
   };
 
-  it("'What is VA doing with ambient scribes?' leads with the VA Ambient Scribe tracker entry and returns no zero-topic row", () => {
+  it("'What is VA doing with ambient scribes?' leads with the VA Ambient Scribe tracker entry or the capture signal on that vehicle, and returns no zero-topic row", () => {
+    // The December 2026 capture sheet carries a signal on the VA ambient
+    // scribe IDIQ itself (contract_ref to the tracker row); the recency boost
+    // lets it lead when it is on topic. The tracker entry stays in the top 2.
     const out = ask("What is VA doing with ambient scribes?");
-    expect(out[0].type).toBe("contract_intel");
-    expect(out[0].title).toMatch(/VA Ambient Scribe/);
+    const lead = out[0];
+    expect(["contract_intel", "capture_intel"]).toContain(lead.type);
+    expect(lead.title).toMatch(/ambient scribe/i);
+    expect(out.slice(0, 2).some((m) => m.type === "contract_intel" && /VA Ambient Scribe/.test(m.title))).toBe(true);
     expect(out.every((m) => m._anchor !== "")).toBe(true);
-    expect(searchCorpus("What is VA doing with ambient scribes?", 5, "ambient scribe")[0].title).toMatch(/VA Ambient Scribe/);
+    expect(searchCorpus("What is VA doing with ambient scribes?", 5, "ambient scribe")[0].title).toMatch(/ambient scribe/i);
   });
 
   it("'What did VA award for telehealth?' returns no forecast_row or budget_line", () => {

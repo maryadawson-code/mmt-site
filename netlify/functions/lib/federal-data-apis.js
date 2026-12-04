@@ -587,6 +587,12 @@ async function searchSAMOpportunities({ keyword, relaxKeyword, naics, agency, so
   // relaxed secondary call.
   if (solnum && String(solnum).trim()) {
     primaryParams.set("solnum", String(solnum).trim());
+    // A number lookup is exact, so the notice-type filter only hides
+    // records. A Commercial Solutions Opening announcement is posted as a
+    // Special Notice, which `ptype=o,r,p,k` excludes: the CSO registry
+    // check read "no SAM.gov notice ... posted in the last 364 days" for
+    // every CSO whose announcement is a special notice (2026-12-04).
+    primaryParams.delete("ptype");
   } else if (keyword && String(keyword).trim()) {
     // `title` is a real filter (substring of the notice title). The free-text
     // `q` this sent until 2026-09-30 is ignored by the v2 search (q=zzzzqqqxx

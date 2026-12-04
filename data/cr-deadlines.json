@@ -37,7 +37,7 @@
       "date": "2026-12-11",
       "label": "Continuing resolution expires",
       "headline": "The real FY27 cliff, 38 days after the midterms",
-      "fy_impact": "The CR runs out at the end of the day; a lapse would begin December 12 for anything without another source of funds. Congress passes full-year bills, another stopgap, or the government shuts down. As of 2026-10-19 no FY2027 regular appropriations bill has been enacted. The House has passed three (MilCon-VA, Agriculture, National Security-State); the Senate Appropriations Committee had reported none when the CR was signed and released none before the October recess.",
+      "fy_impact": "The CR runs out at the end of the day; a lapse would begin December 12 for anything without another source of funds. Congress passes full-year bills, another stopgap, or the government shuts down. As of 2026-10-19 no FY2027 regular appropriations bill has been enacted. The House has passed three (MilCon-VA, Agriculture, National Security-State); the Senate Appropriations Committee had reported none when the CR was signed and released none before the October recess. A 2026-12-04 check of press summaries found no enactment and no second stopgap signed, with reporting of a vote expected around December 8 and the length of the extension unsettled; congress.gov and the CRFB tracker were not reachable for that check, so it is recorded in appropriations_status.status_checks rather than as a re-verification.",
       "agencies_affected": ["VA", "DHA", "HHS", "ARPA-H", "CMS", "ONC", "GSA"],
       "capture_read": "Put this date on every FY27 capture plan. The midterms land first, so whoever controls each chamber in December holds the cards, and a change in either one raises the odds of a long fight. Congress is out until November 9, which leaves about five weeks to finish twelve bills or write another stopgap. The FY26 year opened with a 43-day shutdown, so the precedent for a bad December is recent and real. Plan for the new-start freeze to run into January and price the risk into anything whose start date you are promising a customer.",
       "source_url": "https://www.congress.gov/crs-product/R49353",
@@ -62,8 +62,25 @@
   ],
   "appropriations_status": {
     "fy26_status": "Expired 2026-09-30. Eleven of twelve bills were enacted in full-year form across three laws: Agriculture, Legislative Branch and MilCon-VA in P.L. 119-37 (signed 2025-11-12, ending a 43-day shutdown that began 2025-10-01); CJS, Energy-Water and Interior in P.L. 119-74; Defense, Labor-HHS, Financial Services, National Security-State and THUD in the Consolidated Appropriations Act, 2026 (H.R. 7148, P.L. 119-75, signed 2026-02-03). Homeland Security never got a full-year FY2026 bill and ran on P.L. 119-86.",
-    "fy27_status": "No regular appropriations bill enacted as of 2026-10-19. Funded by continuing resolution: H.R. 6500, the Continuing Appropriations and Extensions Act, 2027 (P.L. 119-103), Senate 90 to 6 on 2026-08-08, House 370 to 48 on 2026-09-01, signed 2026-09-02, covering all twelve bills from 2026-10-01 through 2026-12-11 at FY2026 rates, with a government-wide new-start prohibition in section 104.",
-    "cr_history_note": "Verified 2026-10-19. The CR is a clean 72-day extension with anomalies, not a full-year measure for any bill, so the December 11 date is a real cliff rather than a formality. An earlier House CR (H.R. 9770, passed 2026-07-21 by 220 to 205, proposing a December 4 end date) never became law; cite P.L. 119-103 and December 11, not that bill or that date. Nothing has been enacted on FY2027 since the CR."
+    "fy27_status": "No regular appropriations bill enacted as of 2026-10-19. Funded by continuing resolution: H.R. 6500, the Continuing Appropriations and Extensions Act, 2027 (P.L. 119-103), Senate 90 to 6 on 2026-08-08, House 370 to 48 on 2026-09-01, signed 2026-09-02, covering all twelve bills from 2026-10-01 through 2026-12-11 at FY2026 rates, with a government-wide new-start prohibition in section 104. Checked 2026-12-04 against press summaries (not congress.gov, which this pass could not reach): still no regular bill enacted and no second stopgap signed; reporting points to a stopgap vote around December 8 with its length unsettled.",
+    "cr_history_note": "Verified 2026-10-19. The CR is a clean 72-day extension with anomalies, not a full-year measure for any bill, so the December 11 date is a real cliff rather than a formality. An earlier House CR (H.R. 9770, passed 2026-07-21 by 220 to 205, proposing a December 4 end date) never became law; cite P.L. 119-103 and December 11, not that bill or that date. Nothing has been enacted on FY2027 since the CR.",
+    "status_checks": [
+      {
+        "date": "2026-12-04",
+        "method": "Web search result summaries only. congress.gov, the CRFB FY2027 tracker and govinfo were not reachable from the environment that ran this check, so nothing here is read from an enacted text or a bill record, and _schema.last_verified is not bumped.",
+        "finding": "No report of an enacted FY2027 regular appropriations bill or of a second continuing resolution signed into law. Reporting dated November 30 to December 3 describes a stopgap vote expected around December 8, with the length (to March, or longer) unsettled and a short-term versus full-year fight still open. The December 11 expiry of P.L. 119-103 stands.",
+        "sources": [
+          {
+            "url": "https://tldrdailynews.com/news/nation/politics/congress-races-to-pass-stopgap-funding-before-dec-11-deadline-amid-leadership-and-policy-fights-fsdetwdtxq",
+            "grade": "press summary, secondary"
+          },
+          {
+            "url": "https://wisevoter.com/world/us/2026/12/03/congress-stop-gap-funding-space-force",
+            "grade": "press summary, secondary"
+          }
+        ]
+      }
+    ]
   },
   "fy27_bills": {
     "_note": "Status of the three FY2027 bills that fund MMT's coverage agencies, as of 2026-10-19 (congress.gov bill records and the CRFB tracker). None is enacted. Stage matters: committee approval is not House passage, and House passage is not law.",
