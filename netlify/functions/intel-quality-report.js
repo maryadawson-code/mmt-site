@@ -39,18 +39,43 @@ const AUTOMATION = [
   { id: "radar_hygiene", label: "opportunity-radar-url-recheck hygiene sweep (daily 14:00 UTC)", event_type: "opportunity_radar_hygiene_sweep", source_function: "opportunity-radar-url-recheck" },
 ];
 
+// Every owner writes through lib/ops-ledger.js, which inserts the primary
+// ops_ledger row first and the legacy ops_events row best-effort. Reading
+// only the legacy table means a divergence between the two (a failed legacy
+// insert, a column the legacy table lacks) prints "never ran" for a worker
+// that ran. Read both and take the newer row (2026-12-04: the refresh showed
+// a 202 and "no start event" for six days; whether the start row sits in
+// ops_ledger alone is one of the things this now settles from the email).
+const RUN_TABLES = ["ops_ledger", "ops_events"];
+
+async function _latestIn(supabase, table, eventType, sourceFunction) {
+  try {
+    const { data } = await supabase
+      .from(table)
+      .select(table === "ops_ledger" ? "created_at, details, signature" : "created_at, details, error_signature")
+      .eq("event_type", eventType)
+      .eq("source_function", sourceFunction)
+      .order("created_at", { ascending: false })
+      .limit(1);
+    const row = (data || [])[0] || null;
+    if (!row) return null;
+    return { created_at: row.created_at, details: row.details || {}, signature: row.signature || row.error_signature || null, table };
+  } catch (e) {
+    return null;
+  }
+}
+
+async function latestRun(supabase, eventType, sourceFunction) {
+  const rows = (await Promise.all(RUN_TABLES.map((t) => _latestIn(supabase, t, eventType, sourceFunction)))).filter(Boolean);
+  if (!rows.length) return null;
+  return rows.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0];
+}
+
 async function _automationRuns(supabase) {
   const out = {};
   for (const a of AUTOMATION) {
     try {
-      const { data } = await supabase
-        .from("ops_events")
-        .select("created_at, details")
-        .eq("event_type", a.event_type)
-        .eq("source_function", a.source_function)
-        .order("created_at", { ascending: false })
-        .limit(1);
-      const row = (data || [])[0] || null;
+      const row = await latestRun(supabase, a.event_type, a.source_function);
       out[a.id] = { label: a.label, last_run: row ? row.created_at : null, details: row ? row.details || {} : null, age_hours: row ? Math.round((Date.now() - new Date(row.created_at).getTime()) / 3600000) : Infinity };
     } catch (e) {
       out[a.id] = { label: a.label, last_run: null, details: null, age_hours: Infinity, error: e.message };
@@ -70,29 +95,17 @@ function describeRun(run) {
 // the platform kill leaves none. The worker now writes a start event and a
 // refused event; the trigger's wrapper already writes <FN>_RUN_OK. Reading
 // the three together names the failure instead of the symptom.
-async function _latest(supabase, table, eventType, sourceFunction) {
-  try {
-    const { data } = await supabase
-      .from(table)
-      .select("created_at, details, signature")
-      .eq("event_type", eventType)
-      .eq("source_function", sourceFunction)
-      .order("created_at", { ascending: false })
-      .limit(1);
-    return (data || [])[0] || null;
-  } catch (e) {
-    return null;
-  }
-}
-
 async function _refreshTrace(supabase) {
   const [triggered, started, refused] = await Promise.all([
-    _latest(supabase, "ops_ledger", "CONTRACT_INTEL_REFRESH_RUN_OK", "contract_intel_refresh"),
-    _latest(supabase, "ops_events", "contract_data_refresh_started", "contract-intel-refresh"),
-    _latest(supabase, "ops_events", "contract_data_refresh_refused", "contract-intel-refresh"),
+    latestRun(supabase, "CONTRACT_INTEL_REFRESH_RUN_OK", "contract_intel_refresh"),
+    latestRun(supabase, "contract_data_refresh_started", "contract-intel-refresh"),
+    latestRun(supabase, "contract_data_refresh_refused", "contract-intel-refresh"),
   ]);
   return {
     triggered_at: triggered ? triggered.created_at : null,
+    // The trigger body carries the worker name and Netlify's request id
+    // since 2026-12-04, so the email can name the invocation to look up.
+    trigger_request_id: triggered && triggered.details ? triggered.details.request_id || null : null,
     started_at: started ? started.created_at : null,
     refused_at: refused ? refused.created_at : null,
     refused_reason: refused ? refused.signature || (refused.details && refused.details.signature) || null : null,
@@ -104,7 +117,7 @@ async function _refreshTrace(supabase) {
  * above, say what the ledger supports. Returns null when the completion is
  * recent (nothing to explain) and a plain sentence otherwise.
  */
-function diagnoseRefresh({ completed_at, triggered_at, started_at, refused_at, refused_reason }, now = Date.now()) {
+function diagnoseRefresh({ completed_at, triggered_at, trigger_request_id, started_at, refused_at, refused_reason }, now = Date.now()) {
   const age = (iso) => (iso ? (now - new Date(iso).getTime()) / 3600000 : Infinity);
   if (age(completed_at) <= 48) return null;
   const after = (a, b) => a && (!b || new Date(a).getTime() > new Date(b).getTime());
@@ -115,7 +128,8 @@ function diagnoseRefresh({ completed_at, triggered_at, started_at, refused_at, r
     return `The worker started at ${String(started_at).slice(0, 16).replace("T", " ")} UTC and never wrote its completion log: the platform killed it mid-run. Each contract is time-boxed since 2026-11-27 (lib/run-budget.js); if this line persists, the box is still too wide.`;
   }
   if (after(triggered_at, completed_at)) {
-    return `The schedule fired (trigger accepted at ${String(triggered_at).slice(0, 16).replace("T", " ")} UTC) but the worker never recorded a start: Netlify accepted the background invocation and did not run it, or the bundle predates the start event (deployed 2026-11-27). Check the function log for that invocation.`;
+    const ref = trigger_request_id ? ` (Netlify request id ${trigger_request_id})` : "";
+    return `The schedule fired (trigger accepted at ${String(triggered_at).slice(0, 16).replace("T", " ")} UTC${ref}) but the worker never recorded a start in ops_ledger or ops_events: Netlify accepted the background invocation and did not run it, or the bundle predates the start event (deployed 2026-11-27). Check the contract-intel-refresh-background function log for that invocation.`;
   }
   if (!triggered_at || age(triggered_at) > 48) {
     return "The schedule itself has not fired in 48h: check that netlify.toml still carries the contract-intel-refresh schedule and that the last deploy succeeded.";
@@ -509,6 +523,7 @@ exports._trackerListingStale = _trackerListingStale;
 exports.describeRun = describeRun;
 exports.AUTOMATION = AUTOMATION;
 exports._diagnoseRefresh = diagnoseRefresh;
+exports._latestRun = latestRun;
 
 exports.handler = async () => {
   const SUPABASE_URL = process.env.SUPABASE_URL;

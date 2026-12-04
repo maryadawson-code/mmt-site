@@ -93,3 +93,22 @@ left the rest named.
   gained a source.
 - **The refresh.** If the next report still shows a 202 with no start event,
   the answer is in the Netlify function log, not the repo.
+
+## Follow-up the same day
+
+Mary asked for the open items to be closed. From this session: no Netlify,
+Supabase or site egress and no platform credentials, so the function log is
+still hers to read. What could be fixed in the repo:
+
+- `intel-quality-report.js` read the worker's start, refused and completion
+  events from `ops_events` alone, while `lib/ops-ledger.js` writes `ops_ledger`
+  first and the legacy table best-effort. A run whose legacy insert failed
+  would print "never ran" and "no start event". `latestRun` now reads both
+  tables and takes the newer row, for every automation line and the refresh
+  trace, and the no-start diagnosis prints the Netlify request id the trigger
+  recorded. Unit-tested with a ledger-only row, a newer legacy row, an erroring
+  table and the request-id sentence.
+- The two session branches (`claude/upbeat-carson-ixgz73`,
+  `claude/intel-quality-2026-12-04-*`) hold only merged history. Branch
+  deletion is refused by this session's GitHub proxy; delete them from the
+  GitHub branches page.

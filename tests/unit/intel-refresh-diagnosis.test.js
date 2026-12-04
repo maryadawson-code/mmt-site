@@ -43,3 +43,65 @@ describe("diagnoseRefresh", () => {
     expect(out).toMatch(/killed it mid-run/);
   });
 });
+
+// 2026-12-04: every owner writes ops_ledger first and ops_events best-effort,
+// so a run whose legacy insert failed exists only in ops_ledger. The report
+// used to read the start and completion events from ops_events alone.
+const { _latestRun: latestRun } = require("../../netlify/functions/intel-quality-report.js");
+
+function fakeSupabase(rowsByTable) {
+  return {
+    from(table) {
+      const rows = rowsByTable[table];
+      const q = {
+        _filters: {},
+        select() { return q; },
+        eq(col, val) { q._filters[col] = val; return q; },
+        order() { return q; },
+        limit() {
+          if (rows instanceof Error) return Promise.reject(rows);
+          const hit = (rows || []).filter((r) => Object.entries(q._filters).every(([k, v]) => r[k] === v));
+          return Promise.resolve({ data: hit });
+        },
+      };
+      return q;
+    },
+  };
+}
+
+describe("latestRun reads the primary ledger and the legacy table", () => {
+  const start = { event_type: "contract_data_refresh_started", source_function: "contract-intel-refresh", created_at: "2026-12-03T11:01:09Z", details: { force_contract: null } };
+
+  it("finds a start row that exists only in ops_ledger", async () => {
+    const sb = fakeSupabase({ ops_ledger: [start], ops_events: [] });
+    const row = await latestRun(sb, "contract_data_refresh_started", "contract-intel-refresh");
+    expect(row.created_at).toBe("2026-12-03T11:01:09Z");
+    expect(row.table).toBe("ops_ledger");
+  });
+
+  it("takes the newer of the two tables and normalizes the signature column", async () => {
+    const sb = fakeSupabase({
+      ops_ledger: [{ ...start, created_at: "2026-12-02T11:01:00Z", signature: "ledger" }],
+      ops_events: [{ ...start, created_at: "2026-12-03T11:01:00Z", error_signature: "legacy" }],
+    });
+    const row = await latestRun(sb, "contract_data_refresh_started", "contract-intel-refresh");
+    expect(row.table).toBe("ops_events");
+    expect(row.signature).toBe("legacy");
+  });
+
+  it("a table that errors does not hide the other", async () => {
+    const sb = fakeSupabase({ ops_ledger: new Error("relation missing"), ops_events: [start] });
+    const row = await latestRun(sb, "contract_data_refresh_started", "contract-intel-refresh");
+    expect(row.table).toBe("ops_events");
+  });
+
+  it("returns null when neither table has the event", async () => {
+    expect(await latestRun(fakeSupabase({ ops_ledger: [], ops_events: [] }), "x", "y")).toBeNull();
+  });
+
+  it("the no-start diagnosis names the Netlify request id when the trigger recorded one", () => {
+    const out = diagnose({ completed_at: COMPLETED, triggered_at: "2026-11-27T11:00:05Z", trigger_request_id: "01JEXAMPLE", started_at: null, refused_at: null }, NOW);
+    expect(out).toMatch(/Netlify request id 01JEXAMPLE/);
+    expect(out).toMatch(/contract-intel-refresh-background function log/);
+  });
+});
