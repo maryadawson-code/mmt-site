@@ -41,7 +41,7 @@ const { claimOnce, finalizeClaim } = require("./lib/cron-claim");
 const fedApis = require("./lib/federal-data-apis");
 const { repoName, githubGetFile, githubPutFile, triggerNetlifyBuild } = require("./lib/github-contents");
 const { checkEntry, planQueue, applyResults, tallyUnchecked } = require("./lib/tracker-reverify");
-const { checkCso, applyCsoResults, csoSolNums } = require("./lib/cso-reverify");
+const { checkCso, applyCsoResults, csoSolNums, csoNeedsSam } = require("./lib/cso-reverify");
 
 const CONTRACTS_PATH = "contracts.json";
 const CSO_PATH = "data/cso-aois.json";
@@ -53,8 +53,11 @@ function todayEt() {
 
 // Pure: SAM calls held back from the listing pass for the CSO pass, one per
 // CSO solicitation number, never more than half the day's scheduled budget.
-function csoSamReserve(registry, maxSam) {
-  const need = ((registry && registry.csos) || []).reduce((n, cso) => n + csoSolNums(cso).length, 0);
+// A CSO whose window closed more than the grace period ago is not checked
+// against SAM.gov (lib/cso-reverify.js csoWindowClosed), so nothing is held
+// back for it.
+function csoSamReserve(registry, maxSam, today) {
+  const need = ((registry && registry.csos) || []).reduce((n, cso) => n + (csoNeedsSam(cso, today) ? csoSolNums(cso).length : 0), 0);
   return Math.min(need, Math.floor(maxSam / 2));
 }
 
@@ -86,7 +89,7 @@ async function run({ env = process.env, deps, supabase, github, now = Date.now, 
   // back one call per CSO solicitation number so both passes read SAM.
   const csoFile = await github.get(CSO_PATH);
   const registry = csoFile.content ? JSON.parse(csoFile.content) : null;
-  const csoReserve = csoSamReserve(registry, maxSam);
+  const csoReserve = csoSamReserve(registry, maxSam, today);
   summary.cso_sam_reserve = csoReserve;
 
   const results = [];

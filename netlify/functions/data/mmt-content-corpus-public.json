@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T22:35:42.158Z",
-  "total": 308,
+  "generated_at": "2026-12-04T15:38:11.390Z",
+  "total": 309,
   "note": "Public subset of mmt-content-corpus.json (premium=false items only, entitlement-gated fields removed). For unauthenticated endpoints. Per Sprint C 2026-05-14 and 2026-11-15.",
   "counts": {
-    "articles": 151,
+    "articles": 152,
     "contracts": 70,
     "glossary": 52,
     "idiq_vehicles": 35
@@ -2732,6 +2732,29 @@
       "premium": false
     },
     {
+      "id": "article-hurry-up-and-wait",
+      "type": "article",
+      "title": "Hurry Up and Wait",
+      "slug": "hurry-up-and-wait",
+      "date": "2026-12-04",
+      "description": "In June, VA made post-quantum encryption mandatory for the ten machines that hold its keys. In August it certified a document explaining why VA cannot deliver it on its own. On Wednesday the National Security Agency told the country to hurry. Nothing in wide use is broken and no federal deadline has moved, but the upgrade every agency was just told to speed up runs through a federal validation line that averages 348 days, and there are three questions worth asking before that line gets longer.",
+      "tags": [
+        "post-quantum cryptography",
+        "cybersecurity",
+        "FIPS 140-3",
+        "cryptographic module validation",
+        "hardware security modules",
+        "zero trust",
+        "NSA advisory",
+        "medical devices",
+        "federal acquisition",
+        "Executive Order 14412"
+      ],
+      "url": "/newsletter/hurry-up-and-wait/",
+      "excerpt": "Hurry Up and Wait In June, VA made post-quantum encryption mandatory for the ten machines that hold its keys. In August it certified a document explaining why VA cannot deliver it on its own. On Wednesday the National Security Agency told the country to hurry. Nothing in wide use is broken and no federal deadline has moved, but the upgrade every agency was just told to speed up runs through a federal validation line that averages 348 days, and there are three questions worth asking before that line gets longer. Friends, In June, the Department of Veterans Affairs told industry that post-quantum encryption was now \"a mandatory enterprise requirement\" for the ten machines that hold the keys behind its clinical and administrative systems. [1] On August 25, VA certified a second document. It says only the manufacturer can make those machines post-quantum, and that firmware from anyone else would void the federal certificate they carry. [2] On Wednesday, the National Security Agency told the owners of the country's most sensitive systems to \"immediately accelerate.\" [3] Soldiers have a name for an order like that. Hurry up and wait. Two weeks ago I wrote about those ten machines and the dates the government has attached to the encryption inside them. [4] The August document was not in that issue, and it changes what Wednesday's order means for anyone who runs a federal health system, buys for one, or sells to one. What Wednesday changed Post-quantum cryptography is the replacement for the public-key encryption behind nearly every login, certificate, and software update in use today. A large enough quantum computer could break the current kind. None is known to exist, and the government's plan has been to finish the swap before one does. [5] Matthew Prince, who runs Cloudflare, said his company had been briefed on something and that \"this is no longer a drill.\" Rob Joyce, who used to direct cybersecurity at NSA, read the same advisory and told people not to cancel their weekend. \"There is no break of RSA,\" he said. \"This is a strategic call to arms. It is not a tactical emergency.\" [6] Both men are right. No encryption in wide use was shown to be broken this week, and no federal deadline moved. Agencies still have until December 31, 2030 to move their high-value systems to post-quantum key establishment and until December 31, 2031 for digital signatures. [7] In a joint statement, the Office of the National Cyber Director, NSA, and CISA said recent advances \"do not present an immediate and widespread threat.\" [8] The same statement explains the nerves. AI companies, it says, \"have disclosed discoveries that impact the security of some cryptography currently in use.\" [8] It does not say which companies, which discoveries, or which cryptography, and NSA did not say what prompted the new urgency. [6] Within a day, eight technology companies that compete on nearly everything had signed one statement urging everyone else to \"accelerate the migration as soon as possible.\" [9] Two things happened in one week, and they are easy to run together. Anthropic published research on November 30 describing a theoretical quantum attack on the mathematics under two of the new post-quantum standards, and a review group of 21 cryptographers concluded that it \"falls far short of compromising the current NIST standards.\" [10] The other thing is whatever the companies told the government in private. A U.S. official told the Wall Street Journal that the NSA warning concerns a different discovery from the published one, and that account rests on one unnamed source. [11] A warning without an emergency still has a clock. Encrypted data copied today can be read once the means exist, and a health record stays sensitive for the patient's lifetime, a point the cybersecurity center at HHS made about this sector in 2022. [12] My read is that Wednesday changed one quantity, the amount of slack the government is willing to assume. The dates are the same and the margin behind them is thinner. A break in sixty hours The margin is thinner because discovery got faster, and the public record has an example. In July, two Anthropic researchers working with one of the company's AI models found an attack on HAWK, a candidate in NIST's search for additional post-quantum signatures. The work took about 60 hours and about $100,000 in usage fees. Another cryptographer confirmed it independently in about five hours, and HAWK's authors withdrew the scheme the next day. [13] Nothing in service was touched. HAWK had never been standardized or fielded, the attack weakened it without making it easy to break, and the three standards NIST finalized in 2024 were unaffected. [13] The process worked the way it is supposed to, with a weak candidate failing in public before anyone had bought it. It took 60 hours to find the flaw, five to confirm it, and one day to retire the scheme. RSA runs on a different clock. The quantum algorithm that threatens it was published in 1994, and NIST's schedule disallows it after 2035, which makes 41 years from warning to retirement. [14] The difference between one day and 41 years is deployment. HAWK was fielded nowhere, and RSA is in nearly everything. The line The replacement algorithms have been ready since August 2024. [15] What an agency buys, though, is a module: a chip, an appliance, or a software library that performs the cryptography. Federal buyers generally need that module to hold a certificate from NIST's validation program, showing it was tested against the standard known as FIPS 140-3. [16] The R Street Institute counted 203 modules waiting in that line, an average wait of 348 days, and a staff of about 35. As of September, 25 months after the standards were final, the program had issued 16 certificates for post-quantum modules. [16] The people in that office do exacting work, and the line is long in part because the government has asked for its whole inventory of cryptography to change inside a decade. The break in HAWK was confirmed in five hours. A module waits 348 days, on average, for its certificate, so one that entered the line this morning would come out around November 17, 2027. Run it the other way, and a product meant to hold its certificate by the start of fiscal 2028 needed to be in line by the middle of this past October. The first hard gate arrives four weeks from today: on January 1, new acquisitions for national security systems must meet NSA's post-quantum suite. [17] Companies that set their own schedules have already moved. Cloudflare pulled its target for being fully post-quantum from 2029 to 2027 this week. [18] A federal buyer generally cannot follow until the product it wants holds a certificate. The government has seen this coming. The executive order told NIST to speed the validation program up, and the revised process is due around December 19, the same day as the proposed acquisition rule that would bind contractors. That rule had not appeared in the Federal Register as of Thursday. [7][19] And on November 6 the General Services Administration posted a market research notice titled \"Post Quantum Cryptography (PQC) Readiness and Validation Status,\" asking vendors which products exist and where each one stands. [20] The government's own storefront is asking industry where the certificates are. What VA's document says The ten machines are hardware security modules, locked boxes that hold an organization's most sensitive keys and do their signing inside themselves so the keys never leave. VA's own description of what happens when one fails is that it \"interrupts authentication and encryption for clinical and administrative systems across the enterprise.\" [2] In plain terms, people stop being able to sign in. VA's June request drew 22 responses, and the department split the work. [2][21] On September 17 it awarded the services piece to Greenbrier Government Solutions of Oceana, West Virginia, for $10,321,363.88, under a set-aside for service-d",
+      "premium": false
+    },
+    {
       "id": "contract-community-care-network-next-gen-ccn-ng-",
       "type": "contract_intel",
       "title": "Community Care Network Next Gen (CCN NG)",
@@ -2784,7 +2807,7 @@
       "type": "contract_intel",
       "title": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "slug": "dha-data-governance-data-methods-and-strategy-ht001126ce015-",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "description": "Update Oct 19, 2026: awarded. USASpending carries contract HT001126CE015 to Taurian Consulting 2 LLC (the Guidehouse and ReefPoint joint venture I reported in the Sep 11, 2026 brief) at $8,466,696,",
       "tags": [
         "Defense Health Agency (DHA)",
@@ -2928,7 +2951,7 @@
       "type": "contract_intel",
       "title": "VA IE&O (TISTA, task order 36C10B26F0468)",
       "slug": "va-ie-o-tista-task-order-36c10b26f0468-",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "description": "Update Oct 5, 2026: OrangeSlices reported on Oct 2, 2026 that TISTA Science and Technology won a 5-year VA IE&O award, task order 36C10B26F0468 at about $164.1M, over 14 other",
       "tags": [
         "Department of Veterans Affairs / VA TAC",
@@ -3072,7 +3095,7 @@
       "type": "contract_intel",
       "title": "VA Health Connect / IHT 2.0",
       "slug": "va-health-connect-iht-2-0",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "description": "Update Oct 5, 2026: OrangeSlices reports that the IHT 2.0 protest forced VHA to award sole-source bridges for continuity, including a health informatics professional and technical services bridge to SDVOSB",
       "tags": [
         "Department of Veterans Affairs / VHA",
@@ -3408,7 +3431,7 @@
       "type": "contract_intel",
       "title": "Swingtide — Market Intelligence Support",
       "slug": "swingtide-market-intelligence-support",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "description": "Update Aug 17, 2026: Swingtide Inc awarded a 10-month DHA PEO DHMS Market Intelligence Support Services contract, HT003826CE001, $745,000, single bidder, posted January 2026. Market intelligence support, ~$745K, awarded Jan",
       "tags": [
         "Defense Health Agency",
@@ -3520,7 +3543,7 @@
       "type": "contract_intel",
       "title": "IHS Four Directions Warehouse (4DW) — Clinical Data Repository",
       "slug": "ihs-four-directions-warehouse-4dw-clinical-data-repository",
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "description": "Update Aug 17, 2026: Cherokee Nation Integrated Health, LLC won the IHS 4DW modernization contract (140D0424C0039), $36,367,134.84, PoP Sept 24, 2024 to Sept 23, 2029; ISBEE set-aside. IHS Health IT",
       "tags": [
         "Indian Health Service (IHS) / HHS",

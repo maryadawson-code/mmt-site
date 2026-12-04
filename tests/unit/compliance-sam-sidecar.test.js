@@ -35,6 +35,18 @@ afterAll(() => { globalThis.fetch = realFetch; delete process.env.SAM_GOV_API_KE
 beforeEach(() => { calls = []; fetchCache._setStoreForTests(freshStore()); });
 
 describe("solicitation-number lookup on the SAM.gov wire", () => {
+  it("a number lookup carries no notice-type filter, so a Special Notice CSO announcement can be found", async () => {
+    globalThis.fetch = async (url) => { calls.push(url); return jsonRes({ opportunitiesData: [TMEP2], totalRecords: 1 }); };
+    await api.searchSAMOpportunities({ solnum: "HT003826SC005", daysBack: 364, priority: "scheduled" });
+    const params = new URL(calls[0]).searchParams;
+    expect(params.get("solnum")).toBe("HT003826SC005");
+    expect(params.has("ptype")).toBe(false);
+    // a title search keeps the active-type filter
+    calls = [];
+    await api.searchSAMOpportunities({ keyword: "Health Care Delivery Solutions", daysBack: 30 });
+    expect(new URL(calls[0]).searchParams.get("ptype")).toBe("o,r,p,k");
+  });
+
   it("sends solnum, never q, and makes exactly one request", async () => {
     globalThis.fetch = async (url) => { calls.push(String(url)); return jsonRes({ totalRecords: 1, opportunitiesData: [TMEP2] }); };
     const r = await api.searchSAMOpportunities({ solnum: "HT940226R0001", limit: 3, daysBack: 365, agency: "DHA" });

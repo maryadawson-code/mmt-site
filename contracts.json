@@ -88,13 +88,14 @@
     "status": "active",
     "classification": "Solicitation",
     "naics": "541512",
-    "description": "Five-year IDIQ for COTS cloud AI ambient scribe at VA — enterprise IDIQ. Proposals received April 2026; in active GAO protest (B-424447.1) with decision due August 6, 2026. Funded through the FY2027 VA Medical Services account. Prior contract (36C10B26C0025) went to Rise8 and Thoughtworks at $4.9M; foreign influence concerns surfaced in protest filings.",
+    "description": "Five-year IDIQ for COTS cloud AI ambient scribe at VA — enterprise IDIQ. Proposals received April 2026; in active GAO protest (B-424447.1) with decision due August 6, 2026. Funded through the FY2027 VA Medical Services account. Prior contract (36C10B26C0025) went to Rise8 and Thoughtworks at $4.9M; foreign influence concerns surfaced in protest filings. Update Dec 4, 2026: a search of gao.gov on this date found no published decision for B-424447, so the protest outcome is pending official confirmation. The Nov 24, 2026 MMT issue reports VA's enterprise ambient scribe vehicle at a $775.72 million five-year ceiling across all vendors, with the holders named only by a secondary source; neither an award notice nor a GAO decision was found, so the status stays as listed and last_verified is unchanged.",
     "link": "https://www.highergov.com/contract-opportunity/da10-ambient-scribe-enterprise-idiq-va-26-000129-36c10b26r0006-k-3749d/",
     "small_business_eligible": false,
     "source": "https://www.highergov.com/contract-opportunity/da10-ambient-scribe-enterprise-idiq-va-26-000129-36c10b26r0006-k-3749d/",
     "source_urls": [
       "https://orangeslices.ai/protest-filed-ambient-scribe-enterprise-idiq/",
-      "https://www.highergov.com/contract-opportunity/da10-ambient-scribe-enterprise-idiq-va-26-000129-36c10b26r0006-k-3749d/"
+      "https://www.highergov.com/contract-opportunity/da10-ambient-scribe-enterprise-idiq-va-26-000129-36c10b26r0006-k-3749d/",
+      "https://ibl.ai/blog/va-775m-ambient-scribe-idiq-ceiling-workflow-evaluation"
     ],
     "last_verified": "2026-08-17",
     "pursuit_score": {
@@ -450,7 +451,7 @@
     "status": "active",
     "classification": "Contract",
     "naics": "541512",
-    "description": "VA's enterprise EHR modernization replacing VistA. Four Michigan sites went live April 11, 2026 (Detroit, Saginaw, Ann Arbor, Battle Creek) — the first wave of 13 sites planned for 2026 deployments (Ohio, Indiana, Kentucky, and Alaska to follow). Performance record is the primary driver of Congressional pressure: VA IG documented 826 major performance incidents since first go-live, GAO found only 13% of staff believe the system makes VA more efficient, and 58% believe it increased patient safety risks. FY2026: $3.4B allocated but 30% ($1.02B) withheld until July 1, 2026 pending VA conditions. Oracle exercised 3rd option period in 2025. Rep. Budzinski's 33-page discussion draft (March 2026) proposes a 2-year clock: if VA can't certify improvement and complete 2 new deployments, Oracle contract extensions would be restricted. Oracle facing reported 20-30% layoffs that could further strain EHRM staffing.",
+    "description": "VA's enterprise EHR modernization replacing VistA. Four Michigan sites went live April 11, 2026 (Detroit, Saginaw, Ann Arbor, Battle Creek) — the first wave of 13 sites planned for 2026 deployments (Ohio, Indiana, Kentucky, and Alaska to follow). Performance record is the primary driver of Congressional pressure: VA IG documented 826 major performance incidents since first go-live, GAO found only 13% of staff believe the system makes VA more efficient, and 58% believe it increased patient safety risks. FY2026: $3.4B allocated but 30% ($1.02B) withheld until July 1, 2026 pending VA conditions. Oracle exercised 3rd option period in 2025. Rep. Budzinski's 33-page discussion draft (March 2026) proposes a 2-year clock: if VA can't certify improvement and complete 2 new deployments, Oracle contract extensions would be restricted. Oracle facing reported 20-30% layoffs that could further strain EHRM staffing. Update Dec 4, 2026: Nextgov reported in October 2026 that VA completed its 13-site 2026 deployment plan with the Cleveland and Anchorage go-lives, and GAO (GAO-27-109529) and VA's own statements put the 2027 plan at 26 deployments starting in January; the Nov 24, 2026 MMT issue covered the November 18 and 19 hearings where Oracle's contract ceiling was reported at $27 billion, up from $10 billion, against a GAO lifecycle estimate of $56.5 billion. Reported from press and GAO text, not re-verified against VA's deployment schedule page, so last_verified is unchanged. The FY2026 funding and Budzinski-draft sentences above are history as of their dates.",
     "link": "https://digital.va.gov/ehr-modernization/ehr-deployment-schedule/",
     "small_business_eligible": false,
     "source": "https://news.va.gov/press-room/va-health-record-system-back-on-track-with-michigan-deployments/",
@@ -458,7 +459,10 @@
       "https://federalnewsnetwork.com/it-modernization/2026/04/va-ehr-rollout-resumes-after-three-year-pause/",
       "https://news.va.gov/press-room/va-health-record-system-back-on-track-with-michigan-deployments/",
       "https://digital.va.gov/ehr-modernization/ehr-deployment-schedule/",
-      "https://www.fedscoop.com/va-ehr-budzinski-bill-2026/"
+      "https://www.fedscoop.com/va-ehr-budzinski-bill-2026/",
+      "https://www.nextgov.com/modernization/2026/10/va-completes-2026-ehr-system-deployments-final-two-site-go-lives/416823/",
+      "https://www.gao.gov/assets/gao-27-109529.pdf",
+      "https://www.nextgov.com/modernization/2026/11/oracle-defends-vas-ehr-system-costs-lawmakers-question-latest-17b-increase/417352/"
     ],
     "last_verified": "2026-08-17",
     "pursuit_score": {

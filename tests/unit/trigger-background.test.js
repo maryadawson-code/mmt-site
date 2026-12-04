@@ -36,7 +36,7 @@ describe("triggerBackground", () => {
   it("resolves on the first 202 and posts the schedule payload", async () => {
     const fetchImpl = fetchQueue([202]);
     const result = await triggerBackground("award-tracker-background", { ...FAST, fetchImpl });
-    expect(result).toEqual({ status: 202, attempts: 1 });
+    expect(result).toEqual({ status: 202, attempts: 1, request_id: null });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const [url, init] = fetchImpl.mock.calls[0];
     expect(url).toBe("https://example.test/.netlify/functions/award-tracker-background");
@@ -48,8 +48,14 @@ describe("triggerBackground", () => {
   it("2026-09-21 replay: one 'fetch failed' then a 202 is a success on attempt 2", async () => {
     const fetchImpl = fetchQueue([new Error("fetch failed"), 202]);
     const result = await triggerBackground("award-tracker-background", { ...FAST, fetchImpl });
-    expect(result).toEqual({ status: 202, attempts: 2 });
+    expect(result).toEqual({ status: 202, attempts: 2, request_id: null });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
+  });
+
+  it("carries Netlify's x-nf-request-id so the ledger row can find the worker invocation in the function log", async () => {
+    const fetchImpl = async () => ({ status: 202, ok: true, headers: new Headers({ "x-nf-request-id": "01JEXAMPLE" }) });
+    const result = await triggerBackground("contract-intel-refresh-background", { ...FAST, fetchImpl });
+    expect(result).toEqual({ status: 202, attempts: 1, request_id: "01JEXAMPLE" });
   });
 
   it("fails after the retry budget and reports the attempt count", async () => {
@@ -62,7 +68,7 @@ describe("triggerBackground", () => {
   it("retries a 5xx from the edge, since the worker never started", async () => {
     const fetchImpl = fetchQueue([503, 202]);
     const result = await triggerBackground("opportunity-radar-background", { ...FAST, fetchImpl });
-    expect(result).toEqual({ status: 202, attempts: 2 });
+    expect(result).toEqual({ status: 202, attempts: 2, request_id: null });
   });
 
   it("does not retry a 404 (the function is missing, not flaky)", async () => {
@@ -85,7 +91,7 @@ describe("triggerBackground", () => {
       fetchImpl,
       attemptTimeoutMs: 25,
     });
-    expect(result).toEqual({ status: 202, attempts: 2 });
+    expect(result).toEqual({ status: 202, attempts: 2, request_id: null });
   });
 
   it("keeps the worst case under the 30 s scheduled-function limit with margin", () => {
@@ -104,7 +110,7 @@ describe("makeTriggerHandler", () => {
     const handler = makeTriggerHandler("award-tracker-background", { ...FAST, fetchImpl, label: "Award tracker" });
     const res = await handler();
     expect(res.statusCode).toBe(200);
-    expect(JSON.parse(res.body)).toEqual({ status: "triggered", code: 202, attempts: 2 });
+    expect(JSON.parse(res.body)).toEqual({ status: "triggered", code: 202, attempts: 2, worker: "award-tracker-background", request_id: null });
   });
 
   it("returns 500 with the reason when nothing was accepted, so the ops wrapper records a failure", async () => {
