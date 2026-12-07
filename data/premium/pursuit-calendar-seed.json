@@ -1,11 +1,26 @@
 {
   "_meta": {
     "description": "Pursuit Calendar seed events. Source of truth when Supabase pursuit_calendar table is unreachable. Times are America/New_York (ET). Status is computed dynamically by the renderer for date-based events; explicit status values (Protest, Protest Due, Watch, Needs Source) are honored as-is.",
-    "last_curated_at": "2026-11-30",
+    "last_curated_at": "2026-12-07",
     "curator": "automated",
     "timezone": "America/New_York",
-    "window_start": "2026-11-30",
-    "window_end": "2027-02-28"
+    "window_start": "2026-12-07",
+    "window_end": "2027-03-07"
   },
-  "events": []
+  "events": [
+    {
+      "id": "a4fd1af5-253a-4bfd-abe2-323dedd28f63",
+      "title": "NOTICE OF INTENT TO SOLE SOURCE-Omnicell Virtual Server",
+      "event_date": "2026-12-08",
+      "event_time_et": null,
+      "agency": "DHA",
+      "vehicle": "HT0014-27-Q-E017",
+      "ref": null,
+      "category": "rfi",
+      "status_override": null,
+      "source_url": "https://sam.gov/workspace/contract/opp/64c0f7656a674a31bf6b7baeb9c9c293/view",
+      "source_system": "sam.gov",
+      "notes": "Sol: HT0014-27-Q-E017 · NAICS 541512 · Set-aside: No Set aside used"
+    }
+  ]
 }
