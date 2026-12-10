@@ -4,8 +4,9 @@
 # Usage: bash scripts/mmt-health-check.sh [--json] [--quiet] [--verbose]
 set -euo pipefail
 
-SITE="https://missionmeetstech.com"
-DOMAIN="missionmeetstech.com"
+# MMT_SITE / MMT_DOMAIN point the checks at a local build; production is the default.
+SITE="${MMT_SITE:-https://missionmeetstech.com}"
+DOMAIN="${MMT_DOMAIN:-missionmeetstech.com}"
 AGENT="mmt-sentinel"
 TIMESTAMP=$(date -u +%FT%TZ)
 SESSION_ID=$(uuidgen 2>/dev/null || echo "session-$(date +%s)")
@@ -40,6 +41,10 @@ SEO_PASSED=0; SEO_TOTAL=0
 # Helper: record check result
 check() {
   local category="$1" name="$2" passed="$3" detail="$4"
+  # Details land inside JSON strings: drop CR/LF/tab (HTTP headers end in CR)
+  # and escape double quotes, or the report is unparseable.
+  detail=$(tr -d '\r\n\t' <<<"$detail")
+  detail=${detail//\"/\\\"}
   TOTAL_CHECKS=$((TOTAL_CHECKS + 1))
   if [ "$passed" = "true" ]; then
     TOTAL_PASSED=$((TOTAL_PASSED + 1))
@@ -92,16 +97,17 @@ fi
 
 # 2. Response time under 3 seconds
 RESPONSE_TIME=$(curl -s -o /dev/null -w "%{time_total}" "$SITE/")
-RESPONSE_TIME_MS=$(echo "$RESPONSE_TIME * 1000" | bc 2>/dev/null || echo "0")
+RESPONSE_TIME_MS=$(awk -v t="${RESPONSE_TIME:-0}" 'BEGIN { printf "%d", t * 1000 }')
 RESPONSE_TIME_MS=${RESPONSE_TIME_MS%.*}
-if (( $(echo "$RESPONSE_TIME < 3.0" | bc -l 2>/dev/null || echo 0) )); then
+if awk -v t="${RESPONSE_TIME:-99}" 'BEGIN { exit !(t < 3.0) }'; then
   check availability "response_time" true "${RESPONSE_TIME}s"
 else
   check availability "response_time" false "${RESPONSE_TIME}s (threshold: 3s)"
 fi
 
 # 3. SSL certificate valid, not expiring within 14 days
-SSL_EXPIRY=$(echo | openssl s_client -connect "$DOMAIN:443" -servername "$DOMAIN" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2)
+# A TLS probe that fails must report, not kill the script (set -e + pipefail).
+SSL_EXPIRY=$( ( echo | openssl s_client -connect "$DOMAIN:443" -servername "$DOMAIN" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 ) 2>/dev/null || echo "")
 if [ -n "$SSL_EXPIRY" ]; then
   SSL_EXPIRY_EPOCH=$(date -j -f "%b %d %T %Y %Z" "$SSL_EXPIRY" "+%s" 2>/dev/null || date -d "$SSL_EXPIRY" "+%s" 2>/dev/null || echo "0")
   NOW_EPOCH=$(date +%s)
@@ -120,7 +126,7 @@ fi
 HTTP_REDIRECT=$(curl -s -o /dev/null -w "%{http_code}" -L "http://$DOMAIN/" --max-redirs 3)
 if [ "$HTTP_REDIRECT" = "200" ]; then
   REDIRECT_URL=$(curl -s -o /dev/null -w "%{url_effective}" -L "http://$DOMAIN/" --max-redirs 3)
-  if echo "$REDIRECT_URL" | grep -q "^https://"; then
+  if grep -q "^https://" <<<"$REDIRECT_URL"; then
     check availability "https_redirect" true "HTTP redirects to HTTPS"
   else
     check availability "https_redirect" false "HTTP does not redirect to HTTPS"
@@ -136,14 +142,14 @@ fi
 HOMEPAGE_HTML=$(curl -s "$SITE/")
 
 # 5. Homepage contains "Mission Meets Tech"
-if echo "$HOMEPAGE_HTML" | grep -qi "Mission Meets Tech"; then
+if grep -qi "Mission Meets Tech" <<<"$HOMEPAGE_HTML"; then
   check content "brand_present" true "Brand name found"
 else
   check content "brand_present" false "Brand name not found on homepage"
 fi
 
 # 6. Homepage contains Buttondown subscribe form
-if echo "$HOMEPAGE_HTML" | grep -qi "buttondown"; then
+if grep -qi "buttondown" <<<"$HOMEPAGE_HTML"; then
   check content "buttondown_form" true "Buttondown form found"
 else
   check content "buttondown_form" false "Buttondown form not found on homepage"
@@ -164,7 +170,7 @@ done
 ! $QUIET && echo "Checking third-party services..."
 
 # 8. Plausible analytics script present
-if echo "$HOMEPAGE_HTML" | grep -q "plausible.io"; then
+if grep -q "plausible.io" <<<"$HOMEPAGE_HTML"; then
   check services "plausible_present" true "Plausible script found"
 else
   check services "plausible_present" false "Plausible script not found"
@@ -180,7 +186,7 @@ fi
 
 # 10. Podcast embed present on /podcast (Riverside RSS + Spotify embed)
 PODCAST_HTML=$(curl -s "$SITE/podcast")
-if echo "$PODCAST_HTML" | grep -qiE "riverside|spotify|podcast|episode"; then
+if grep -qiE "riverside|spotify|podcast|episode" <<<"$PODCAST_HTML"; then
   check services "podcast_embed" true "Podcast content found"
 else
   check services "podcast_embed" false "No podcast content found on /podcast"
@@ -188,7 +194,8 @@ fi
 
 # 11. Stripe check (proposal-pulse confirmed live)
 PROPOSAL_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$SITE/proposal-pulse")
-STRIPE_MATCH=$(curl -s --max-time 10 "$SITE/proposal-pulse" | grep -ciE "stripe|checkout|proposal|score" || echo "0")
+STRIPE_MATCH=$(curl -s --max-time 10 "$SITE/proposal-pulse" | grep -ciE "stripe|checkout|proposal|score" || true)
+STRIPE_MATCH=${STRIPE_MATCH:-0}
 if [ "$PROPOSAL_STATUS" = "200" ] && [ "$STRIPE_MATCH" -gt 0 ]; then
   check services "stripe_integration" true "ProposalPulse page live ($STRIPE_MATCH references)"
 else
@@ -201,29 +208,29 @@ fi
 HEADERS=$(curl -sI "$SITE/")
 
 # 12. CSP present with correct script-src
-CSP=$(echo "$HEADERS" | grep -i "^content-security-policy:" || echo "")
-if echo "$CSP" | grep -q "plausible.io"; then
+CSP=$(grep -i "^content-security-policy:" <<<"$HEADERS" || echo "")
+if grep -q "plausible.io" <<<"$CSP"; then
   check security "csp_valid" true "CSP present with plausible.io in script-src"
 else
   check security "csp_valid" false "CSP missing or does not include plausible.io"
 fi
 
 # 13. HSTS present
-if echo "$HEADERS" | grep -qi "^strict-transport-security:"; then
+if grep -qi "^strict-transport-security:" <<<"$HEADERS"; then
   check security "hsts_present" true "HSTS header present"
 else
   check security "hsts_present" false "HSTS header missing"
 fi
 
 # 14. X-Content-Type-Options: nosniff
-if echo "$HEADERS" | grep -qi "^x-content-type-options:.*nosniff"; then
+if grep -qi "^x-content-type-options:.*nosniff" <<<"$HEADERS"; then
   check security "xcto_nosniff" true "X-Content-Type-Options: nosniff"
 else
   check security "xcto_nosniff" false "X-Content-Type-Options header missing or wrong"
 fi
 
 # 15. X-Frame-Options: SAMEORIGIN
-if echo "$HEADERS" | grep -qi "^x-frame-options:.*sameorigin"; then
+if grep -qi "^x-frame-options:.*sameorigin" <<<"$HEADERS"; then
   check security "xfo_sameorigin" true "X-Frame-Options: SAMEORIGIN"
 else
   check security "xfo_sameorigin" false "X-Frame-Options header missing or wrong"
@@ -233,28 +240,28 @@ fi
 ! $QUIET && echo "Checking SEO..."
 
 # 16. <title> tag present and non-empty
-if echo "$HOMEPAGE_HTML" | grep -qiE "<title>[^<]+</title>"; then
+if grep -qiE "<title>[^<]+</title>" <<<"$HOMEPAGE_HTML"; then
   check seo "title_tag" true "Title tag present"
 else
   check seo "title_tag" false "Title tag missing or empty"
 fi
 
 # 17. meta description present
-if echo "$HOMEPAGE_HTML" | grep -qi 'meta.*name="description"'; then
+if grep -qi 'meta.*name="description"' <<<"$HOMEPAGE_HTML"; then
   check seo "meta_description" true "Meta description present"
 else
   check seo "meta_description" false "Meta description missing"
 fi
 
 # 18. og:title present
-if echo "$HOMEPAGE_HTML" | grep -qi 'property="og:title"'; then
+if grep -qi 'property="og:title"' <<<"$HOMEPAGE_HTML"; then
   check seo "og_title" true "OG title present"
 else
   check seo "og_title" false "OG title missing"
 fi
 
 # 19. canonical link present
-if echo "$HOMEPAGE_HTML" | grep -qi 'rel="canonical"'; then
+if grep -qi 'rel="canonical"' <<<"$HOMEPAGE_HTML"; then
   check seo "canonical" true "Canonical link present"
 else
   check seo "canonical" false "Canonical link missing"
@@ -271,8 +278,12 @@ fi
 # 21. Sitemap valid
 SITEMAP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$SITE/sitemap.xml")
 if [ "$SITEMAP_STATUS" = "200" ]; then
-  SITEMAP_CONTENT=$(curl -s "$SITE/sitemap.xml" | head -5)
-  if echo "$SITEMAP_CONTENT" | grep -q "urlset"; then
+  # Read the whole body first: piping curl straight into head makes curl
+  # exit 23 (write error) once the sitemap outgrows the pipe buffer, and
+  # with pipefail that killed the script before any JSON was printed.
+  SITEMAP_BODY=$(curl -s --max-time 15 "$SITE/sitemap.xml")
+  SITEMAP_CONTENT=$(head -5 <<<"$SITEMAP_BODY")
+  if grep -q "urlset" <<<"$SITEMAP_CONTENT"; then
     check seo "sitemap_valid" true "Sitemap returns 200 and contains urlset"
   else
     check seo "sitemap_valid" false "Sitemap returns 200 but invalid XML"
