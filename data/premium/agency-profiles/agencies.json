@@ -1916,7 +1916,7 @@
     "abbrev": "CDC",
     "name": "Centers for Disease Control and Prevention",
     "type": "HHS Operating Division (public health agency)",
-    "lastUpdated": "2026-10-19",
+    "lastUpdated": "2026-12-07",
     "description": "Federal public health agency. Buys data modernization, surveillance, and analytics tooling through the Public Health Data Strategy, the One CDC Data Platform (1CDP), the DIBBs toolkit, and DCIPHER (Palantir Foundry-based). The Office of Public Health Data, Surveillance, and Technology (OPHDST) leads the work. State, tribal, local, and territorial (STLT) adoption of DIBBs tools is a tracked metric. CDC's own forecast carried no FY2027 health IT row on September 10, 2026, and the one 2026 award on MMT's record (eCR expansion support to J Michael Consulting with Deloitte, reported September 11, 2026) never appeared on it.",
     "mmtRead": "CDC's procurement focus is data modernization, and the 2026 milestones are written as numbers you can hold them to: eCR in production at 65 percent of critical access hospitals and 50 percent of all hospitals, FHIR mortality exchange with 23 vital-records jurisdictions, three modernized NBS services, and at least six core data sources on 1CDP. DIBBs is the free toolkit (five products as of June 2026). The newest signal is an RFI on data intermediaries with comments due November 20, 2026, alongside a released CDC AI strategy. One more thing to know this fall: CDC is buying data modernization work without forecasting it. The eCR expansion award landed in September with no forecast row behind it, so SAM.gov searches on eCR, NSSP, NEDSS and wastewater surveillance are the only early warning.",
     "officialSources": [
@@ -1972,14 +1972,14 @@
         "FY2027 Labor-HHS bill (H.R. 9260) approved in House committee at about 3 percent below FY2026 and not enacted"
       ]
     },
-    "current_read": "CDC is driving the 2026 PHDS milestones (page updated Apr 30 2026, reviewed Aug 31 2026) and consolidating onto 1CDP, including moving emergency-department data processing there. DIBBs lists five products (June 22 2026). The data modernization page (May 27 2026) reports 85 percent of ED visits available for situational awareness and 1,500-plus wastewater sites, and opens an RFI on data intermediaries with comments due November 20, 2026. DCIPHER continues on Palantir Foundry, which the tracker carries as rolled into Palantir's five-year, $443M Common Operating Picture consolidation. Erica Schwartz is the confirmed Director (August 5, 2026). OPHDST has an Acting Director (Matt Ritchey), and no CIO is named on the official leadership page dated August 21, 2026. The CDC HCA (Christine Godfrey) is still Acting on the HHS roster I re-read October 19, 2026. The forecast is dark: no FY2027 CDC row carries a solicitation date (SBCX checked September 10, 2026). FY2027 opened October 1, 2026 under a continuing resolution (P.L. 119-103) that runs through December 11, 2026.",
+    "current_read": "CDC is driving the 2026 PHDS milestones (page updated Apr 30 2026, reviewed Aug 31 2026) and consolidating onto 1CDP, including moving emergency-department data processing there. DIBBs lists five products (June 22 2026). The data modernization page (May 27 2026) reports 85 percent of ED visits available for situational awareness and 1,500-plus wastewater sites, and opens an RFI on data intermediaries with comments due November 20, 2026. DCIPHER continues on Palantir Foundry, which the tracker carries as rolled into Palantir's five-year, $443M Common Operating Picture consolidation. Erica Schwartz is the confirmed Director (August 5, 2026). OPHDST has a permanent Director (Matt Ritchey, Acting designation dropped on the leadership page read December 7, 2026), and no CIO is named on the official leadership page. The CDC HCA (Christine Godfrey) is still Acting on the HHS roster I re-read October 19, 2026. The forecast is dark: no FY2027 CDC row carries a solicitation date (SBCX checked September 10, 2026). FY2027 opened October 1, 2026 under a continuing resolution (P.L. 119-103) that runs through December 11, 2026.",
     "key_vehicles": [
       "DMI / PHDS program vehicles",
       "CDC ITOPSS 4.0",
       "CDC OCIO TASS (market research)"
     ],
     "key_offices": [
-      "Office of Public Health Data, Surveillance, and Technology (OPHDST; created 2022, leads data modernization and is the requirements origin for it): Acting Director Matt Ritchey",
+      "Office of Public Health Data, Surveillance, and Technology (OPHDST; created 2022, leads data modernization and is the requirements origin for it): Director Matt Ritchey (Acting designation dropped on the CDC leadership page read December 7, 2026)",
       "Center for Forecasting and Outbreak Analytics (CFA): Director Jason Asher",
       "Office of Laboratory Systems and Response (OLSR): Director Reynolds M. Salerno",
       "Office of Financial Resources and its Office of Acquisition Services (the contracting shop): Acting HCA Christine Godfrey per the HHS roster re-read October 19, 2026"
@@ -2525,7 +2525,7 @@
     "abbrev": "GSA",
     "name": "General Services Administration",
     "type": "Acquisition Channel (governmentwide IT vehicles)",
-    "lastUpdated": "2026-10-19",
+    "lastUpdated": "2026-12-07",
     "description": "Acquisition channel + GSAR owner. Runs Alliant 3 (active, no ceiling, ordering through March 9, 2031), Polaris (small business pools; HUBZone and SDVOSB ordering since Dec 2, 2025, WOSB since Mar 9, 2026), 8(a) STARS III ($50B, ordering now through July 1, 2029), and OASIS+ (professional services, Phase II rolling awards since May 2026). GSAR, the GSA Acquisition Regulation, including proposed clause 552.239-7001 on safeguarding data in LLM systems, sets governmentwide AI and IT procurement language. After October 29, 2026, GSA vehicles also inherit the demand that used to ride NITAAC CIO-SP3. Since the May 1, 2026 FAS reorganization the Office of Acquisition Solutions Development owns MAS, Alliant 3, Polaris and OASIS+. Track GSA vehicles and the GSAR rule-shaping lane together.",
     "mmtRead": "Alliant 3 went live with NTP March 10, 2026 (43 Phase 1 awardees of a planned 76) and orders through March 9, 2031 plus a five-year option. Polaris pools are ordering (HUBZone and SDVOSB since December 2025, WOSB since March 2026). 8(a) STARS III no longer closes in July 2026: GSA's page now shows ordering through July 1, 2029 with performance to July 1, 2034. OASIS+ has 13 domains and Phase II rolling awards began May 12, 2026. Since the May 1, 2026 FAS reorganization the Office of Acquisition Solutions Development owns MAS, Alliant 3, Polaris and OASIS+; the ITC and PSHC category offices ended that day. The GSAR layer matters as much as the vehicles: GSAR 552.239-7001 is still a proposed clause, revised June 17, 2026 and narrowed to LLM systems that process government data, and NITAAC's GWAC sunset (last new orders October 29, 2026) pushes HHS common IT onto GSA MAS IT, Alliant 3 and OASIS+.",
     "officialSources": [
@@ -2591,7 +2591,7 @@
       "OASIS+"
     ],
     "key_offices": [
-      "FAS (Federal Acquisition Service): Laura Stanton, Acting Commissioner",
+      "FAS (Federal Acquisition Service): Jennifer M. Hill, Commissioner (appointment announced November 4, 2026 and listed on the leadership directory read November 19, 2026; effective date and Laura Stanton's disposition pending official confirmation)",
       "Office of Acquisition Solutions Development (ASD), Create portfolio: Lawrence Hale, Assistant Commissioner. Owns MAS, Alliant 3, Polaris and OASIS+ since the May 1, 2026 FAS reorganization; the ITC and PSHC category offices no longer exist",
       "Office of Centralized Acquisition Services (OCAS), Centralize portfolio: intake for procurement consolidation under EO 14240; no leader named on official pages as of August 25, 2026"
     ],

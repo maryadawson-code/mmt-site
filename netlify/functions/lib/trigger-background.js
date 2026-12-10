@@ -45,7 +45,12 @@ function siteUrl() {
  * @param {number}   [opts.attemptTimeoutMs] per-attempt abort, default 8000
  * @param {number}   [opts.maxRetries]       retries after the first attempt, default 1
  * @param {number}   [opts.baseDelayMs]      retry pause base, default 500 (jittered down)
- * @returns {Promise<{ status: number, attempts: number }>}
+ * @returns {Promise<{ status: number, attempts: number, request_id: string|null }>}
+ *   `request_id` is Netlify's x-nf-request-id for the accepted invocation,
+ *   when the response carried one: it is the handle that finds the worker's
+ *   own log line. On 2026-12-03 the contract-intel-refresh trigger recorded
+ *   a 202 and the worker never wrote its start event; the ledger held
+ *   nothing that located the invocation in the function log.
  * @throws an Error carrying `.attempts` when no attempt was accepted
  */
 async function triggerBackground(name, opts = {}) {
@@ -82,7 +87,17 @@ async function triggerBackground(name, opts = {}) {
     err.attempts = attempts;
     throw err;
   }
-  return { status: response.status, attempts };
+  return { status: response.status, attempts, request_id: requestId(response) };
+}
+
+function requestId(response) {
+  try {
+    const h = response && response.headers;
+    const v = h && typeof h.get === "function" ? h.get("x-nf-request-id") : null;
+    return v ? String(v) : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -99,11 +114,13 @@ function makeTriggerHandler(backgroundName, opts = {}) {
   return async function triggerHandler() {
     console.log(`${label || backgroundName} trigger:`, new Date().toISOString());
     try {
-      const { status, attempts } = await triggerBackground(backgroundName, triggerOpts);
-      console.log(`Background function response: ${status} (attempt ${attempts})`);
+      const { status, attempts, request_id } = await triggerBackground(backgroundName, triggerOpts);
+      console.log(`Background function response: ${status} (attempt ${attempts})${request_id ? ` request ${request_id}` : ""}`);
+      // The ops wrapper copies this body into the *_RUN_OK ledger row, so the
+      // worker invocation can be found in the Netlify function log by id.
       return {
         statusCode: 200,
-        body: JSON.stringify({ status: "triggered", code: status, attempts }),
+        body: JSON.stringify({ status: "triggered", code: status, attempts, worker: backgroundName, request_id }),
       };
     } catch (err) {
       console.error(`Failed to trigger ${backgroundName}:`, err.message);

@@ -44,11 +44,39 @@ function dayOf(v) {
   return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : null;
 }
 
+// Days after active_through during which the daily check still spends a
+// SAM.gov call on the framework: a deadline that was extended or reposted
+// shows up here. Past it the base notice is archived, a solnum search
+// cannot see a notice posted more than a year ago, and what remains to
+// learn (an AoI award or cancellation) is a session read. The PEO DHMS CSO
+// (window closed 2026-07-01, archived 2026-07-16) cost one of the twelve
+// scheduled calls every day for "no SAM.gov notice" until 2026-12-04.
+const CLOSED_WINDOW_GRACE_DAYS = 90;
+
+function csoWindowClosed(cso, today) {
+  const through = dayOf(cso && cso.active_through);
+  if (!through) return false;
+  const t = dayOf(today) || new Date().toISOString().slice(0, 10);
+  const ageDays = (Date.parse(t) - Date.parse(through)) / 86400000;
+  return ageDays > CLOSED_WINDOW_GRACE_DAYS;
+}
+
+// Does the daily check spend SAM.gov budget on this CSO?
+function csoNeedsSam(cso, today) {
+  return csoSolNums(cso).length > 0 && !csoWindowClosed(cso, today);
+}
+
 async function checkCso(cso, deps, opts = {}) {
   const priority = opts.priority || "scheduled";
   const nums = csoSolNums(cso);
   const base = { parent_slug: cso.parent_slug, cso_number: cso.cso_number, checked: false, signal: false };
   if (!nums.length) return { ...base, reason: "no solicitation number in cso_number", needs: "session" };
+  if (csoWindowClosed(cso, opts.today)) {
+    return {
+      ...base, samCalls: 0, needs: "session",
+      reason: `CSO window closed ${dayOf(cso.active_through)}; the daily check spends no SAM.gov budget on a closed framework, and its AoI awards or cancellations are a session read`,
+    };
+  }
   if (opts.allowSam === false) return { ...base, reason: "SAM.gov budget for scheduled work spent today", needs: "sam" };
 
   let samCalls = 0;
@@ -107,4 +135,4 @@ function applyCsoResults(registry, results, today) {
   return { applied: bumped.length, changes, bumped };
 }
 
-module.exports = { TERMINAL, isTerminalAoi, csoSolNums, checkCso, applyCsoResults };
+module.exports = { TERMINAL, CLOSED_WINDOW_GRACE_DAYS, isTerminalAoi, csoSolNums, csoWindowClosed, csoNeedsSam, checkCso, applyCsoResults };
