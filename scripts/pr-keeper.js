@@ -1,0 +1,204 @@
+#!/usr/bin/env node
+/**
+ * pr-keeper: finish pull requests that are done but parked.
+ *
+ * Mary authorized this on 2026-12-10: a finished PR never waits on her.
+ * "Finished" is defined by the PR itself, not by this script:
+ *   - not a draft (a session marks a PR ready when its work is done),
+ *   - authored by the repository owner (session PRs are authored as Mary),
+ *   - no `hold` label (the one escape hatch),
+ *   - not a bot (dependabot bumps are verified by a session against the
+ *     code path that uses the package; CLAUDE.md, platform rules).
+ *
+ * For such a PR, by GitHub's own mergeable_state:
+ *   clean     -> squash-merge
+ *   unstable  -> squash-merge only when every red check is non-blocking
+ *   behind    -> update-branch (merge main in) when run with a PAT; with the
+ *                default GITHUB_TOKEN, label `needs-session` instead, because
+ *                a push made with that token does not rerun CI and the PR
+ *                would sit with no checks forever
+ *   dirty     -> label `needs-session` (conflict only a session can resolve)
+ *   blocked   -> label `needs-session` when a blocking check failed; skip
+ *                while checks are still running
+ *
+ * Decisions live in `decide()` so they can be unit-tested without GitHub.
+ * The run fails loudly if the token cannot read the repository, so a dead
+ * PR_KEEPER_TOKEN shows up red instead of as a quiet no-op.
+ */
+"use strict";
+
+const API = "https://api.github.com";
+const NEEDS_SESSION = "needs-session";
+const HOLD = "hold";
+const NON_BLOCKING_CHECKS = new Set(["help-widget-answers"]);
+const FAILED_CONCLUSIONS = new Set(["failure", "timed_out", "cancelled", "action_required", "startup_failure"]);
+
+/** Checks CLAUDE.md documents as never holding a merge or a deploy. */
+function isNonBlockingCheck(name) {
+  return NON_BLOCKING_CHECKS.has(name) || /^Header rules - /.test(name);
+}
+
+/**
+ * Pure decision. `pr` is a GitHub pull object (draft, user.login, labels,
+ * mergeable_state); `failedChecks` are the names of check runs on the head
+ * that ended red. Returns { action, reason } with action one of
+ * merge | update | label | skip.
+ */
+function decide(pr, { owner, tokenKind, failedChecks = [] }) {
+  const login = (pr.user && pr.user.login) || "";
+  const labels = (pr.labels || []).map((l) => (typeof l === "string" ? l : l.name));
+  if (pr.draft) return { action: "skip", reason: "draft: the session has not marked it finished" };
+  if (labels.includes(HOLD)) return { action: "skip", reason: "`hold` label" };
+  if (/\[bot\]$/.test(login)) return { action: "skip", reason: "bot author: a session verifies dependency bumps" };
+  if (login !== owner) return { action: "skip", reason: `author ${login} is not the repository owner` };
+
+  const blocking = failedChecks.filter((n) => !isNonBlockingCheck(n));
+  switch (pr.mergeable_state) {
+    case "clean":
+      return { action: "merge", reason: "required checks green and up to date with main" };
+    case "unstable":
+      if (blocking.length) return { action: "label", reason: `failing checks: ${blocking.join(", ")}` };
+      return { action: "merge", reason: `only non-blocking checks are red (${failedChecks.join(", ")})` };
+    case "behind":
+      if (tokenKind === "pat") return { action: "update", reason: "behind main; merging main in so checks rerun" };
+      return { action: "label", reason: "behind main; GITHUB_TOKEN pushes do not rerun CI, so a session must update it" };
+    case "dirty":
+      return { action: "label", reason: "merge conflict with main" };
+    case "blocked":
+      if (blocking.length) return { action: "label", reason: `failing checks: ${blocking.join(", ")}` };
+      return { action: "skip", reason: "checks still running or a review is required" };
+    default:
+      return { action: "skip", reason: `mergeable_state ${pr.mergeable_state || "unknown"}` };
+  }
+}
+
+function makeClient(token, repo) {
+  async function call(method, path, body) {
+    const res = await fetch(`${API}${path}`, {
+      method,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "mmt-pr-keeper",
+        ...(body ? { "Content-Type": "application/json" } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const text = await res.text();
+    let json = null;
+    try { json = text ? JSON.parse(text) : null; } catch { json = { raw: text }; }
+    return { status: res.status, json };
+  }
+  const r = `/repos/${repo}`;
+  return {
+    repo: () => call("GET", r),
+    openPulls: async () => {
+      const all = [];
+      for (let page = 1; page <= 5; page += 1) {
+        const { status, json } = await call("GET", `${r}/pulls?state=open&per_page=100&page=${page}`);
+        if (status !== 200) throw new Error(`list pulls: HTTP ${status}`);
+        all.push(...json);
+        if (json.length < 100) break;
+      }
+      return all;
+    },
+    pull: (n) => call("GET", `${r}/pulls/${n}`),
+    checkRuns: (sha) => call("GET", `${r}/commits/${sha}/check-runs?per_page=100`),
+    merge: (n, title) => call("PUT", `${r}/pulls/${n}/merge`, { merge_method: "squash", commit_title: title }),
+    updateBranch: (n, sha) => call("PUT", `${r}/pulls/${n}/update-branch`, { expected_head_sha: sha }),
+    addLabel: (n, name) => call("POST", `${r}/issues/${n}/labels`, { labels: [name] }),
+    ensureLabel: (name, color, description) => call("POST", `${r}/labels`, { name, color, description }),
+  };
+}
+
+const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+/** GitHub computes mergeable_state lazily; poll a few times for a verdict. */
+async function pullWithState(client, number) {
+  for (let i = 0; i < 4; i += 1) {
+    const { status, json } = await client.pull(number);
+    if (status !== 200) throw new Error(`pull #${number}: HTTP ${status}`);
+    if (json.mergeable_state && json.mergeable_state !== "unknown") return json;
+    await sleep(3000);
+  }
+  const { json } = await client.pull(number);
+  return json;
+}
+
+async function failedChecksFor(client, sha) {
+  const { status, json } = await client.checkRuns(sha);
+  if (status !== 200) return [];
+  return (json.check_runs || [])
+    .filter((c) => c.status === "completed" && FAILED_CONCLUSIONS.has(c.conclusion))
+    .map((c) => c.name);
+}
+
+async function act(client, pr, decision, dry) {
+  if (dry) return `dry-run: would ${decision.action}`;
+  switch (decision.action) {
+    case "merge": {
+      const { status, json } = await client.merge(pr.number, `${pr.title} (#${pr.number})`);
+      return status === 200 ? "merged" : `merge refused: HTTP ${status} ${json && json.message}`;
+    }
+    case "update": {
+      const { status, json } = await client.updateBranch(pr.number, pr.head.sha);
+      return status === 202 ? "branch updated" : `update refused: HTTP ${status} ${json && json.message}`;
+    }
+    case "label": {
+      const has = (pr.labels || []).some((l) => l.name === NEEDS_SESSION);
+      if (has) return `already labeled ${NEEDS_SESSION}`;
+      const { status } = await client.addLabel(pr.number, NEEDS_SESSION);
+      return status === 200 ? `labeled ${NEEDS_SESSION}` : `label refused: HTTP ${status}`;
+    }
+    default:
+      return "skipped";
+  }
+}
+
+async function main() {
+  const token = process.env.GH_TOKEN;
+  const repo = process.env.GITHUB_REPOSITORY;
+  if (!token || !repo) throw new Error("GH_TOKEN and GITHUB_REPOSITORY are required");
+  const tokenKind = process.env.KEEPER_TOKEN_KIND === "pat" ? "pat" : "actions";
+  const dry = process.argv.includes("--dry-run");
+  const owner = repo.split("/")[0];
+  const client = makeClient(token, repo);
+
+  const probe = await client.repo();
+  if (probe.status !== 200) {
+    throw new Error(`token cannot read ${repo}: HTTP ${probe.status}. A dead PR_KEEPER_TOKEN is a failure, not a quiet run.`);
+  }
+  console.log(`pr-keeper: token=${tokenKind === "pat" ? "PR_KEEPER_TOKEN (updates behind branches)" : "GITHUB_TOKEN (labels behind branches; CI would not rerun on its pushes)"} repo=${repo}${dry ? " dry-run" : ""}`);
+
+  if (!dry) {
+    await client.ensureLabel(NEEDS_SESSION, "E63946", "pr-keeper: conflict, failing check or behind main; a session must finish this PR");
+    await client.ensureLabel(HOLD, "F3F4F6", "pr-keeper never touches this PR");
+  }
+
+  const rows = [];
+  for (const summary of await client.openPulls()) {
+    const pr = await pullWithState(client, summary.number);
+    const failedChecks = await failedChecksFor(client, pr.head.sha);
+    const decision = decide(pr, { owner, tokenKind, failedChecks });
+    const outcome = await act(client, pr, decision, dry);
+    rows.push({ number: pr.number, title: pr.title, state: pr.mergeable_state, action: decision.action, reason: decision.reason, outcome });
+    console.log(`#${pr.number} [${pr.mergeable_state}] ${decision.action}: ${decision.reason} -> ${outcome}`);
+  }
+
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const fs = require("fs");
+    const lines = ["## pr-keeper", "", `Token: ${tokenKind}. Open PRs: ${rows.length}.`, "", "| PR | state | action | outcome |", "|---|---|---|---|"];
+    for (const r of rows) lines.push(`| #${r.number} ${r.title} | ${r.state} | ${r.action} (${r.reason}) | ${r.outcome} |`);
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+  }
+}
+
+module.exports = { decide, isNonBlockingCheck, NON_BLOCKING_CHECKS, NEEDS_SESSION, HOLD };
+
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(`pr-keeper: ${err.message}`);
+    process.exit(1);
+  });
+}

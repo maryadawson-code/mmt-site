@@ -123,6 +123,7 @@ Mary's voice: warm but fierce, story-first, conversational, technical but access
 - No force push to main, no `--no-verify`, no secrets in output.
 - Prod env scripts: `netlify dev:exec -- node <script>` (use `--` or the CLI eats flags; set `NODE_PATH` to the repo `node_modules` for scratchpad scripts).
 - Content corpus: `node scripts/build-content-corpus.js` after any article, brief, contract, or vehicle change. On a merge conflict in the corpus JSONs, regenerate rather than hand-merge.
+- PRs never park on Mary (2026-12-10, `docs/sprints/2026-12-10-pr-keeper.md`): a session that opens a PR finishes it: when `test` is green, mark it ready and squash-merge, and merge `main` into any open owner PR that `main` has left behind (branch protection is strict on `test`). A session also sweeps open PRs at start: a superseded one closes with the superseding PR named, a `needs-session` one gets finished. `pr-keeper` (on push to main and every 4h) merges ready, green, owner-authored PRs and, with `PR_KEEPER_TOKEN`, updates behind ones. Draft means unfinished, `hold` means hands off, and a dependabot bump is verified by a session against the code path before it merges.
 - MissionPulse health-sweeps /newswire, /newsletter, /about, /glossary, /contract-tracker, /podcast, /resources, /topics every 30 minutes and triggers a rebuild on recovery. Shared learnings: `~/Projects/mmt-ops-exec/learnings.md`.
 
 ## Agent contract

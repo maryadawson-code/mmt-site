@@ -1,0 +1,48 @@
+# pr-keeper: finished pull requests never wait on Mary (authorized 2026-12-10).
+#
+# A ready (non-draft), owner-authored PR whose required checks are green is
+# squash-merged. One that fell behind main is brought up to date so its checks
+# rerun, but only when PR_KEEPER_TOKEN (a fine-grained PAT with contents and
+# pull-requests write) is set: a push made with the default GITHUB_TOKEN does
+# not rerun CI, so without the PAT such a PR is labeled `needs-session` for the
+# next session to finish. Conflicts and failing checks are labeled the same
+# way. Drafts, dependabot PRs and anything labeled `hold` are never touched.
+# Decisions: scripts/pr-keeper.js (unit-tested in tests/unit/pr-keeper.test.js).
+name: pr-keeper
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report decisions without merging, updating or labeling"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+      - name: Finish parked pull requests
+        env:
+          GH_TOKEN: ${{ secrets.PR_KEEPER_TOKEN || secrets.GITHUB_TOKEN }}
+          KEEPER_TOKEN_KIND: ${{ secrets.PR_KEEPER_TOKEN != '' && 'pat' || 'actions' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/pr-keeper.js ${{ inputs.dry_run == true && '--dry-run' || '' }}
