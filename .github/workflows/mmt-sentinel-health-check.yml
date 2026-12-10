@@ -20,6 +20,12 @@ jobs:
         run: |
           chmod +x scripts/mmt-health-check.sh
           RESULT=$(bash scripts/mmt-health-check.sh --json 2>&1) || true
+          # A crash is not a pass: the script must have printed its JSON report.
+          if ! jq -e '.status' <<<"$RESULT" >/dev/null 2>&1; then
+            echo "::error::health check produced no JSON report (script error); raw output follows"
+            echo "$RESULT"
+            exit 1
+          fi
           echo "result<<EOF" >> $GITHUB_OUTPUT
           echo "$RESULT" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT

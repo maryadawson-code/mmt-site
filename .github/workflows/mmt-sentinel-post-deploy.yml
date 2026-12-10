@@ -1,5 +1,10 @@
 name: MMT Sentinel Post-Deploy Verification
+# Netlify posts no GitHub deployment for this site, so deployment_status never
+# fired and this check had not run once before 2026-12-10. On a push to main it
+# now waits for Netlify to build and publish, then verifies production.
 on:
+  push:
+    branches: [main]
   deployment_status:
   workflow_dispatch: {}
 
@@ -9,14 +14,15 @@ permissions:
 
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
-      - name: Wait for CDN propagation
-        run: sleep 20
+      - name: Wait for Netlify to publish (push) or for the CDN (otherwise)
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then sleep 600; else sleep 20; fi
 
       - name: Verify deployment
         id: verify
