@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-07T16:37:37.421Z",
-  "total": 309,
+  "generated_at": "2026-12-10T12:43:12.769Z",
+  "total": 310,
   "note": "Public subset of mmt-content-corpus.json (premium=false items only, entitlement-gated fields removed). For unauthenticated endpoints. Per Sprint C 2026-05-14 and 2026-11-15.",
   "counts": {
-    "articles": 152,
+    "articles": 153,
     "contracts": 70,
     "glossary": 52,
     "idiq_vehicles": 35
@@ -2755,6 +2755,30 @@
       "premium": false
     },
     {
+      "id": "article-the-next-rung",
+      "type": "article",
+      "title": "The Next Rung",
+      "slug": "the-next-rung",
+      "date": "2026-12-08",
+      "description": "DHA's AI has learned to draft the note. In 2027 it is being asked to help decide who gets the appointment, and two documents due in March will set the terms: a plan to buy AI for scheduling and referrals on the 30th, and the agency's AI strategy on the 31st. The American Medical Association says clinical authority should be earned through evidence. Sorted by who makes the decision, the AI in military and veterans health sits on four rungs, and for each one the evidence, the contract language, and an office that could own the proof are already in hand. Four 90-day pilots could produce the rest before either paper is due.",
+      "tags": [
+        "artificial intelligence",
+        "AI governance",
+        "nurse advice line",
+        "scheduling and referrals",
+        "ambient AI scribes",
+        "MHS GENESIS",
+        "TRICARE",
+        "military health readiness",
+        "DHA campaign plan",
+        "VA community care",
+        "federal acquisition"
+      ],
+      "url": "/newsletter/the-next-rung/",
+      "excerpt": "The Next Rung DHA's AI has learned to draft the note. In 2027 it is being asked to help decide who gets the appointment, and two documents due in March will set the terms: a plan to buy AI for scheduling and referrals on the 30th, and the agency's AI strategy on the 31st. The American Medical Association says clinical authority should be earned through evidence. Sorted by who makes the decision, the AI in military and veterans health sits on four rungs, and for each one the evidence, the contract language, and an office that could own the proof are already in hand. Four 90-day pilots could produce the rest before either paper is due. Friends, One sentence in the Defense Health Agency's solicitation for its next nurse advice line deserves a wider audience. When software talks to a beneficiary, it has to say that it is software. [1] DHA wrote that rule for AI it has not bought. The solicitation allows AI triage only as an option the government must approve, and more than a year after proposals the contract still has no award. [1][2] Somebody thought about the person on the other end of the call first, and the rest of the agency's AI deserves the same order of operations. The next chance comes in March. On the 30th, Health Care Operations owes an acquisition strategy to modernize booking and bring AI into scheduling and referral workflows. On the 31st, the data office owes the agency's AI strategy. Both assignments come from this year's campaign plan. [3] The buying plan is due a day before the rules, so whatever goes into the first document will govern the software that arrives. Two sentences make a fair test for both papers. The first belongs to DHA's director, Vice Adm. Darin Via, in the campaign plan: everything DHA does \"exists for one reason, and that is to support warfighter readiness.\" [3] The second is the American Medical Association's, from its framework for agentic AI: \"Clinical authority should be earned through evidence.\" [4] An AI project should be able to answer to both, with a readiness number it moves and the proof that earned the authority it holds. Sorted by who makes the decision, the AI in military and veterans health sits on four rungs. On the first the AI drafts and a clinician signs, on the second it sorts and a person decides, on the third it acts while a person can step in, and on the fourth it decides. Each rung up needs more proof than the one below. Most of that proof, the contract language to require it, and an office that could own it are already inside the two departments. What is missing is the test, and four 90-day pilots could run it before either paper is due. Rung one: the AI drafts and a clinician signs DHA and VA are both on this rung at scale. Ambient listening, which drafts a clinic note from the conversation in the exam room, is available to more than 40,000 DHA providers and has produced more than 700,000 notes. [5] The tool is Oracle's Clinical AI Agent, running inside MHS GENESIS. [6] VA's AI scribes started at 10 medical centers in October 2025, reached every primary care team by June 2026, and had been used in more than 986,000 primary care appointments by September. [7][8] Most of DHA's other AI lives here too. Its first annual report on AI lists more than 400 projects, about 80 percent of them generative. [5] The evidence for this rung is the best in the field, and it is modest. A randomized trial of 238 physicians found that one scribe cut time in notes by 9.5 percent while a second showed no significant change, and another randomized trial found lower work exhaustion. [9] The largest multisite study measured 16 minutes saved for every eight hours of scheduled patients. [10] GAO adds three cautions for a buyer: accuracy is hard to verify, some tools do not keep the recording, and patients may not be told. [11] The rule worth copying is VA's. A veteran gives verbal consent before recording starts and can opt out \"at any time, even mid-visit,\" and the provider reviews and edits the note before signing it. [7] VA expanded in phases and is piloting specialties ahead of an enterprise contract. [8] Dr. Jesus Caban, DHA's chief data and analytics officer, drew the same line in August when he said that \"AI-first does not mean AI-only or AI-dependent.\" [12] The proof still owed here is an outcome. The campaign plan gives ambient listening a target of 67 percent of eligible provider roles and encounters by May 30, which measures use. The same plan aims to cut burnout and intention to leave by 10 percent, which is the result the scribe is bought to deliver. [3] The Office of Warfighter Health Advantage owns the workforce dashboard. When the adoption target comes due, it could report burnout among ambient users against non-users, beside an error rate from an audited sample of notes. One drafting job crosses departments. DHA's report gives a single example of AI at the handoff to VA, software that drafts the narrative summaries used in disability evaluations. VA's claims software later reads the same record and writes its own digest \"with page numbers and hyperlinks to the original source.\" [5][13] A summary drafted to VA's page-link standard at a military hospital could travel with the case and be checked by VA against the record, and the executive order's review of both departments' IT contracts, due about January 6, is a place to require it. [14] A draft is a forgiving place to build the habit of review, because a wrong sentence sits there until a clinician catches it. The rungs above are less forgiving. Rung two: the AI sorts and a person decides The readiness arithmetic starts here. The campaign plan's first line of effort is graded in lost warrior days, with access standards for active-duty members of one day for acute care, seven for routine care, and fifteen for a first specialty visit. [3] In June a senior DHA official gave industry the director's version of that arithmetic, his message to the Joint Staff and the combatant commands: \"I'm going to give you 1000 more people on the boat.\" [15] The latest annual report to Congress shows the distance still to cover. In fiscal 2024 the third-next-available appointment for care needed within 24 hours averaged 2.8 days against a one-day standard. Referrals were dispositioned within a business day 86 percent of the time against a standard of 90, and 27.5 percent of specialty care went to the network against a goal of 10.7. [16] AI that sorts patients, calls, and referrals works on those numbers directly, and four pieces of it are on DHA's calendar. Medical Affairs owed an algorithm by October 31 to put active-duty members first in line for mental health and musculoskeletal specialty care, and its status has not been published. A module of PARATUS, the readiness platform, is due inside MHS GENESIS by June 30 to flag a probable deployment-limiting condition and require the provider to acknowledge it. [3] The nurse line solicitation would let AI handle intake while a registered nurse makes the triage decision. [1] A draft work statement for an enterprise referral and care coordination center, released October 30, asks for models that forecast capacity, predict no-shows, and find specialty referrals leaving for private sector care that a military hospital could take back. [17] The nurse line is the part of this that already works. It directs more than 530,000 callers a year, 82 percent of them enrolled at a military hospital, and DHA's survey puts caller satisfaction above 91 percent. [16] The call ends at triage. Under DHA's instruction for the line, a nurse can book only care needed within 24 hours, so a caller who needs a routine visit or a specialist hangs up and starts again at another door. [18] The evidence on AI at this rung is thin, and it teaches more than the scribe trials do. A 2026 meta-analysis found that large language models triage about as well as clinicians in studies that were mostly retrospective. It identified three prospective triage studies and ",
+      "premium": false
+    },
+    {
       "id": "contract-community-care-network-next-gen-ccn-ng-",
       "type": "contract_intel",
       "title": "Community Care Network Next Gen (CCN NG)",
@@ -2807,7 +2831,7 @@
       "type": "contract_intel",
       "title": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "slug": "dha-data-governance-data-methods-and-strategy-ht001126ce015-",
-      "date": "2026-12-06",
+      "date": "2026-12-09",
       "description": "Update Oct 19, 2026: awarded. USASpending carries contract HT001126CE015 to Taurian Consulting 2 LLC (the Guidehouse and ReefPoint joint venture I reported in the Sep 11, 2026 brief) at $8,466,696,",
       "tags": [
         "Defense Health Agency (DHA)",
@@ -2951,7 +2975,7 @@
       "type": "contract_intel",
       "title": "VA IE&O (TISTA, task order 36C10B26F0468)",
       "slug": "va-ie-o-tista-task-order-36c10b26f0468-",
-      "date": "2026-12-06",
+      "date": "2026-12-09",
       "description": "Update Oct 5, 2026: OrangeSlices reported on Oct 2, 2026 that TISTA Science and Technology won a 5-year VA IE&O award, task order 36C10B26F0468 at about $164.1M, over 14 other",
       "tags": [
         "Department of Veterans Affairs / VA TAC",
@@ -3095,7 +3119,7 @@
       "type": "contract_intel",
       "title": "VA Health Connect / IHT 2.0",
       "slug": "va-health-connect-iht-2-0",
-      "date": "2026-12-06",
+      "date": "2026-12-09",
       "description": "Update Oct 5, 2026: OrangeSlices reports that the IHT 2.0 protest forced VHA to award sole-source bridges for continuity, including a health informatics professional and technical services bridge to SDVOSB",
       "tags": [
         "Department of Veterans Affairs / VHA",
@@ -3431,7 +3455,7 @@
       "type": "contract_intel",
       "title": "Swingtide — Market Intelligence Support",
       "slug": "swingtide-market-intelligence-support",
-      "date": "2026-12-06",
+      "date": "2026-12-09",
       "description": "Update Aug 17, 2026: Swingtide Inc awarded a 10-month DHA PEO DHMS Market Intelligence Support Services contract, HT003826CE001, $745,000, single bidder, posted January 2026. Market intelligence support, ~$745K, awarded Jan",
       "tags": [
         "Defense Health Agency",
@@ -3543,7 +3567,7 @@
       "type": "contract_intel",
       "title": "IHS Four Directions Warehouse (4DW) — Clinical Data Repository",
       "slug": "ihs-four-directions-warehouse-4dw-clinical-data-repository",
-      "date": "2026-12-06",
+      "date": "2026-12-09",
       "description": "Update Aug 17, 2026: Cherokee Nation Integrated Health, LLC won the IHS 4DW modernization contract (140D0424C0039), $36,367,134.84, PoP Sept 24, 2024 to Sept 23, 2029; ISBEE set-aside. IHS Health IT",
       "tags": [
         "Indian Health Service (IHS) / HHS",
