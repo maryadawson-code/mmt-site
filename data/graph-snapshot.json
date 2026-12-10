@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-15T19:59:53.737Z",
-  "node_count": 518,
+  "generated_at": "2026-12-10T12:54:08.002Z",
+  "node_count": 527,
   "edge_count": 766,
   "nodes": [
     {
@@ -663,7 +663,7 @@
         "classification": "Solicitation",
         "status": "awarded",
         "naics": "541512",
-        "last_verified": "2026-11-14"
+        "last_verified": "2026-12-09"
       }
     },
     {
@@ -774,7 +774,7 @@
         "classification": "Vendor-Announced",
         "status": "awarded",
         "naics": "541512",
-        "last_verified": "2026-11-14"
+        "last_verified": "2026-12-09"
       }
     },
     {
@@ -961,7 +961,7 @@
         "classification": "IDIQ",
         "status": "awarded",
         "naics": "621999",
-        "last_verified": "2026-11-14"
+        "last_verified": "2026-12-09"
       }
     },
     {
@@ -1378,7 +1378,7 @@
         "classification": "Award",
         "status": "awarded",
         "naics": "541618",
-        "last_verified": "2026-11-14"
+        "last_verified": "2026-12-09"
       }
     },
     {
@@ -1473,7 +1473,7 @@
         "classification": "Award",
         "status": "awarded",
         "naics": "541519",
-        "last_verified": "2026-11-14"
+        "last_verified": "2026-12-09"
       }
     },
     {
@@ -2295,7 +2295,15 @@
       "type": "Person",
       "canonical_name": "Dr. Matthew G. Clark",
       "properties": {
-        "title": "Assistant Director, Research, Development & Acquisition; Component Acquisition Executive (Confirmed)"
+        "title": "Assistant Director, Research, Development & Acquisition; Component Acquisition Executive (Confirmed); Senior Procurement Executive (reported)"
+      }
+    },
+    {
+      "id": "mr-brett-scheideman",
+      "type": "Person",
+      "canonical_name": "Mr. Brett Scheideman",
+      "properties": {
+        "title": "Acting Principal Deputy, AD-RDA / Deputy Component Acquisition Executive"
       }
     },
     {
@@ -2303,7 +2311,7 @@
       "type": "Person",
       "canonical_name": "Rear Adm. Ivonne Arena",
       "properties": {
-        "title": "Principal Deputy, AD-RDA/CAE"
+        "title": "Former Acting AD-RDA / Component Acquisition Executive; current seat not publicly posted"
       }
     },
     {
@@ -2371,6 +2379,62 @@
       }
     },
     {
+      "id": "dr-jesus-caban",
+      "type": "Person",
+      "canonical_name": "Dr. Jesus Caban",
+      "properties": {
+        "title": "Chief Data and Artificial Intelligence Officer (CDAO); inside OWHA"
+      }
+    },
+    {
+      "id": "cdr-john-de-geus-md-usn",
+      "type": "Person",
+      "canonical_name": "CDR John de Geus, MD, USN",
+      "properties": {
+        "title": "Information and Innovation Lead, OWHA"
+      }
+    },
+    {
+      "id": "ms-dawn-herman",
+      "type": "Person",
+      "canonical_name": "Ms. Dawn Herman",
+      "properties": {
+        "title": "Chief, Readiness, Strategy and Business Innovation (Data and Analytics)"
+      }
+    },
+    {
+      "id": "mr-matthew-motley",
+      "type": "Person",
+      "canonical_name": "Mr. Matthew Motley",
+      "properties": {
+        "title": "Performance to Plan (P2P) Lead, OWHA"
+      }
+    },
+    {
+      "id": "mr-erick-vines",
+      "type": "Person",
+      "canonical_name": "Mr. Erick Vines",
+      "properties": {
+        "title": "Chief, Business Integration Division (BID) (reported)"
+      }
+    },
+    {
+      "id": "lt-col-zachary-sonnier",
+      "type": "Person",
+      "canonical_name": "Lt Col Zachary Sonnier",
+      "properties": {
+        "title": "Chief Health Informatics Officer (reported)"
+      }
+    },
+    {
+      "id": "ms-christine-sordillo",
+      "type": "Person",
+      "canonical_name": "Ms. Christine Sordillo",
+      "properties": {
+        "title": "Deputy Senior Procurement Executive (reported)"
+      }
+    },
+    {
       "id": "mr-pat-flanders",
       "type": "Person",
       "canonical_name": "Mr. Pat Flanders",
@@ -2392,6 +2456,14 @@
       "canonical_name": "Rear Adm. Sara Newman",
       "properties": {
         "title": "Director, DHA-Public Health"
+      }
+    },
+    {
+      "id": "mr-dan-gall",
+      "type": "Person",
+      "canonical_name": "Mr. Dan Gall",
+      "properties": {
+        "title": "Director, TRICARE Health Plan (reported)"
       }
     },
     {
@@ -4328,6 +4400,72 @@
       }
     },
     {
+      "id": "article-the-help-is-already-wrapped",
+      "type": "Article",
+      "canonical_name": "The Help Is Already Wrapped",
+      "properties": {
+        "slug": "the-help-is-already-wrapped",
+        "type": "article",
+        "url": "/newsletter/the-help-is-already-wrapped/",
+        "published": "2026-11-17"
+      }
+    },
+    {
+      "id": "article-the-week-everything-broke",
+      "type": "Article",
+      "canonical_name": "The Week Everything Broke",
+      "properties": {
+        "slug": "the-week-everything-broke",
+        "type": "article",
+        "url": "/newsletter/the-week-everything-broke/",
+        "published": "2026-11-20"
+      }
+    },
+    {
+      "id": "article-the-pencil-test",
+      "type": "Article",
+      "canonical_name": "The Pencil Test",
+      "properties": {
+        "slug": "the-pencil-test",
+        "type": "article",
+        "url": "/newsletter/the-pencil-test/",
+        "published": "2026-11-24"
+      }
+    },
+    {
+      "id": "article-it-cant-all-be-hype",
+      "type": "Article",
+      "canonical_name": "It Can't All Be Hype",
+      "properties": {
+        "slug": "it-cant-all-be-hype",
+        "type": "article",
+        "url": "/newsletter/it-cant-all-be-hype/",
+        "published": "2026-12-01"
+      }
+    },
+    {
+      "id": "article-hurry-up-and-wait",
+      "type": "Article",
+      "canonical_name": "Hurry Up and Wait",
+      "properties": {
+        "slug": "hurry-up-and-wait",
+        "type": "article",
+        "url": "/newsletter/hurry-up-and-wait/",
+        "published": "2026-12-04"
+      }
+    },
+    {
+      "id": "article-the-next-rung",
+      "type": "Article",
+      "canonical_name": "The Next Rung",
+      "properties": {
+        "slug": "the-next-rung",
+        "type": "article",
+        "url": "/newsletter/the-next-rung/",
+        "published": "2026-12-08"
+      }
+    },
+    {
       "id": "article-capture-corner-2026-04-29",
       "type": "Article",
       "canonical_name": "DHA Reorganization: Sixteen Changes, Five That Move Your Pipeline",
@@ -4834,80 +4972,14 @@
       }
     },
     {
-      "id": "article-premium-briefs-2026-03-21",
+      "id": "article-capture-corner-2026-11-20",
       "type": "Article",
-      "canonical_name": "Week of March 21, 2026",
+      "canonical_name": "Who Keeps the Inventory",
       "properties": {
-        "slug": "/premium/briefs/2026-03-21",
+        "slug": "capture-corner-2026-11-20",
         "type": "premium_brief",
-        "url": "/premium/briefs/2026-03-21",
-        "published": "2026-03-21"
-      }
-    },
-    {
-      "id": "article-premium-briefs-2026-03-28",
-      "type": "Article",
-      "canonical_name": "Week of March 28, 2026",
-      "properties": {
-        "slug": "/premium/briefs/2026-03-28",
-        "type": "premium_brief",
-        "url": "/premium/briefs/2026-03-28",
-        "published": "2026-03-28"
-      }
-    },
-    {
-      "id": "article-premium-briefs-2026-04-04",
-      "type": "Article",
-      "canonical_name": "Week of April 4, 2026",
-      "properties": {
-        "slug": "/premium/briefs/2026-04-04",
-        "type": "premium_brief",
-        "url": "/premium/briefs/2026-04-04",
-        "published": "2026-04-04"
-      }
-    },
-    {
-      "id": "article-premium-briefs-2026-04-11",
-      "type": "Article",
-      "canonical_name": "Week of April 11, 2026",
-      "properties": {
-        "slug": "/premium/briefs/2026-04-11",
-        "type": "premium_brief",
-        "url": "/premium/briefs/2026-04-11",
-        "published": "2026-04-11"
-      }
-    },
-    {
-      "id": "article-premium-briefs-rhrp-2026-04",
-      "type": "Article",
-      "canonical_name": "RHRP-4 Market Intelligence Dashboard",
-      "properties": {
-        "slug": "/premium/briefs/rhrp-2026-04",
-        "type": "premium_brief",
-        "url": "/premium/briefs/rhrp-2026-04",
-        "published": "2026-04"
-      }
-    },
-    {
-      "id": "article-premium-capture-corner-2026-04-21",
-      "type": "Article",
-      "canonical_name": "8(a) Dismantling Tactical Intelligence for Federal Health IT",
-      "properties": {
-        "slug": "/premium/capture-corner/2026-04-21",
-        "type": "capture_corner",
-        "url": "/premium/capture-corner/2026-04-21",
-        "published": "2026-04-21"
-      }
-    },
-    {
-      "id": "article-premium-monthly-2026-02",
-      "type": "Article",
-      "canonical_name": "February 2026 — DOGE Impact Assessment",
-      "properties": {
-        "slug": "/premium/monthly/2026-02",
-        "type": "monthly_brief",
-        "url": "/premium/monthly/2026-02",
-        "published": "2026-02"
+        "url": "/premium/briefs/capture-corner-2026-11-20.html",
+        "published": "2026-11-20"
       }
     }
   ],
@@ -7200,7 +7272,16 @@
       "to_id": "dha",
       "relation": "leads",
       "properties": {
-        "title": "Assistant Director, Research, Development & Acquisition; Component Acquisition Executive (Confirmed)"
+        "title": "Assistant Director, Research, Development & Acquisition; Component Acquisition Executive (Confirmed); Senior Procurement Executive (reported)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "mr-brett-scheideman",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Acting Principal Deputy, AD-RDA / Deputy Component Acquisition Executive"
       },
       "weight": 1
     },
@@ -7209,7 +7290,7 @@
       "to_id": "dha",
       "relation": "leads",
       "properties": {
-        "title": "Principal Deputy, AD-RDA/CAE"
+        "title": "Former Acting AD-RDA / Component Acquisition Executive; current seat not publicly posted"
       },
       "weight": 1
     },
@@ -7286,6 +7367,69 @@
       "weight": 1
     },
     {
+      "from_id": "dr-jesus-caban",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Chief Data and Artificial Intelligence Officer (CDAO); inside OWHA"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "cdr-john-de-geus-md-usn",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Information and Innovation Lead, OWHA"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "ms-dawn-herman",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Chief, Readiness, Strategy and Business Innovation (Data and Analytics)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "mr-matthew-motley",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Performance to Plan (P2P) Lead, OWHA"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "mr-erick-vines",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Chief, Business Integration Division (BID) (reported)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "lt-col-zachary-sonnier",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Chief Health Informatics Officer (reported)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "ms-christine-sordillo",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Deputy Senior Procurement Executive (reported)"
+      },
+      "weight": 1
+    },
+    {
       "from_id": "mr-pat-flanders",
       "to_id": "dha",
       "relation": "leads",
@@ -7309,6 +7453,15 @@
       "relation": "leads",
       "properties": {
         "title": "Director, DHA-Public Health"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "mr-dan-gall",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Director, TRICARE Health Plan (reported)"
       },
       "weight": 1
     },
@@ -8759,6 +8912,69 @@
       "weight": 1
     },
     {
+      "from_id": "article-the-pencil-test",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-pencil-test",
+      "to_id": "dhp",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-it-cant-all-be-hype",
+      "to_id": "far",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-it-cant-all-be-hype",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-hurry-up-and-wait",
+      "to_id": "far",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-hurry-up-and-wait",
+      "to_id": "general-services-administration",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-next-rung",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-next-rung",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-next-rung",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "article-capture-corner-2026-04-29",
       "to_id": "dhmsm",
       "relation": "mentions",
@@ -9746,134 +9962,8 @@
       "weight": 1
     },
     {
-      "from_id": "article-premium-briefs-2026-03-21",
-      "to_id": "federal-ehr",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-2026-03-21",
-      "to_id": "hcds",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-2026-03-21",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-2026-03-28",
-      "to_id": "fda-sentinel-3-0",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-2026-03-28",
-      "to_id": "hcds",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-2026-03-28",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-2026-04-04",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-2026-04-11",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-rhrp-2026-04",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-rhrp-2026-04",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-rhrp-2026-04",
-      "to_id": "ota",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-briefs-rhrp-2026-04",
-      "to_id": "rhrp-4",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-capture-corner-2026-04-21",
-      "to_id": "oasis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-capture-corner-2026-04-21",
-      "to_id": "ota",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-02",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-02",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-02",
-      "to_id": "t4ng2",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-02",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-02",
-      "to_id": "va-oit",
+      "from_id": "article-capture-corner-2026-11-20",
+      "to_id": "far",
       "relation": "mentions",
       "properties": {},
       "weight": 1
