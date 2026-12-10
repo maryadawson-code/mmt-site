@@ -1,99 +1,152 @@
 {
   "_schema": {
     "version": "1.0",
-    "last_updated": "2026-09-10",
+    "last_updated": "2026-10-20",
     "source_note": "Profiles sourced from official agency leadership pages. Each profile cites its source URL. Quarterly refresh cadence per PAYWALL-ENRICHMENT.md item 4. Per-person verified_date/verification_note override the block date when a name was last confirmed on an older page pull."
   },
   "agencies": [
     {
       "agency_code": "DHA",
       "agency_name": "Defense Health Agency",
-      "source_url": "https://www.dha.mil/About-DHA/Organizational-Structure-NEW",
-      "verified_date": "2026-07-09",
+      "source_url": "https://dha.mil/About-DHA/Organizational-Structure",
+      "verified_date": "2026-10-19",
+      "note": "The dha.mil Organizational Structure page (read 2026-10-19, undated) lists six principals: Director, Deputy Director, Command Senior Enlisted Leader and the three Assistant Directors. Everyone else in this block comes from DHA briefings and the Director's 21 SEP 2026 leadership message and carries a per-person date.",
       "people": [
         {
           "name": "Vice Adm. Darin K. Via, MC, USN",
           "title": "Director",
           "scope": "Operates DHA enterprise — MHS GENESIS sustainment, MTF management, military health benefits.",
-          "why_watch": "Reports to ASW(HA). Owns the operational health-IT footprint that contractors deliver against."
+          "why_watch": "Reports to ASW(HA). Owns the operational health-IT footprint that contractors deliver against.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Director on the dha.mil Organizational Structure page, read 2026-10-19."
         },
         {
           "name": "Dr. David J. Smith",
           "title": "Deputy Director",
           "scope": "Day-to-day DHA enterprise operations.",
-          "why_watch": "Where the operational decisions on DHMSM sustainment and HCDS task-order execution actually land."
+          "why_watch": "Where the operational decisions on DHMSM sustainment and HCDS task-order execution actually land.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Deputy Director on the dha.mil Organizational Structure page, read 2026-10-19."
         },
         {
           "name": "Force Master Chief PatrickPaul \"PaP\" Mangaran",
           "title": "Command Senior Enlisted Leader",
           "scope": "Senior enlisted advisor to the DHA Director.",
-          "why_watch": "Voice for the military beneficiary side of MHS GENESIS rollout and clinical-IT usability."
+          "why_watch": "Voice for the military beneficiary side of MHS GENESIS rollout and clinical-IT usability.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Command Senior Enlisted Leader on the dha.mil Organizational Structure page, read 2026-10-19 (the page renders the name as PatrickPaul C. Mangaran)."
         },
         {
-          "name": "Brig. Gen. Bill A. Soliz",
-          "title": "Acting Assistant Director, Healthcare Administration & Operations",
-          "scope": "AD-HCAO portfolio — markets, MTF operations, healthcare ops PMOs.",
-          "why_watch": "Per the April 2026 reorg, AD-HCAO oversees one of four IOC PMO clusters. Five PMOs roll up here through FOC."
+          "name": "Mr. William Walker",
+          "title": "Assistant Director, Healthcare Administration and Operations",
+          "scope": "AD-HCAO portfolio — markets, MTF operations, healthcare ops PMOs. Succeeds Brig. Gen. Bill A. Soliz, who held the seat in an acting capacity from the April 2026 restructuring.",
+          "why_watch": "Per the April 2026 reorg, AD-HCAO oversees one of four IOC PMO clusters. Five PMOs roll up here through FOC. The seat is no longer acting, so a commitment made here holds.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the dha.mil Organizational Structure page as Assistant Director, Healthcare Administration and Operations, with no Acting designation, read 2026-10-19. No dha.mil biography is linked and no appointment date is published; background pending official confirmation."
         },
         {
           "name": "Dr. Matthew G. Clark",
           "title": "Assistant Director, Research, Development & Acquisition; Component Acquisition Executive (Confirmed)",
-          "scope": "AD-RDA — DHA acquisition authority, including PEO DHMS and PEO Medical Systems oversight. Confirmed to the seat in 2026, succeeding RDML Ivonne Arena, who held it in an Acting capacity through the IOC stand-up.",
-          "why_watch": "The confirmed CAE for DHA — the seat is no longer Acting. Final acquisition decision authority for medical systems and informatics buys at the component level."
+          "scope": "Component Acquisition Executive for DHA: final component-level acquisition authority over medical systems, medical products and medical digital solutions. Named AD-RDA/CAE by the DHA Director on 21 SEP 2026. The Director says he came from command of NATO's Supreme Headquarters Allied Powers Europe Healthcare Facility and the Brussels Army Health Clinic in Belgium, with a career across defense, global public health, science and technology.",
+          "why_watch": "Every component-level health IT and medical systems buy runs through this seat. It is no longer acting, so a commitment made here holds. He inherits the three portfolio acquisition executives stood up through FOC.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the dha.mil Organizational Structure page as Assistant Director, Research, Development & Acquisition/Component Acquisition Executive, read 2026-10-19 (no bio linked). Appointment first carried in the DHA Director leadership message \"Key DHA HQ Personnel Updates\", VADM Darin K. Via, 21 SEP 2026 (milsuite Leadership Messages; not a public link). Provided to MMT by Mary Womack. Trade press reported the appointment separately (BioBuzz, OrangeSlices AI), rendering his experience as more than 26 years against the Director's 25, so MMT prints no year count."
         },
         {
-          "name": "Mr. Brett Scheideman",
-          "title": "Acting Principal Deputy RDA / Deputy CAE (DCAE)",
-          "scope": "NH-IV. S&T, Chief Scientist, Research Support, Industry Engagement, Agreements & Partnerships, Category Management, Acquisition Workforce. Co-chairs WMSIB.",
-          "why_watch": "Industry-engagement and category-management decisions land here. First call for partnering and market research."
+          "name": "Rear Adm. Ivonne Arena",
+          "title": "Principal Deputy, AD-RDA/CAE",
+          "scope": "Principal deputy to the Component Acquisition Executive, the seat MMT's chart carries as Deputy CAE. Held AD-RDA/CAE in an acting capacity through the IOC stand-up until Dr. Clark was named on 21 SEP 2026. Not yet reflected on dha.mil as of 2026-09-25; pending official confirmation.",
+          "why_watch": "She ran the acquisition shop through the reorg, so she carries how the three portfolio acquisition executives were actually built. The Deputy CAE co-chairs the Warfighter Modernization and Support Integration Board with OWHA.",
+          "verified_date": "2026-09-25",
+          "verification_note": "DHA Director leadership message \"Key DHA HQ Personnel Updates\", VADM Darin K. Via, 21 SEP 2026 (milsuite Leadership Messages; not a public link). Provided to MMT by Mary Womack. Her dha.mil bio still reads Acting Assistant Director for Research, Development and Acquisition/Component Acquisition Executive, so the Principal Deputy move is single-source."
         },
         {
           "name": "Mr. James Perkins",
           "title": "Portfolio Acquisition Executive, Medical Digital Solutions (PAE MDS) — Confirmed; the seat succeeding PEO DHMS",
           "scope": "MHS GENESIS, JOMIS, EIDS. PAE MDS absorbs the PEO DHMS and PEO Medical Systems portfolios at FOC. EHR portfolio acquisition reporting runs directly to USD(A&S). Oversees the HCDS recompete (award target July 2026).",
-          "why_watch": "Confirmed in his PAE seat (Portfolio Acquisition Executive, Medical Digital Solutions) in 2026, after the June 9 All Hands — filling the PAE MDS assignment the deck still listed as open. Owns the largest DHA software portfolio, so the HCDS recompete and Oracle/Cerner interoperability are the watch items."
+          "why_watch": "Confirmed in his PAE seat (Portfolio Acquisition Executive, Medical Digital Solutions) in 2026, after the June 9 All Hands — filling the PAE MDS assignment the deck still listed as open. Owns the largest DHA software portfolio, so the HCDS recompete and Oracle/Cerner interoperability are the watch items.",
+          "verified_date": "2026-09-25",
+          "verification_note": "Not listed on the dha.mil Organizational Structure page (which stops at the Assistant Directors). Source is the AD-RDA All Hands 09 JUN 2026 deck and the July 2026 confirmations. Last confirmed 2026-09-25."
         },
         {
           "name": "Ms. Caitlyn Felkoski",
           "title": "Acting Portfolio Acquisition Executive, Medical Products (NH-IV)",
           "scope": "Medical devices, equipment, warfighter readiness/expeditionary medicine, simulation & training. Stands up at IOC.",
-          "why_watch": "One of three new PAEs replacing the PEO Medical Systems construct. Owns medical-products and devices buys."
+          "why_watch": "One of three new PAEs replacing the PEO Medical Systems construct. Owns medical-products and devices buys.",
+          "verified_date": "2026-09-25",
+          "verification_note": "Not listed on the dha.mil Organizational Structure page. Source is the AD-RDA All Hands 09 JUN 2026 deck. Last confirmed 2026-09-25."
         },
         {
           "name": "Mrs. Madeleine Friedman",
           "title": "Acting Portfolio Acquisition Executive, Medical Services",
           "scope": "Enterprise medical services, reserve health readiness, virtual health, TRICARE acquisition cell, Acquisition of Services Center of Excellence. Stands up at IOC.",
-          "why_watch": "Services-side PAE. TRICARE and reserve-health services acquisitions route here."
+          "why_watch": "Services-side PAE. TRICARE and reserve-health services acquisitions route here.",
+          "verified_date": "2026-09-25",
+          "verification_note": "Not listed on the dha.mil Organizational Structure page. Source is the AD-RDA All Hands 09 JUN 2026 deck. Last confirmed 2026-09-25."
         },
         {
           "name": "Mr. James Watkins",
           "title": "Director, DHA Contracting Activity (DHACA)",
           "scope": "Executes contract awards across the DHA enterprise. Receives USAHCA/USAMHCA workload and staff transition by FOC.",
-          "why_watch": "Every DHA award flows through DHACA. Expect workload and staffing pressure as USAHCA folds in by FOC."
+          "why_watch": "Every DHA award flows through DHACA. Expect workload and staffing pressure as USAHCA folds in by FOC.",
+          "verified_date": "2026-09-25",
+          "verification_note": "Not listed on the dha.mil Organizational Structure page. Source is the AD-RDA All Hands 09 JUN 2026 deck. Last confirmed 2026-09-25."
         },
         {
           "name": "Brig. Gen. Constance L. Jenkins",
           "title": "Commander, DHA Research & Development / Medical Research & Development Command (MRDC); Director of Research & Development, DHA",
           "scope": "DHA R&D enterprise after the Army-to-DHA transfer. Direct report under AD-RDA. Assumed command 10 July 2026, succeeding Maj. Gen. Paula Lodi.",
-          "why_watch": "FY2027 RDTE down ~59% vs FY2026 enacted. Research-to-acquisition 'valley of death' is the strategic risk; TATRC/MRDC future under review."
+          "why_watch": "FY2027 RDTE down ~59% vs FY2026 enacted. Research-to-acquisition 'valley of death' is the strategic risk; TATRC/MRDC future under review.",
+          "verified_date": "2026-09-25",
+          "verification_note": "Not listed on the dha.mil Organizational Structure page. Source is the DHA R&D-MRDC change of command, 10 JUL 2026. Last confirmed 2026-09-25."
         },
         {
           "name": "Mr. Michael Emerson",
           "title": "Assistant Director, Support, Personnel & Financial Operations",
           "scope": "AD-SPFO — comptroller, personnel, contracting support functions.",
-          "why_watch": "Owns the financial machinery behind every DHA buy. Budget execution lives here."
+          "why_watch": "Owns the financial machinery behind every DHA buy. Budget execution lives here.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the dha.mil Organizational Structure page as Assistant Director, Support, Personnel, & Financial Operations, read 2026-10-19."
+        },
+        {
+          "name": "Brig. Gen. Jason Lennen",
+          "title": "Director, Office of Warfighter Health Advantage (OWHA)",
+          "scope": "Leads OWHA, created in the April 2026 reorg, which consolidated the former DIG, CDAO, BID, Digital Health Integration Office and SIG functions: data, analytics, AI and machine learning, and digital health. Came from the Air Force Surgeon General's office, where he was Director of Policy and Resources. Succeeds Rear Adm. Tracy Farrill. Not yet reflected on dha.mil as of 2026-09-25; pending official confirmation.",
+          "why_watch": "The DHA Director describes OWHA as setting strategy and determining what technologies and tools execute it, so this office frames the requirement before acquisition sees it. A policy and resources background points at funding lines and requirements rather than tooling.",
+          "verified_date": "2026-09-25",
+          "verification_note": "DHA Director leadership message \"Key DHA HQ Personnel Updates\", VADM Darin K. Via, 21 SEP 2026 (milsuite Leadership Messages; not a public link). Provided to MMT by Mary Womack. His af.mil biography confirms the Air Force seat he leaves (Director of Policy and Resources, Office of the Surgeon General; the Air Force Medical Service renders it Director, Medical Policy and Resources). No public source places him at DHA yet."
         },
         {
           "name": "Rear Adm. Tracy Farrill",
-          "title": "Director, Office of Warfighter Health Advantage (OWHA)",
-          "scope": "Leads the new OWHA, established in the April 2026 reorg and reporting to the DHA Deputy Director. Consolidates the former DIG, CDAO, BID, Digital Health Integration Office, and SIG functions — data, analytics, AI/ML, and digital health.",
-          "why_watch": "OWHA is the new front door for enterprise data, analytics, AI/ML, and digital-health modernization. Co-chairs the Warfighter Modernization & Support Integration Board (WMSIB) with the DCAE. AI/data/digital-health capability now routes through this office."
+          "title": "Retiring; former Director, Office of Warfighter Health Advantage (OWHA)",
+          "scope": "Stood up and led OWHA from the April 2026 reorg. The DHA Director announced on 21 SEP 2026 that she is retiring after 34 years of service, crediting roughly seven years at DHA on digital health integration and organizational and innovation work. No public retirement notice as of 2026-09-25; DHA's 14 AUG 2026 article still lists her as OWHA director.",
+          "why_watch": "If your digital health or AI relationship at DHA ran through her, it now runs through Brig. Gen. Jason Lennen. Re-introduce before the next requirement cycle.",
+          "verified_date": "2026-09-25",
+          "verification_note": "DHA Director leadership message \"Key DHA HQ Personnel Updates\", VADM Darin K. Via, 21 SEP 2026 (milsuite Leadership Messages; not a public link). Provided to MMT by Mary Womack. MMT does not characterize her service branch: public sources are inconsistent about whether she is U.S. Public Health Service Commissioned Corps or Navy."
         },
         {
           "name": "Mr. Pat Flanders",
           "title": "Chief Information Officer (J-6) — Confirmed",
           "scope": "DHA enterprise IT and the J-6 Chief Information Office. J-6 transitions under AD-SPFO at FOC (19 July 2026).",
-          "why_watch": "Confirmed as the DHA CIO after the June 9, 2026 All Hands. Owns the enterprise IT and cyber layer beneath MHS GENESIS and the DHMS portfolio; the J-6 CIO shop is a required stop for infrastructure, hosting, and cybersecurity requirements."
+          "why_watch": "Confirmed as the DHA CIO after the June 9, 2026 All Hands. Owns the enterprise IT and cyber layer beneath MHS GENESIS and the DHMS portfolio; the J-6 CIO shop is a required stop for infrastructure, hosting, and cybersecurity requirements.",
+          "verified_date": "2026-09-25",
+          "verification_note": "Not listed on the dha.mil Organizational Structure page. Source is the July 2026 confirmation after the 09 JUN 2026 All Hands and the DHITS 2026 J-6 panel. Last confirmed 2026-09-25."
+        },
+        {
+          "name": "Col. Valerie Sams",
+          "title": "Chief, Joint Trauma System (JTS)",
+          "scope": "Leads the Joint Trauma System, a DHA subordinate activity carried under J-7 Education and Training on MMT's chart. Succeeds Army Col. (Dr.) Jennifer M. Gurney. Air Force trauma surgeon and ECMO physician; Director of the Center for Sustainment of Trauma and Readiness Skills in Cincinnati and Critical Care Air Transport Team training cadre.",
+          "why_watch": "JTS drives joint trauma clinical standards, which the DHA Director frames as elevating battlefield medicine. A new chief is a clinical requirements signal for trauma data, registry work and en route care.",
+          "verified_date": "2026-09-25",
+          "verification_note": "Defense Visual Information Distribution Service release, 20 SEP 2026: https://www.dvidshub.net/news/574850/ready-today-learning-always-saving-lives-defense-health-agencys-joint-trauma-system-welcomes-new-chief-aligning-focus-deliver-joint Also carried in the DHA Director leadership message \"Key DHA HQ Personnel Updates\", VADM Darin K. Via, 21 SEP 2026 (milsuite Leadership Messages; not a public link). Provided to MMT by Mary Womack."
+        },
+        {
+          "name": "Rear Adm. Sara Newman",
+          "title": "Director, DHA-Public Health",
+          "scope": "Leads DHA Public Health, one of the healthcare operations directorates under AD-HCAO. Took the directorate in July 2026. The DHA Director reported her promotion to Rear Adm. on 21 SEP 2026; DHA's own 30 JUL 2026 article still renders her as U.S. Public Health Service Capt. MMT carries the promotion as reported and pending official confirmation.",
+          "why_watch": "Public health carries surveillance, environmental health and disease control requirements under Healthcare Administration and Operations. A promotion in seat reads as continuity in that portfolio, not a change of direction.",
+          "verified_date": "2026-09-25",
+          "verification_note": "DHA Director leadership message \"Key DHA HQ Personnel Updates\", VADM Darin K. Via, 21 SEP 2026 (milsuite Leadership Messages; not a public link). Provided to MMT by Mary Womack. Role and background confirmed by DHA, 30 JUL 2026: https://dha.mil/News/2026/07/30/13/12/Fitness-family-connection which renders her rank as Capt., U.S. Public Health Service. The flag-rank promotion has no public source as of 2026-09-25."
         }
       ]
     },
@@ -101,38 +154,48 @@
       "agency_code": "OASD-HA",
       "agency_name": "Office of the Assistant Secretary of War for Health Affairs (ASW(HA))",
       "source_url": "https://www.health.mil/About-MHS/Biographies",
-      "verified_date": "2026-05-07",
-      "note": "Office renamed from ASD(HA) to ASW(HA) following the Department of War rename. ASW(HA) reports through OUSD(P&R) to the Secretary of War.",
+      "verified_date": "2026-10-19",
+      "note": "Office renamed from ASD(HA) to ASW(HA) following the Department of War rename. ASW(HA) reports through OUSD(P&R) to the Secretary of War. The health.mil Biographies page (Last Updated August 13, 2026) was read 2026-10-19 and lists every person in this block.",
       "people": [
         {
           "name": "Hon. Keith Bass",
           "title": "Assistant Secretary of War for Health Affairs (ASW(HA))",
           "scope": "Civilian head of the Military Health System. Policy and oversight of DHA and the Service medical departments.",
-          "why_watch": "ASW(HA) sets MHS policy direction. Bass's priorities shape what DHA actually buys."
+          "why_watch": "ASW(HA) sets MHS policy direction. Bass's priorities shape what DHA actually buys.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Earlier: in seat at the 2026 Military Health System Research Symposium, 2026-08-03: https://health.mil/News/Dvids-Articles/2026/08/03/news571397"
         },
         {
-          "name": "Dr. Stephen Ferrara",
+          "name": "Dr. Vincent Lee Ball",
           "title": "Principal Deputy Assistant Secretary of War for Health Affairs",
-          "scope": "Day-to-day ASW(HA) operations; acts when Bass is out.",
-          "why_watch": "Often the actual signature on policy memos and budget guidance to DHA."
+          "scope": "Day-to-day ASW(HA) operations; acts when Bass is out. Succeeds Dr. Stephen Ferrara, who no longer appears on the health.mil Biographies page. Retired Army lieutenant colonel; former Special Forces team commander and emergency physician (Madigan Army Medical Center, Arbor Health Critical Access Hospital).",
+          "why_watch": "Often the actual signature on policy memos and budget guidance to DHA. A new principal deputy means the working relationship under Bass resets; if your office-level contact was Ferrara, re-introduce.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19; bio at https://www.health.mil/About-MHS/Biographies/Dr-Vincent-Lee-Ball (no start date given). Ferrara's last public confirmation was 2026-01-12 (https://www.health.mil/News/Videos/2026/01/12/Ferrara-Interview); no departure announcement found. Start date pending official confirmation."
         },
         {
           "name": "Ms. Susan Orsega",
           "title": "Deputy Assistant Secretary of War, Health Services Policy and Oversight",
           "scope": "Health services policy, TRICARE-related oversight, MHS quality.",
-          "why_watch": "Owns the policy lens on TRICARE T-5 execution and managed-care contractor performance."
+          "why_watch": "Owns the policy lens on TRICARE T-5 execution and managed-care contractor performance.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Earlier confirmation 2026-03-10 at a DoW civilian health pilot session."
         },
         {
           "name": "Mr. Darrell Landreaux",
           "title": "Deputy Assistant Secretary of War for Health Resources Management and Policy",
           "scope": "Health resources management, including budget formulation across the MHS.",
-          "why_watch": "Where the Defense Health Program (DHP) budget guidance lands before flowing to DHA."
+          "why_watch": "Where the Defense Health Program (DHP) budget guidance lands before flowing to DHA.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19; bio https://health.mil/About-MHS/Biographies/Darrell-Landreaux. Still no dated corroboration beyond the official roster."
         },
         {
           "name": "Terry M. Rauch, Ph.D., MPH, MBA",
           "title": "Acting Deputy Assistant Secretary of War for Health Readiness Policy and Oversight",
           "scope": "Health readiness policy — operational medicine, deployable systems.",
-          "why_watch": "JOMIS and operational health IT priorities flow through this office."
+          "why_watch": "JOMIS and operational health IT priorities flow through this office.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Acting on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Earlier: still acting at the DoW sleep and fatigue management convening, June 2026: https://cdp.usuhs.edu/blog/highlights-2026-sleep-and-fatigue-management-dow-convening. The permanent seat was posted on USAJOBS, so the acting status is live and likely to move."
         }
       ]
     },
@@ -140,38 +203,48 @@
       "agency_code": "SG",
       "agency_name": "Service Surgeons General",
       "source_url": "https://www.health.mil/About-MHS/Biographies",
-      "verified_date": "2026-05-07",
-      "note": "Each Service medical department retains its own leadership and partial budget authority for Service-specific medical systems and personnel.",
+      "verified_date": "2026-10-19",
+      "note": "Each Service medical department retains its own leadership and partial budget authority for Service-specific medical systems and personnel. The health.mil Biographies page (Last Updated August 13, 2026) was read 2026-10-19 and lists every person in this block.",
       "people": [
         {
           "name": "Lt. Gen. Mary K. Izaguirre",
           "title": "Surgeon General of the Army",
           "scope": "Army medical department; Army-specific clinical-IT and medical readiness systems.",
-          "why_watch": "Service SG retains some procurement authority outside DHA's enterprise IDIQs."
+          "why_watch": "Service SG retains some procurement authority outside DHA's enterprise IDIQs.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Earlier: presiding over the USAMEDCOM change of responsibility, 2026-08-28: https://www.army.mil/article/295155"
         },
         {
           "name": "Lt. Gen. (Dr.) John J. Degoes",
-          "title": "Surgeon General of the Air Force and Space Force",
+          "title": "Surgeon General of the Air Force and Space Force; Commander, Air Force Medical Command",
           "scope": "USAF and Space Force medical departments.",
-          "why_watch": "AF/SF flight medicine, aerospace medicine, and Service-specific medical research lines."
+          "why_watch": "AF/SF flight medicine, aerospace medicine, and Service-specific medical research lines.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13) as Surgeon General of the Air Force and Space Force, read 2026-10-19 (the photo caption there still reads Maj. Gen.; the displayed title says Lt. Gen.). The Air Force Medical Command role has been held since 2025-07-01 (https://www.airforcemedicine.af.mil/News/Display/Article/4231290/lt-gen-degoes-confirmed-to-lead-afmedcom/)."
         },
         {
-          "name": "Rear Adm. Rick Freedman",
-          "title": "Acting Surgeon General of the Navy",
-          "scope": "Navy medical department.",
-          "why_watch": "Operational/deployed medicine, BUMED-managed medical systems."
+          "name": "Rear Adm. Matthew Case",
+          "title": "Acting Surgeon General of the Navy; Acting Chief, Bureau of Medicine and Surgery",
+          "scope": "Leads Navy Medicine as the acting surgeon general and acting BUMED chief. Succeeded Rear Adm. Rick Freedman, who retired 2026-06-26 after 35 years. Rear Adm. Kevin J. Brown, Commander of Naval Medical Forces Pacific, was nominated for the permanent seat (PN1278, 119th Congress, received 2026-09-14) and placed on the Senate Executive Calendar on 2026-09-23 (Calendar No. 937); not confirmed as of 2026-10-19.",
+          "why_watch": "The Navy surgeon general seat is acting and the nominee is on the Senate calendar, so Navy Medicine commitments made now may be revisited by a confirmed successor within weeks. If your Navy Medicine relationship ran through Rear Adm. Freedman, it ended in June.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Acting Surgeon General of the Navy on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Freedman retirement and Case acting: DVIDS, https://www.dvidshub.net/news/571817/navy-acting-surgeon-general-accounts-immeasurable-attributes-during-san-diego-visit and https://www.dvidshub.net/image/9788543/acting-navy-surgeon-general-rear-adm-matthew-case-official-portrait. Brown nomination status read 2026-10-19 at https://www.congress.gov/nomination/119th-congress/1278 (latest action 2026-09-23, placed on Senate Executive Calendar)."
         },
         {
           "name": "Maj. Gen. Clinton K. Murray",
           "title": "Joint Staff Surgeon",
           "scope": "Joint Staff medical advisor; coordinates joint health priorities.",
-          "why_watch": "Bridge between OSD-level policy and Combatant Command medical execution."
+          "why_watch": "Bridge between OSD-level policy and Combatant Command medical execution.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Earlier: in seat at MHSRS 2026, August 2026: https://news.usuhs.edu/2026/08/as-mhsrs-2026-opens-usu-research-looks.html"
         },
         {
           "name": "Maj. Gen. Lisa J. Hou",
           "title": "Director, Office of the Joint Surgeon General, U.S. National Guard Bureau",
           "scope": "Guard medical readiness, RHRP-4 stakeholder.",
-          "why_watch": "RHRP-4 (Reserve Health Readiness Program) execution touches this office."
+          "why_watch": "RHRP-4 (Reserve Health Readiness Program) execution touches this office.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Appointment effective 2024-07-01."
         }
       ]
     },
@@ -179,13 +252,15 @@
       "agency_code": "USU",
       "agency_name": "Uniformed Services University of the Health Sciences",
       "source_url": "https://www.health.mil/About-MHS/Biographies",
-      "verified_date": "2026-05-07",
+      "verified_date": "2026-10-19",
       "people": [
         {
           "name": "Dr. Jonathan Woodson",
           "title": "President, Uniformed Services University of the Health Sciences (USU)",
           "scope": "USU — military medical school and research enterprise.",
-          "why_watch": "USU drives medical research priorities and partners on operational medicine and AI-for-health work."
+          "why_watch": "USU drives medical research priorities and partners on operational medicine and AI-for-health work.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed on the health.mil Biographies page (Last Updated 2026-08-13), read 2026-10-19. Earlier: in seat at USU Founders' Day, 2026-09-18: https://news.usuhs.edu/2026/09/usu-founders-day-looks-back-on-54-years.html"
         }
       ]
     },
@@ -193,8 +268,8 @@
       "agency_code": "ARPA-H",
       "agency_name": "Advanced Research Projects Agency for Health (ARPA-H)",
       "source_url": "https://arpa-h.gov/about/people",
-      "verified_date": "2026-08-25",
-      "note": "ARPA-H is HHS's high-risk biomedical R&D agency. Program managers run individual programs with significant autonomy. Capture work focuses on the four mission offices: Health Science Futures, Proactive Health, Resilient Systems (no director or program managers listed as of Aug 25, 2026), Scalable Solutions. The Business Innovation Division Director seat is vacant and recruiting; the Deputy Director is the working Acting Head of Contracting Activity.",
+      "verified_date": "2026-10-19",
+      "note": "ARPA-H is HHS's high-risk biomedical R&D agency. Program managers run individual programs with significant autonomy. As of the Oct 19, 2026 read of the People page: Health Science Futures has a permanent Director (Gene Civillico) with Tyler Best as Deputy; Proactive Health lists 8 program managers; Scalable Solutions lists 8 program managers but no Director or Acting Director (Natalie Kates, Acting Director on Aug 25, no longer appears); Resilient Systems is not listed on the page at all. The Business Innovation Division Director seat, vacant and recruiting since April 2026, is now held by Catherine Stevens. The HHS HCA roster (content last reviewed 2026-04-27, re-read 2026-10-19) still names Deputy Director Benjamin Bryant as Acting Head of Contracting Activity; whether HCA authority has moved to Stevens is pending official confirmation.",
       "people": [
         {
           "name": "Alicia Jackson",
@@ -215,22 +290,33 @@
           "why_watch": "Often the execution-side gatekeeper for program-level decisions."
         },
         {
+          "name": "Sara Reistad-Long",
+          "title": "Chief Strategy Officer, Strategic Affairs Office",
+          "scope": "Agency strategy and the Strategic Affairs Office.",
+          "why_watch": "Listed on the ARPA-H People page as of Oct 5, 2026 and again Oct 19, 2026. Strategy seats shape which mission-office themes get the next solicitation cycle.",
+          "verified_date": "2026-10-19"
+        },
+        {
+          "name": "Gene Civillico",
+          "title": "Director, Health Science Futures",
+          "scope": "Mission office — high-risk basic-to-translational health science. Neurobiologist; joined ARPA-H in September 2026 from FDA's Center for Devices and Radiological Health, where he led neurotechnology regulatory science tools and review teams for breakthrough neuromodulation devices.",
+          "why_watch": "One of four mission offices; programs span from foundational science to platform technology. A permanent director replaces the acting arrangement, so HSF program decisions now have a settled owner with a devices and neurotech background.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Director, Health Science Futures on the ARPA-H People page, read 2026-10-19; bio at https://arpa-h.gov/about/people/gene-civillico (joined ARPA-H September 2026; no start date for the Director role given)."
+        },
+        {
           "name": "Tyler Best",
-          "title": "Acting Director, Health Science Futures",
-          "scope": "Mission office — high-risk basic-to-translational health science.",
-          "why_watch": "One of four mission offices; programs span from foundational science to platform technology."
+          "title": "Deputy Director, Health Science Futures",
+          "scope": "Mission office — high-risk basic-to-translational health science. Held the office as Acting Director through at least Aug 25, 2026.",
+          "why_watch": "The continuity contact in HSF: he ran the office before Civillico arrived.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Deputy Director, Health Science Futures on the ARPA-H People page, read 2026-10-19 (Acting Director on the Aug 25, 2026 read)."
         },
         {
           "name": "Glen Coppersmith",
           "title": "Director, Proactive Health",
           "scope": "Mission office — prevention, wellness, behavioral and mental health.",
           "why_watch": "Active program area for AI-driven health monitoring and digital therapeutics."
-        },
-        {
-          "name": "Natalie Kates",
-          "title": "Acting Director, Scalable Solutions",
-          "scope": "Mission office — manufacturing, supply chain, deployable health technology.",
-          "why_watch": "Procurement and scale-up programs land here."
         },
         {
           "name": "Nikolaos Ipiotis",
@@ -258,19 +344,17 @@
         },
         {
           "name": "Andrew Carney",
-          "title": "Program Manager, Resilient Systems",
-          "scope": "Programs in the Resilient Systems mission office.",
+          "title": "Program Manager, Proactive Health",
+          "scope": "Programs in the Proactive Health mission office.",
           "why_watch": "PMs at ARPA-H run their programs with significant autonomy. Direct relationships matter.",
-          "verified_date": "2026-05-07",
-          "verification_note": "Program-level role; not listed on the Aug 25, 2026 leadership page. Last confirmed May 7, 2026."
+          "verified_date": "2026-10-19"
         },
         {
           "name": "James Coburn",
-          "title": "Portfolio Lead, Scalable Solutions",
-          "scope": "Portfolio-level coordination across multiple Scalable Solutions programs.",
+          "title": "Program Manager, Scalable Solutions",
+          "scope": "Programs in the Scalable Solutions mission office, which lists no office leadership as of Oct 19, 2026.",
           "why_watch": "Sets cross-program priorities within Scalable Solutions.",
-          "verified_date": "2026-05-07",
-          "verification_note": "Program-level role; not listed on the Aug 25, 2026 leadership page. Last confirmed May 7, 2026."
+          "verified_date": "2026-10-19"
         },
         {
           "name": "Karen Schmaling",
@@ -307,10 +391,45 @@
           "why_watch": "The commercialization office is where prototype-to-production conversations start; relevant to any performer planning a follow-on."
         },
         {
+          "name": "Catherine Stevens",
+          "title": "Director, Business Innovation Division",
+          "scope": "Heads the Business Innovation Division, the billet the April 2026 vacancy announcement described as ARPA-H's highest acquisition authority, holding Head of Contracting authority including bid-protest and claims decisions.",
+          "why_watch": "A new BID Director resets acquisition risk tolerance across every open solicitation. Whether she now holds the HCA designation is not yet reflected on the HHS roster.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Director, Business Innovation Division on the ARPA-H People page, read 2026-10-19. Her bio link (https://arpa-h.gov/about/people/catherine-stevens) returned a 404 the same day; no start date or background published. The HHS HCA roster (content last reviewed 2026-04-27) still names Benjamin Bryant as Acting HCA. Pending official confirmation on the HCA question."
+        },
+        {
           "name": "Benjamin Bryant",
-          "title": "Deputy Director, Business Innovation Division; Acting Head of Contracting Activity",
-          "scope": "Runs the acquisition shop day to day and signs as Acting HCA while the BID Director seat is vacant.",
-          "why_watch": "Both the deputy running the shop and the Acting HCA signing for it. The working POC for OT, CSO, and SBIR acquisition questions. A new BID Director hire resets acquisition risk tolerance across every open solicitation."
+          "title": "Deputy Director, Business Innovation Division; Acting Head of Contracting Activity (per the HHS HCA roster)",
+          "scope": "Runs the acquisition shop day to day. The HHS HCA roster still lists him as Acting HCA; the ARPA-H People page gives no HCA title to anyone.",
+          "why_watch": "The working POC for OT, CSO, and SBIR acquisition questions until HHS updates the roster. If HCA authority has moved to the new BID Director, signature paths change; confirm before you rely on either name.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Deputy Director, Business Innovation Division on the ARPA-H People page, read 2026-10-19. Acting HCA per https://www.hhs.gov/grants-contracts/grants-business-contacts/hca-and-key-managers/index.html (content last reviewed 2026-04-27, re-read 2026-10-19)."
+        }
+      ]
+    },
+    {
+      "agency_code": "VHA",
+      "agency_name": "Department of Veterans Affairs, Veterans Health Administration (Office of Veterans Community Care)",
+      "source_url": "https://department.va.gov/biographies/",
+      "verified_date": "2026-10-22",
+      "note": "Community care is VA's largest purchased-care line and CCN Next Gen is its recompete. The Office of Veterans Community Care (VCC) sits inside VHA. This block holds the two VCC names MMT tracks: the office's new Deputy Assistant Under Secretary for Health and the Executive Director who runs the network recompete. Neither is on the VA Staff Biographies index snapshot of 2026-10-20 (that index covers Assistant Secretary level and above, so a DAUSH or Executive Director would not appear there), so both entries rest on their own announcements and stay pending official confirmation.",
+      "people": [
+        {
+          "name": "Alicia Skolrood",
+          "title": "Deputy Assistant Under Secretary for Health for Veterans Community Care (VCC)",
+          "scope": "Leads the Office of Veterans Community Care, the VHA program office over purchased care, including the CCN Next Gen recompete that Janet Cabeen runs. Joined VHA in 2024 after a career in healthcare middle and senior management (MBA, CPHQ). Her stated priorities: coordinated, high-quality care regardless of where it is delivered, a seamless and integrated system of care, and partnerships with providers, industry, Congress and Veterans.",
+          "why_watch": "The senior executive over community care policy and the CCN Next Gen program office. Her quality-management background (CPHQ) and her 'seamless, integrated system of care' framing point to care coordination, TPA quality oversight and integration with direct care as the themes a community care bid or capability pitch has to answer.",
+          "verified_date": "2026-10-22",
+          "verification_note": "Named Deputy Assistant Under Secretary for Health for Veterans Community Care per her own public announcement, read Oct 22, 2026. Not on the VA Staff Biographies index snapshot of Oct 20, 2026, which covers Assistant Secretary level and above; pending official confirmation on a VA page. Start date and predecessor not stated in the announcement."
+        },
+        {
+          "name": "Janet Cabeen",
+          "title": "Executive Director, Networks and Contracts Management, Office of Veterans Community Care (SES)",
+          "scope": "Leads CCN Next Gen, the community care network recompete. Her stated plan: one purchasing structure for community care, Veterans Care Agreements and local healthcare contracts folded into the network, stronger Third Party Administrator (TPA) performance oversight, and Veteran and Family Member Programs (VFMP) run alongside community care.",
+          "why_watch": "The program owner for the largest procurement in VA's history. Her stated priorities (TPA accountability, consolidated local contracting, VFMP alignment) are the evaluation themes a CCN Next Gen bid has to answer.",
+          "verified_date": "2026-10-20",
+          "verification_note": "Sworn into the SES as Executive Director, Networks and Contracts Management, per her own public announcement dated Oct 20, 2026. Not yet listed on the VA Staff Biographies index as of Oct 20, 2026; pending official confirmation on a VA page."
         }
       ]
     },
@@ -318,8 +437,8 @@
       "agency_code": "VA-OIT",
       "agency_name": "Department of Veterans Affairs — Office of Information & Technology",
       "source_url": "https://department.va.gov/administrations-and-offices/information-and-technology/",
-      "verified_date": "2026-08-25",
-      "note": "Largest civilian IT shop in the federal government. Owns VA EHRM, legacy VistA, and VA-wide infrastructure.",
+      "verified_date": "2026-10-19",
+      "note": "Largest civilian IT shop in the federal government. Owns VA EHRM, legacy VistA, and VA-wide infrastructure. Both names re-read on the VA OIT page 2026-10-19. The nominee for the permanent seat, Gary Shatswell, had a Senate Veterans' Affairs Committee hearing in June 2026 and was not confirmed as of 2026-10-19 (no confirmation found).",
       "people": [
         {
           "name": "Paul Lawrence",
@@ -338,15 +457,25 @@
     {
       "agency_code": "VBA",
       "agency_name": "Department of Veterans Affairs — Veterans Benefits Administration",
-      "source_url": "https://www.va.gov/opa/bios/",
-      "verified_date": "2026-08-25",
-      "note": "VBA owns benefits delivery systems — claims processing, GI Bill, compensation/pension IT. Distinct procurement footprint from OIT. The Under Secretary seat is unfilled as of Aug 25, 2026; the May 2026 listing of Michael Frueh as Acting USB is superseded by VA.gov Official Biographies.",
+      "source_url": "https://department.va.gov/biographies/",
+      "verified_date": "2026-10-19",
+      "note": "VBA owns benefits delivery systems — claims processing, GI Bill, compensation/pension IT. Distinct procurement footprint from OIT. The Under Secretary seat is unfilled as of Oct 19, 2026: the VA Staff Biographies index (va.gov/opa/bios now redirects there) lists no Under Secretary for Benefits. The May 2026 listing of Michael Frueh as Acting USB is superseded.",
       "people": [
         {
           "name": "Margarita Devlin",
           "title": "Principal Deputy Under Secretary for Benefits, performing the duties of the Under Secretary",
           "scope": "VBA enterprise; benefits IT, claims modernization.",
-          "why_watch": "Leads the VBA front office while the Under Secretary seat awaits a confirmed appointee. VBA modernization priorities flow through this office."
+          "why_watch": "Leads the VBA front office while the Under Secretary seat awaits a confirmed appointee. VBA modernization priorities flow through this office.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Principal Deputy Under Secretary for Benefits on the VA Staff Biographies index, read 2026-10-19. The index does not use the performing-the-duties phrasing; no Under Secretary for Benefits is listed."
+        },
+        {
+          "name": "Sandra D. Flint",
+          "title": "Deputy Under Secretary for Field Operations",
+          "scope": "VBA field operations: the regional office network that executes claims processing.",
+          "why_watch": "Field Operations owns the throughput side of claims modernization; the office where new benefits IT either lands or stalls.",
+          "verified_date": "2026-10-19",
+          "verification_note": "Listed as Deputy Under Secretary for Field Operations, Veterans Benefits Administration, on the VA Staff Biographies index, read 2026-10-19. The Aug 25, 2026 org chart monitor had placed her in the VBA front office without a confirmed title."
         }
       ]
     }

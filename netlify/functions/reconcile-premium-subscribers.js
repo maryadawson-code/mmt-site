@@ -17,8 +17,10 @@ require("./lib/stripe-ids"); // expand consolidated STRIPE_IDS into process.env 
 // ============================================================
 
 const { createClient } = require("@supabase/supabase-js");
+const { requireAdmin } = require("./lib/admin-auth");
 const Stripe = require("stripe");
 const { upsertCustomer, logCustomerEvent } = require("./lib/customer-sync");
+const { rowBelongsToAnotherSubscription } = require("./lib/team-plan");
 
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -46,7 +48,7 @@ const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || "mary@missionmeetstech.com,mar
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "https://missionmeetstech.com",
-  "Access-Control-Allow-Headers": "Content-Type, x-admin-email",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, x-subscriber-token, x-admin-email",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json",
 };
@@ -59,10 +61,13 @@ exports.handler = async (event) => {
     return { statusCode: 405, headers: CORS_HEADERS, body: JSON.stringify({ error: "Method not allowed" }) };
   }
 
-  const adminEmail = ((event.headers || {})["x-admin-email"] || "").toLowerCase().trim();
-  if (!ADMIN_EMAILS.includes(adminEmail)) {
-    return { statusCode: 403, headers: CORS_HEADERS, body: JSON.stringify({ error: "admin email required" }) };
+  // Admin identity is the signed subscriber token (lib/admin-auth.js); the
+  // plaintext x-admin-email header alone authorized this until 2026-09-30.
+  const adminCheck = requireAdmin(event);
+  if (!adminCheck.ok) {
+    return { statusCode: adminCheck.status, headers: CORS_HEADERS, body: JSON.stringify({ error: adminCheck.reason }) };
   }
+  const adminEmail = adminCheck.email;
 
   if (!STRIPE_SECRET_KEY || !SUPABASE_URL || !SUPABASE_SERVICE_KEY) {
     return { statusCode: 500, headers: CORS_HEADERS, body: JSON.stringify({ error: "Missing env vars" }) };
@@ -125,9 +130,16 @@ exports.handler = async (event) => {
       // Check current state
       const { data: user } = await supabase
         .from("mp_users")
-        .select("id, subscription_tier, subscription_status, founding_member")
+        .select("id, subscription_tier, subscription_status, founding_member, stripe_subscription_id")
         .eq("email", normalizedEmail)
         .maybeSingle();
+
+      // A row carried by a different live subscription (a team seat that
+      // replaced this personal plan) is not this subscription's to downgrade.
+      if (!isActive && rowBelongsToAnotherSubscription(user, sub.id)) {
+        results.already_correct++;
+        continue;
+      }
 
       const needsUpdate =
         !user ||

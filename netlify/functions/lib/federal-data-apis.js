@@ -527,13 +527,32 @@ async function getSpendingByCategory({ agency, naics, fiscal_year }) {
  * @param {number} [params.daysBack] - Lookback window (default 180 days)
  * @returns {Promise<{opportunities: Array, total: number, error?: string}>}
  */
-async function searchSAMOpportunities({ keyword, relaxKeyword, naics, agency, limit = 25, daysBack = 180, priority = "interactive" }) {
+// A solicitation-number lookup keeps only the notices that carry that
+// number. SAM.gov's `solnum` filter is exact, but the guard stays here so
+// no caller can ever cite a notice for a number it did not ask about
+// (2026-09-30: compliance-check cited a Navy research vessel and an Army
+// CSO as "matches" for a DHA solicitation because the free-text `q`
+// parameter is not a filter in the v2 search; SAM.gov ignores it and
+// returns the newest notices in the window).
+function filterBySolicitation(opportunities, solNums) {
+  const wanted = new Set((solNums || []).map((s) => String(s || "").replace(/[\s-]/g, "").toUpperCase()).filter(Boolean));
+  if (wanted.size === 0) return [];
+  return (opportunities || []).filter((o) => wanted.has(String(o.solicitation_number || "").replace(/[\s-]/g, "").toUpperCase()));
+}
+
+async function searchSAMOpportunities({ keyword, relaxKeyword, naics, agency, solnum, limit = 25, daysBack = 180, priority = "interactive" }) {
   if (!SAM_API_KEY) {
     return { opportunities: [], total: 0, error: "SAM_GOV_API_KEY not configured" };
   }
 
   const now = new Date();
-  const startWindow = new Date(now.getTime() - daysBack * 86400000);
+  // SAM.gov rejects a postedFrom/postedTo span of more than one year with
+  // 400 "Date range must be no more than 1 year apart", and 365 days
+  // measured from today is that span (verified live 2026-09-30, when the
+  // compliance sidecar's one-year lookup came back as "0 matches").
+  const SAM_MAX_DAYS_BACK = 364;
+  const boundedDaysBack = Math.min(Number(daysBack) || 180, SAM_MAX_DAYS_BACK);
+  const startWindow = new Date(now.getTime() - boundedDaysBack * 86400000);
   const formatDate = (d) => `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`;
   // SAM.gov filters at the department level; the registry maps every
   // sub-agency (DHA, CMS, FDA, Army...) to its department name.
@@ -563,8 +582,23 @@ async function searchSAMOpportunities({ keyword, relaxKeyword, naics, agency, li
 
   // Primary call: full-text + ptype + (optional) deptname
   const primaryParams = baseParams();
-  if (keyword && String(keyword).trim()) {
-    primaryParams.set("q", String(keyword).trim());
+  // `solnum` is an exact server-side filter (verified live 2026-09-30:
+  // solnum=HT940226R0001 returned exactly that notice). One request, no
+  // relaxed secondary call.
+  if (solnum && String(solnum).trim()) {
+    primaryParams.set("solnum", String(solnum).trim());
+    // A number lookup is exact, so the notice-type filter only hides
+    // records. A Commercial Solutions Opening announcement is posted as a
+    // Special Notice, which `ptype=o,r,p,k` excludes: the CSO registry
+    // check read "no SAM.gov notice ... posted in the last 364 days" for
+    // every CSO whose announcement is a special notice (2026-12-04).
+    primaryParams.delete("ptype");
+  } else if (keyword && String(keyword).trim()) {
+    // `title` is a real filter (substring of the notice title). The free-text
+    // `q` this sent until 2026-09-30 is ignored by the v2 search (q=zzzzqqqxx
+    // returned every DoD notice in the window), so SAM.gov handed back the
+    // newest notices of any subject and only the post-filter hid the noise.
+    primaryParams.set("title", String(keyword).trim());
   }
 
   // Secondary call: same window, RELAXED keyword (the most specific term
@@ -586,7 +620,7 @@ async function searchSAMOpportunities({ keyword, relaxKeyword, naics, agency, li
   if (deptName) secondaryParams.set("deptname", deptName);
   if (naics) secondaryParams.set("ncode", naics);
   if (relaxKeyword && String(relaxKeyword).trim() && String(relaxKeyword).trim() !== String(keyword || "").trim()) {
-    secondaryParams.set("q", String(relaxKeyword).trim());
+    secondaryParams.set("title", String(relaxKeyword).trim());
   }
 
   const mapOpp = (o) => ({
@@ -608,6 +642,10 @@ async function searchSAMOpportunities({ keyword, relaxKeyword, naics, agency, li
       date: o.data.award.date || "",
       awardee: o.data.award.awardee ? o.data.award.awardee.name || "" : "",
     } : null,
+    // 2026-10-09: the tracker re-verify reads whether a CSO notice still
+    // stands. SAM answers active as "Yes" / "No" and archiveDate as a date.
+    active: o.active || "",
+    archive_date: o.archiveDate || "",
     url: o.uiLink || `https://sam.gov/opp/${o.noticeId || ""}/view`,
   });
 
@@ -694,7 +732,7 @@ async function searchSAMOpportunities({ keyword, relaxKeyword, naics, agency, li
     const allowSecondary = dailyQuota() > 10;
     let secondarySkipped = null;
     if (!allowSecondary) secondarySkipped = "daily quota is 10 or fewer; one request per question";
-    if (allowSecondary && (deptName || relaxKeyword) && primaryRaw.length < PRIMARY_THRESHOLD && (await reserveSam(1, { priority })).ok) {
+    if (allowSecondary && !solnum && (deptName || relaxKeyword) && primaryRaw.length < PRIMARY_THRESHOLD && (await reserveSam(1, { priority })).ok) {
       secondary = await callSam(secondaryParams).catch((e) => ({ __error: e && e.message ? e.message : String(e) }));
       if (secondary && !secondary.__error) {
         secondaryRaw = secondary.opportunitiesData || secondary.opportunities || [];
@@ -1052,7 +1090,7 @@ async function enrichWithFederalData(args) {
   console.log(`[FEDERAL-API] Enriching: "${keywords}" agency=${agency || "all"} naics=${(naics || []).join(",")} since=${windowStart || "default"} setAside=${setAsideCodes ? setAsideCodes.length + " codes" : "none"}`);
 
   // Every query runs in parallel and under its own bound (TIMEOUTS_MS).
-  const [awards, categories, samOpps, fedRegRaw, gaoReports, agencySpending, recipientAwards, recipientObligations] = await Promise.all([
+  const [awards, categories, samOppsRaw, fedRegRaw, gaoReports, agencySpending, recipientAwards, recipientObligations] = await Promise.all([
     guardedAwards(plan, budget, TIMEOUTS_MS.awards),
     bounded(getSpendingByCategory({
       agency: agency || undefined,
@@ -1087,6 +1125,15 @@ async function enrichWithFederalData(args) {
   if (fedRegRaw && Array.isArray(fedRegRaw.documents) && fedRegRaw.documents.length) {
     const kept = filterRelevant(fedRegRaw.documents, terms, ["title", "abstract"]);
     fedRegDocs = { ...fedRegRaw, documents: kept, total: kept.length, filtered_out: fedRegRaw.documents.length - kept.length };
+  }
+  // SAM.gov rows get the same treatment: only a notice whose title or
+  // description carries the terms is shown to the model (2026-09-30 audit:
+  // the SAM rows were never filtered, so Navy ship repairs could be cited
+  // for a DHA question).
+  let samOpps = samOppsRaw;
+  if (samOppsRaw && Array.isArray(samOppsRaw.opportunities) && samOppsRaw.opportunities.length) {
+    const kept = filterRelevant(samOppsRaw.opportunities, terms, ["title", "description"]);
+    samOpps = { ...samOppsRaw, opportunities: kept, total: kept.length, filtered_out: samOppsRaw.opportunities.length - kept.length };
   }
 
   const summary = [];
@@ -1346,6 +1393,7 @@ function deriveAcquisitionState(opp, { now = Date.now(), staleDays = 120 } = {})
 }
 
 module.exports = {
+  filterBySolicitation,
   searchUSASpendingRecipients,
   searchRecipientObligationsByYear,
   mapAward,

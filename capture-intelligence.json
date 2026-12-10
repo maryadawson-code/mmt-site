@@ -1,286 +1,990 @@
 {
-  "title": "Capture Intelligence: Q4 FY2026 Close-Out & the FY2027 Pipeline",
-  "month": "July 2026",
-  "published_at": "2026-07-26T12:00:00Z",
-  "signal_count": 24,
-  "agency_count": 11,
+  "title": "Capture Intelligence: The December Cliff and the January Gates",
+  "month": "December 2026",
+  "published_at": "2026-12-04T12:00:00Z",
+  "next_review": "2027-01-04",
+  "subtitle": "The continuing resolution runs out December 11 with nothing enacted and a second stopgap argued but not signed. The dates that do not move are in January: CNSA 2.0 and TEFCA on the first, Workforce 3.0's last order on the 26th, a CMS solicitation calendar from the 4th to the 26th, and the executive order's contract review about the 6th. DHA has two deliverables due December 31 and no award yet on the coding prototype it assumed would be signed in August. Every row sourced, every window dated, and every gap this pass could not close is named as a gap.",
+  "description": "30 sourced federal health IT capture signals across VA, DHA, PEO DHMS, CMS, HHS, IHS, NIH, GSA and TRICARE: the December 11 funding cliff, the January 1 and January 26 gates, the CMS Q1 calendar, the post-quantum timeline and the DHA AI buys with no award yet.",
+  "context": {
+    "heading": "Strategic Context: One Cliff, Then a Row of Gates",
+    "paragraphs": [
+      "The quarter has one cliff and then a row of gates. The cliff is December 11, when P.L. 119-103 expires with no FY2027 bill enacted; the December 4 check of press summaries found a stopgap vote expected around December 8 and its length unsettled, and that check could not reach congress.gov, so this sheet records it as a press check and nothing more. Under any further stopgap, section 104 keeps new starts frozen and lets recompetes and options proceed. Read every forecast line on this page through that filter: the January CMS recompetes and the IHS renewals hold, and the new requirements slip.",
+      "The gates do not wait on Congress. January 1 brings CNSA 2.0 into every new national security system acquisition and locks TEFCA and information blocking. About January 6 the executive order's review of existing IT contracts for interoperability comes due. January 26 is the last order on PEO DHMS Workforce 3.0 and January 28 the posted close of the successor CSO. CMS's own calendar runs January 4 to February 26, with the SMRC solicitation on December 15 ahead of it. DHA owes itself two ambient documentation deliverables on December 31 and has not yet awarded the coding prototype whose draft assumed an August signature.",
+      "The sheet's confidence is lower in two places and says so. The CCN Next Gen Medical award is reported by a third-party index and confirmed by no official source, so it stays pending. The VA ambient scribe protest has no published GAO decision that this pass could find. Where MMT could not reach a source, the signal names the gap rather than filling it, and the daily tracker check now reads CSO announcements it structurally skipped until this week."
+    ]
+  },
   "agencies": [
-    "VA",
-    "DHA",
-    "PEO DHMS",
-    "HHS/ONC",
-    "ARPA-H",
     "CMS",
-    "NIH",
-    "FDA",
+    "DHA",
+    "DHA / PEO DHMS",
+    "GSA",
+    "Gov-wide",
+    "HHS",
+    "HHS/ONC",
     "IHS",
+    "NIH",
     "TRICARE",
-    "SBA / Gov-wide"
+    "VA"
   ],
+  "agency_count": 9,
+  "signal_count": 30,
   "signals": [
     {
       "id": "s1",
-      "agency": "VA",
-      "program": "CCN Next Gen Medical (36C10G26R0003)",
-      "signal": "~$88.9B est. contract value; ~$700B statutory IDIQ ceiling; $56.2B FY2027 community care account (+17%). Value-based payments and utilization management enter the contract — neither exists in current CCN.",
+      "agency": "Gov-wide",
+      "program": "FY2027 funding: the continuing resolution expires December 11 and nothing is enacted",
+      "signal": "P.L. 119-103 funds every agency at FY2026 rates through December 11, 2026, with the section 104 bar on new starts. As of December 4 no FY2027 regular bill is law and no second stopgap is signed; press summaries describe a vote expected around December 8 with the length unsettled. This sheet could not read congress.gov on December 4, so the status is recorded as a press check, not a verification.",
       "confidence": "verified",
-      "action_window": "In evaluation. IDIQ award targeted August 2026; orals October; Regional TOPRs January 2027.",
+      "action_window": "Dec 11, 2026 expiry. A lapse would begin Dec 12 for anything without another source of funds. Section 104 stays in force under any further stopgap.",
       "urgent": true,
-      "what_to_do": "If you bid: no action but prep for orals and early VBP-model task orders — the firm that proposes the next payment model shapes the contract's economics. If you are a specialty sub (network analytics, utilization review, rural telehealth, clinical AI): the MOSA/No-Bid bench structure is your entry — confirm teaming with a regional prime now, before award.",
-      "free_preview": true
+      "what_to_do": "Price December 12 as a real scenario and January as the earliest a new start can fund. Task orders on vehicles you already hold are the safe ground; a recompete can proceed, a new requirement cannot. Have the list of orders you can pull forward ready for the week of December 7, because whichever way the vote goes, contracting offices will be deciding what moves in the last three weeks of the calendar year.",
+      "free_preview": true,
+      "sources": [
+        {
+          "label": "CRS R49353: Overview of Continuing Appropriations for FY2027 (Division A of P.L. 119-103)",
+          "url": "https://www.congress.gov/crs-product/R49353",
+          "grade": "Verified"
+        },
+        {
+          "label": "P.L. 119-103, Continuing Appropriations and Extensions Act, 2027 (govinfo)",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ103/html/PLAW-119publ103.htm",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "CR to Dec 11, 2026",
+      "deep_dive": {
+        "what_it_funds": "All twelve appropriations bills at FY2026 rates from October 1 through December 11, 2026. Section 104 bars any project or activity that did not have funds in FY2026; section 102 bars the Department of Defense from new production, production-rate increases and new multiyear procurements. The health-side anomalies are narrow: Medical Education Training Complex housing at Joint Base San Antonio and a rate for two Indian Health Service accounts. VA, the Defense Health Program, CMS, ARPA-H, ONC and GSA get no carve-out.",
+        "what_changed": "Nothing in law since September 2. The House had passed three regular bills (MilCon-VA, Agriculture, National Security-State) when the CR was signed; the Senate Appropriations Committee had reported none. A December 4 check of press summaries found no enactment and reporting of a stopgap vote around December 8, with a short extension versus a longer one still argued. That check did not reach congress.gov or the CRFB tracker, and the CR Deadlines dataset records it that way.",
+        "competitive": "Every forecast line on this sheet that is a new requirement waits on this date; every recompete and option exercise does not. Under a second stopgap the January CMS recompetes and the IHS license renewals hold, and the new starts (VA's Data Analytics Service Line, CMS's Marketplace Program Integrity Contract, the DHA digital health increase) slip. The December 31 health extenders, the Community Health Center Fund first among them, ride on the same vehicle.",
+        "timeline": "Dec 11: CR expires. Dec 31: Community Health Center Fund and the Medicare extenders expire. Jan 1, 2027: CNSA 2.0 and TEFCA gates land regardless of appropriations."
+      },
+      "anchor": "s1"
     },
     {
       "id": "s2",
-      "agency": "DHA",
-      "program": "HCDS — Health Care Delivery Solutions (MHS GENESIS follow-on)",
-      "signal": "Competitive Federal EHR follow-on modernizing MHS GENESIS across 4,386 locations / 9.6M beneficiaries. Sole-source bridge to the incumbent, then open competition; scope spans integration, product management, help desk, deployment, end-user support.",
-      "confidence": "verified",
-      "action_window": "Planning / RFI stage. Industry input deadline August 30, 2026 — last structured window before the solicitation.",
+      "agency": "VA",
+      "program": "CCN Next Gen Medical (36C10G26R0003): four IDVs reported signed August 31, no official confirmation",
+      "signal": "A third-party index lists four indefinite-delivery vehicles signed August 31, 2026 with performance January 1, 2027 through December 31, 2036 and a shared $1 trillion ceiling. VA News, SAM.gov and USASpending have not confirmed an award as of December 4, so the tracker keeps the listing active with the award pending official confirmation. Health care delivery starts station by station no sooner than 90 days from award; VA told the House to expect full operation in 2028.",
+      "confidence": "directional",
+      "action_window": "Reported award Aug 31, 2026; performance from Jan 1, 2027. Medical task orders (East and West) were listed April 24, 2026 with nothing on USAspending as of Oct 11. Confirmation is the trigger.",
       "urgent": true,
-      "what_to_do": "This is the biggest DoD health-IT recompete on the board. Submit substantive RFI feedback by August 30 — it shapes the eval criteria. Build past-performance narrative around VA interoperability and large-scale deployment. Incumbent (Leidos) holds the bridge; challengers must show a faster commercial-tech refresh cycle.",
-      "free_preview": true
+      "what_to_do": "Treat the index listing as a reason to finish your post-award plan, not as a fact to quote. If you are a prime, the first task orders set the economics for a decade and the Request for Services clock (s3) is the operational term to price. If you are a specialty sub, the MOSA bench is still the entry, and the awardees' January 1 start means teaming conversations happen in December or not at all.",
+      "free_preview": true,
+      "contract_ref": "community-care-network-next-gen-ccn-ng",
+      "sources": [
+        {
+          "label": "SAM.gov 36C10G26R0003",
+          "url": "https://sam.gov/opp/7b2734002e4048bfa2ac4cc5b0479930/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 13, 2026: The Fax Machine Knew What Day It Was",
+          "url": "https://missionmeetstech.com/newsletter/the-fax-machine-knew-what-day-it-was/",
+          "grade": "Verified"
+        },
+        {
+          "label": "VA OIG, Sep 2026: audit of community care Request for Services decisions (25-03946-211)",
+          "url": "https://www.vaoig.gov/sites/default/files/reports/2026-09/vaoig-25-03946-211.pdf",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "Award pending official confirmation",
+      "deep_dive": {
+        "what_it_funds": "The successor to VA's community care network: medical, behavioral and ancillary care purchased from community providers for roughly 9 million enrolled Veterans, in two regions (East with 29 states, DC, Puerto Rico and the Virgin Islands; West with 21 states and the Pacific territories) instead of the current five.",
+        "what_changed": "Since the October sheet, MMT's November 13 brief read the conformed solicitation and the April 2026 performance work statement: the ceiling is stated at section B.3(2) as $1 trillion, neither divided nor multiplied by the number of awardees; the Request for Services path routes through the contractor's portal with a one-business-day standard and four-hour urgent clock on the contractor, a baseline year before the targets bite, and no clock on VA's own decision. A November 27 and a December 4 web check found no VA News release, SAM.gov award notice or USASpending record for the four reported IDVs.",
+        "competitive": "The documents are pre-award versions hosted by a third party, and the performance requirements summary that holds the acceptable quality levels is not in the public set. Whether utilization management lands in the incentive structure decides the money. The awardees, whoever they are confirmed to be, inherit a 2.6-million-request-a-year workflow that VA's own auditors found 45 percent on time.",
+        "timeline": "Jan 1, 2027: reported performance start. Health care delivery by station on contracting officer acceptance, no sooner than 90 days from award. Full operation expected in 2028. Six VA OIG recommendations carry July 2027 targets."
+      },
+      "anchor": "s2"
     },
     {
       "id": "s3",
-      "agency": "DHA",
-      "program": "PEO DHMS Deployment Solutions IDIQ (HT003826RE001)",
-      "signal": "$300M multiple-award IDIQ, 5-year, 6-9 expected primes; CONUS/OCONUS deployment including austere/limited-connectivity sites. CMMC Level 2, strict data-rights and OCI terms.",
+      "agency": "VA",
+      "program": "Request for Services under Next Gen: the contractor gets a clock, VA does not",
+      "signal": "VA decided about 2.6 million community care Requests for Services between October 2024 and January 2026 and met its own three-business-day standard about 45 percent of the time. The Next Gen work statement times the contractor's hand-off (one business day standard, four hours urgent) and times nothing on VA's side. Six OIG recommendations, including an AI assessment for request processing and an accurate receipt date, carry July 2027 targets.",
       "confidence": "verified",
-      "action_window": "Proposals closed April 21, 2026; June 2026 start. Awards imminent — the task-order specialty-sub window opens on award.",
-      "urgent": true,
-      "what_to_do": "If you proposed: hold. If not: this is a multiple-award bench, so target the task orders, not the base — identify deployment/training/hardware niches and approach the winning primes as award lands. Get CMMC Level 2 in motion now if you don't hold it; it gates participation.",
-      "free_preview": true
+      "action_window": "OIG recommendations due July 2027. Contractor clock starts at each site when health care delivery begins there, measured against a baseline year.",
+      "what_to_do": "The work underneath both calendars is the same short list: structured intake that replaces the e-fax, one timestamp chain from receipt to notice, automated notification to the Veteran, and a quarterly report. Whoever writes the notice timestamp and the report first sets the measure everyone else is priced against. If you sell intake automation or FHIR prior-authorization tooling, VHA's July 2027 fixes are the requirement; the Next Gen awardees are the customer.",
+      "free_preview": true,
+      "sources": [
+        {
+          "label": "VA OIG, Sep 2026: audit of community care Request for Services decisions (25-03946-211)",
+          "url": "https://www.vaoig.gov/sites/default/files/reports/2026-09/vaoig-25-03946-211.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "VA, Request for Service requirements (VHA community care)",
+          "url": "https://department.va.gov/vha/community-care/care-coordination/request-for-service-requirements/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 13, 2026: The Fax Machine Knew What Day It Was",
+          "url": "https://missionmeetstech.com/newsletter/the-fax-machine-knew-what-day-it-was/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s3"
     },
     {
       "id": "s4",
-      "agency": "VA",
-      "program": "EHRM / Oracle Health (Federal EHR)",
-      "signal": "VA awarded Oracle Health its second option period on the Federal EHR contract. 13 sites go live in 2026 (Michigan April, Chillicothe June); 26 more scheduled for 2027; full deployment as early as 2031.",
+      "agency": "DHA",
+      "program": "FY27 campaign order: 67 percent ambient adoption by May 30, 2027, two deliverables due December 31",
+      "signal": "DHA's FY27 campaign order, signed September 30, 2026, sets 67 percent enterprise adoption of ambient documentation by May 30, 2027, with site visits and published best practices and an end-user engagement strategy both due December 31, 2026, and a bring-your-own-device pilot by May 30. DHA reports more than 40,000 providers with access to Oracle's Clinical AI Agent inside MHS GENESIS and more than 700,000 notes, with no published method behind its hours-saved figure.",
       "confidence": "verified",
-      "action_window": "Active. FY2027 go-live wave scheduling now; watch the site list and appropriations gates.",
-      "urgent": false,
-      "what_to_do": "Subcontractors: map your past performance to specific 2026-2027 go-live sites and open teaming conversations with the prime now, not at task-order release. New entrants: this is a sustainment-and-deployment market, not a prime-capture window — position for the FY2028 wave.",
-      "free_preview": true
+      "action_window": "Dec 31, 2026: best practices and engagement strategy due. May 30, 2027: 67 percent adoption target and the device pilot. The $200.4M digital health increase that would fund the expansion is a request, frozen under the CR.",
+      "urgent": true,
+      "what_to_do": "The note has been bought; DHA's comes from its record vendor. The next dollars attach to what surrounds it: adoption support against a dated 67 percent target, the measures that would show a return, and the baseline for burnout and time-in-notes that no DHA document has yet printed. Read the December 31 deliverables for how the baseline is measured. The enterprise CSO (s7) is the door for a third-party pitch; the first area of interest under it was exactly this scope.",
+      "free_preview": true,
+      "sources": [
+        {
+          "label": "MMT, Nov 24, 2026: The Pencil Test",
+          "url": "https://missionmeetstech.com/newsletter/the-pencil-test/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Dec 1, 2026: It Can't All Be Hype",
+          "url": "https://missionmeetstech.com/newsletter/it-cant-all-be-hype/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "Dec 31, 2026 deliverables",
+      "deep_dive": {
+        "what_it_funds": "Provider Experience task PRO-1 in Enclosure 4 of the campaign order: enterprise adoption of ambient documentation, the engagement strategy, best practices and a personal-device pilot. The FY2027 request carries a $200.4 million digital health increase covering ambient listening implementation, expanded video visits and Tele-Critical Care; the continuing resolution holds programs at FY2026 levels.",
+        "what_changed": "Oracle's Clinical AI Agent went from about 400 providers at four sites in late 2025 to more than 40,000 with access by the fall of 2026. Oracle shipped order creation in February, coding, dictation and chart review in August and a nursing version in September; whether any of those are switched on in military hospitals is not in the public record MMT reviewed. On the Hill on November 18 and 19, Oracle's co-CEO said VA's price includes access to clinical AI.",
+        "competitive": "Scribe dollars went 68 percent to incumbents this year and every major record vendor sells its own, so the third-party opening at DHA is adoption, measurement and the workflows next to the note: prior authorization, coding review, order entry. The autonomous coding prototype (s5) is the first of those to carry a dated target and a measured baseline.",
+        "timeline": "Dec 31, 2026 deliverables. Mar 31, 2027: acuity modeling and referral data feed automation tasks in the same order. May 30, 2027: 67 percent adoption."
+      },
+      "anchor": "s4"
     },
     {
       "id": "s5",
-      "agency": "VA",
-      "program": "FY2027 OIT Recompete Wave (EDGE, Cloud Broker, ERP, HTMSS, CSOC, OMEGA, App Hosting)",
-      "signal": "A stacked wave of VA Office of Information Technology recompetes and new starts — EDGE ($1B-$1.9B), Cloud Broker ($1B-$1.9B), ERP ($1B-$1.7B), HTMSS ($300M-$500M), CSOC ($332M), OMEGA ($500M-$999M), App Hosting Compute/Storage — several billion in aggregate TCV.",
-      "confidence": "directional",
-      "action_window": "Solicitations rolling across FY2027 (begins Oct 1, 2026). Draft RFPs and industry days are the near-term signals.",
+      "agency": "DHA",
+      "program": "Autonomous coding and denials prototype (HT0038RFSACADM): no award as of November 30",
+      "signal": "DHA's Request for Solutions for autonomous coding and automated appeals and denials management posted August 5, 2026 under prototype other transaction authority, with white papers due August 28. The draft Statement of Objectives assumed an August 2026 award and ties success to measured manual baseline accuracy in each specialty, with a 95 percent code-level objective. No prototype award was found as of November 30. The J-8 revenue cycle support request (JS_RCMI01) closed November 16 with a proposed base period from March 31, 2027.",
+      "confidence": "verified",
+      "action_window": "Prototype award overdue against the draft's own August assumption. RCMI base period proposed Mar 31, 2027 to Mar 30, 2028. The FY2026 Defense Health Program financial report, expected about December, is the next public look at the coding accuracy weakness.",
       "urgent": true,
-      "what_to_do": "Pick your two or three best-fit vehicles and commit capture resources now — these overlap in timing and you cannot chase all of them. Incumbency matters; if you're defending, lock your team early. If you're challenging, the FY2026 close is your last window to build the past-performance and relationship case.",
-      "free_preview": true
+      "what_to_do": "The before-number decides this lane. The last report to print coding pass rates was the FY2023 edition, 24 to 56 percent at record level against a 97 percent standard, and the draft objectives credit a denial reduction only if collections per encounter hold. If you proposed, your pre-production milestone is the baseline measurement itself. If you did not, the RCMI services contract is where the measured baseline becomes a deliverable, and the PEO DHMS CSO's cancelled autonomous coding area of interest tells you DHA has already changed its mind once about how to buy this.",
+      "sources": [
+        {
+          "label": "DHA Request for Solutions HT0038RFSACADM, Revision 1 (as mirrored by GovTribe)",
+          "url": "https://govtribe.com/file/government-file/ht0038rfsacadm-acadm-rfs-rev-1-dot-pdf",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "DHA draft Statement of Objectives, HT0038RFSACADM, Revision 1 (as mirrored by GovTribe)",
+          "url": "https://govtribe.com/file/government-file/ht0038rfsacadm-draft-soo-acadm-rev-1-dot-pdf",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "DHA J-8 draft performance work statement, RCMI and CDM Support Services (as mirrored by GovTribe)",
+          "url": "https://govtribe.com/file/government-file/dha-pws-rcmiv3-draft-dot-docx",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "Defense Health Program Agency Financial Report, FY2025",
+          "url": "https://www.health.mil/Reference-Center/Reports/2025/12/19/FY25-DHP-ARF",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Dec 1, 2026: It Can't All Be Hype",
+          "url": "https://missionmeetstech.com/newsletter/it-cant-all-be-hype/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "No award as of Nov 30, 2026",
+      "deep_dive": {
+        "what_it_funds": "A prototype under 10 U.S.C. 4022 for autonomous coding of outpatient encounters and automated appeals and denials management across MHS GENESIS sites, with pre-production and production objectives written as measured accuracy against the manual baseline, and a separate services contract for revenue cycle and clinical documentation management support with references to clean audit capability, AI and automation.",
+        "what_changed": "The requirement first appeared as area of interest 6 under the PEO DHMS CSO (Autonomous Coding and Denials Management Services, responses due March 9, 2026), which the registry carries as cancelled. It came back August 5 as its own Request for Solutions. The Phase 1 answers did not supply the manual baseline under the prototype's code-level definition. The FY2025 financial report carried a disclaimer of opinion with medical coding accuracy as a sub-area of the revenue and receivables weakness.",
+        "competitive": "Oracle added professional-fee coding to its Clinical AI Agent in August with clinician review before submission, and the announcement does not name MHS GENESIS. A record-vendor coding feature and a stand-alone autonomous coder are scored against the same baseline, and only one of them has a dated DHA objective written for it.",
+        "timeline": "Aug 28, 2026: white papers due. Nov 16: RCMI responses closed. About December: FY2026 DHP financial report. Mar 31, 2027: proposed RCMI base period start."
+      },
+      "anchor": "s5"
     },
     {
       "id": "s6",
-      "agency": "SBA / Gov-wide",
-      "program": "8(a) Restructuring & Set-Aside Vehicle Migration",
-      "signal": "Race-neutral eligibility determinations and continued pressure on 8(a) sole-source positions are pushing small-business work toward vehicle-based competition (OASIS+ SB, SEWP VI, GSA MAS). ANC/tribally-owned firms positioned to capture a larger share of remaining 8(a) dollars.",
-      "confidence": "mmt_projection",
-      "action_window": "Ongoing audit + migration window through FY2026 close and into FY2027.",
-      "urgent": true,
-      "what_to_do": "Run the pipeline audit against every 8(a) position: constitutional vulnerability, subcontracting exposure, vehicle dependency, termination contingency. If you are not ANC/tribally owned, begin race-neutral documentation and vehicle migration now. If you are, position for market-share capture as individual firms exit.",
-      "free_preview": true
+      "agency": "DHA",
+      "program": "RC3 enterprise referral and care coordination center: draft work statement comments closed November 13",
+      "signal": "DHA's request for information RC3_20261030 put a draft performance work statement for enterprise appointing, referral management and care coordination across all military treatment facilities out for comment, responses due November 13, 2026, after June industry days that described appointing as fragmented across more than 110 contracts and call centers. Award was previously signaled for the first quarter of FY2028; MMT's December 1 issue puts the acquisition strategy at March 30, 2027.",
+      "confidence": "directional",
+      "action_window": "Comments closed Nov 13, 2026. Acquisition strategy Mar 30, 2027. Award signaled Q1 FY2028. Five-year structure in the draft.",
+      "what_to_do": "Abandonment and wait time by facility are the numbers a voice agent or a consolidated center would be scored against, and no public DHA document prints them yet. Put one question in writing now: which system of record, local analytics or the DHA dashboard, will measure the access standards. The campaign order asks for AI in scheduling and referral workflows by name, so the final work statement is where that gets specified or left out.",
+      "sources": [
+        {
+          "label": "SAM.gov special notice: DHA Enterprise Referral Care Coordination Center (RC3), June 2026",
+          "url": "https://sam.gov/opp/d03bcc2bf3c14694b237c813512863b6/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "Cleat.ai summary of DHA RFI RC3_20261030 (aggregator; confirm on SAM.gov)",
+          "url": "https://www.cleat.ai/government/contracts/dha-enterprise-referral-care-coordination-center-contract-rc3-vptx",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT, Dec 1, 2026: It Can't All Be Hype",
+          "url": "https://missionmeetstech.com/newsletter/it-cant-all-be-hype/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s6"
     },
     {
       "id": "s7",
-      "agency": "VA",
-      "program": "CCN Next Gen Dental (36C10G26R0004)",
-      "signal": "~$47M companion national dental-network MA-IDIQ to the CCN Medical vehicle; multi-year, firm-fixed-price plus incentives.",
+      "agency": "DHA",
+      "program": "Two Commercial Solutions Openings: the enterprise-wide CSO (HT003826SC005) and PARATUS (HT003826SC004)",
+      "signal": "The enterprise-wide CSO, active August 7, 2026 through August 6, 2027, lets any portfolio acquisition executive post an area of interest; its first (end user services for Medical Digital Solutions) closed September 14 with no award posted as of October 19. PARATUS, the readiness platform CSO posted July 20, closed its first area of interest (Periodic Health Assessment modernization) July 27 with areas 2 (profiling and individual medical readiness) and 3 (waivers) anticipated and undated. A CSO carries no ceiling, NAICS or due date of its own; each area of interest does.",
       "confidence": "verified",
-      "action_window": "In evaluation; award tracks the Medical vehicle timeline.",
-      "urgent": false,
-      "what_to_do": "Dental network primes with VA past performance should confirm proposal status. Specialty subs (credentialing, claims, tele-dentistry) should line up teaming with the likely awardees.",
-      "free_preview": false
+      "action_window": "HT003826SC005 open through Aug 6, 2027. PARATUS areas 2 and 3 anticipated, undated. The MEND profile standards for 196 musculoskeletal conditions are due in service readiness systems by Jan 31, 2027.",
+      "what_to_do": "Watch the areas of interest, not the framework. Set a SAM.gov alert on both numbers and read each new area for its own evaluation criteria and response window, which have run as short as four days. The daily tracker check now looks both frameworks up by solicitation number across the full year of notices, including special notices, which it did not until this week.",
+      "free_preview": true,
+      "contract_ref": "dha-enterprise-wide-cso-ht003826sc005",
+      "sources": [
+        {
+          "label": "SAM.gov HT003826SC005, DHA Enterprise-Wide Commercial Solutions Opening",
+          "url": "https://sam.gov/opp/cd16b90540b7407fb4de1e028cea74d4/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "SAM.gov HT003826SC004, PARATUS Commercial Solutions Opening",
+          "url": "https://sam.gov/opp/53b337e7deec4fa683c84e6e74a3735e/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "OrangeSlices: DHA opens enterprise-wide Commercial Solutions Opportunity",
+          "url": "https://orangeslices.ai/dha-opens-enterprise-wide-commercial-solutions-opportunity/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT, Oct 13, 2026: The Waiting Days",
+          "url": "https://missionmeetstech.com/newsletter/the-waiting-days/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "CSO open through Aug 6, 2027",
+      "anchor": "s7"
     },
     {
       "id": "s8",
-      "agency": "VA",
-      "program": "Enterprise Imaging (NEIS) + NTP NextGen PACS",
-      "signal": "National Enterprise Imaging System plus National Teleradiology Program NextGen PACS. Est. $365M-$620M combined. VA is running Industry Days / market research to shape the acquisition strategy.",
-      "confidence": "directional",
-      "action_window": "Pre-solicitation. RFP release window late FY2026 / early FY2027.",
-      "urgent": false,
-      "what_to_do": "Engage the market-research Industry Days now — this is where the eval criteria get shaped. Imaging vendors should stress MOSA/interoperability and enterprise-scale migration. Clinical-AI imaging partners should initiate teaming before the draft RFP.",
-      "free_preview": false
+      "agency": "DHA / PEO DHMS",
+      "program": "Workforce 3.0: IDIQ ordering ends January 26, 2027; successor CSO HT003826SC001 takes responses through January 28",
+      "signal": "The $1.425 billion Workforce 3.0 multiple-award IDIQ is in its final ordering year, $752.2 million obligated, with the ordering period ending January 26, 2027. The successor Commercial Solutions Opening, HT003826SC001, accepts responses through January 28, 2027 and has issued individual program requirement notices under it since February 2026; SAM.gov confirmed the window on December 3.",
+      "confidence": "verified",
+      "action_window": "Jan 26, 2027: last day to place a WF3 order. Jan 28, 2027: CSO response deadline as posted. Program requirement notices post under the CSO with their own short windows.",
+      "urgent": true,
+      "what_to_do": "Anything PEO DHMS wants on WF3 terms has to be ordered in the next seven weeks, so expect a December and January order push on Lot 1's design-to-outcome stream and the Lot 2 task orders. After that the work moves to the CSO's program requirement notices, which are scoped one requirement at a time. Incumbents: get your final-year options and logical follow-on justifications in front of the contracting officer now. Challengers: the CSO notices are the first open door to this portfolio since 2021.",
+      "contract_ref": "dha-peo-dhms-workforce-3-0-wf3-idiq",
+      "sources": [
+        {
+          "label": "SAM.gov HT003826SC001, PEO DHMS Workforce 3.0 Commercial Solutions Opening",
+          "url": "https://sam.gov/opp/a52432b3db87417fa81b0888f57e562e/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "FedHealthIT: $1.4B DHA PEO DHMS Workforce 3.0 IDIQ (2022)",
+          "url": "https://www.fedhealthit.com/2022/01/1-4b-dha-peo-dhmsm-workplace-3-0-idiq/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT contract tracker: DHA PEO DHMS Workforce 3.0 (WF3) IDIQ",
+          "url": "https://missionmeetstech.com/contracts/dha-peo-dhms-workforce-3-0-wf3-idiq/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "Ordering ends Jan 26, 2027",
+      "deep_dive": {
+        "what_it_funds": "Managed-solution workforce transformation for PEO DHMS in two lots: an unrestricted Lot 1 running a design-to-outcome plus core task order pairing that BCG Federal has held continuously, and Lot 2 task orders. Six-year vehicle awarded early 2022.",
+        "what_changed": "The ordering period end of January 26, 2027 is sooner than the January 2028 completion date widely cited. The successor CSO's response window, January 28, 2027, was confirmed against SAM.gov by the daily tracker check on December 3, and its program requirement notices (HT003826SC001-01 and -02 so far) show how the portfolio will buy after the IDIQ closes: one requirement, one notice, one short window.",
+        "competitive": "A sole-source CTO5 justification posted July 31, 2026 kept the core stream with the incumbent through the final year. The CSO path removes the IDIQ's bench and replaces it with per-requirement competition under other transaction and commercial procedures, which favors firms that can answer a notice in days with a priced pitch.",
+        "timeline": "Dec 2026 and Jan 2027: final WF3 orders. Jan 26, 2027: ordering ends. Jan 28, 2027: CSO window closes as posted; watch for an extension."
+      },
+      "anchor": "s8"
     },
     {
       "id": "s9",
       "agency": "DHA",
-      "program": "Medical Q-Coded Support Staffing Recompete",
-      "signal": "DHA selected 11 companies for the unrestricted pool of a potential 10-year, ~$43B follow-on for medical staffing support across military health facilities.",
+      "program": "HCDS, the MHS GENESIS follow-on: still no solicitation",
+      "signal": "The Health Care Delivery Solutions special notice (HT003826X0000) closed its industry input August 30, 2026 after a December 2025 draft contract strategy and a March 31, 2026 industry day. A December 4 search found no solicitation, no updated strategy and no award. The DHMSM bridge carries sustainment in the meantime.",
       "confidence": "verified",
-      "action_window": "Pool established; task-order competition ahead over the POP.",
-      "urgent": false,
-      "what_to_do": "If you made the pool: build your task-order capture engine now — awards concentrate among the fastest, best-priced responders. If you didn't: pursue subcontracting with pool primes; clinical-staffing niches (behavioral health, specialty providers) are the entry.",
-      "free_preview": false
+      "action_window": "No solicitation posted as of Dec 4, 2026. The special notice is the only record.",
+      "what_to_do": "Keep the HCDS watch at low cost: a SAM.gov alert on HT003826X0000 and the PEO DHMS buying office. The structure the draft strategy proposed, program management office separate from product and service support, is the thing to position against, and a cloud transition question DHA asked in December 2025 is still the only hint of scope timing.",
+      "contract_ref": "hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
+      "sources": [
+        {
+          "label": "SAM.gov HT003826X0000, HCDS EHR Follow-on (MHS GENESIS)",
+          "url": "https://sam.gov/opp/5ed8093f64f4403ea02593aa58dc70a0/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "GovTribe listing with response date Aug 30, 2026",
+          "url": "https://govtribe.com/opportunity/federal-contract-opportunity/health-care-delivery-system-hcds-electronic-health-record-follow-on-mhs-genesis-ht003826x0000",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT contract tracker: HCDS",
+          "url": "https://missionmeetstech.com/contracts/hcds-health-care-delivery-solutions-mhs-genesis-follow-on/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "RFI closed Aug 30, 2026",
+      "anchor": "s9"
     },
     {
       "id": "s10",
-      "agency": "VA",
-      "program": "Financial Services Center Software Support (recompete)",
-      "signal": "Tria Federal (via subsidiary Softrams) won a 5-year, $174M recompete for expanded software engineering support at VA's Financial Services Center; full-and-open with 15 offers.",
+      "agency": "DHA",
+      "program": "FY2027 Military Health System request: $200.4M into digital health, $331.9M out of contract services, both frozen",
+      "signal": "The FY2027 request moves $331.9 million out of contract services and puts $200.4 million into digital health (ambient listening, expanded video visits, Tele-Critical Care) plus a $42.5 million blood program increase. None of it moves under the continuing resolution; the Defense bill (H.R. 9495) cleared committee June 24 and has had no floor action.",
       "confidence": "verified",
-      "action_window": "Awarded (July 2026). Subcontracting and adjacent-scope positioning now.",
-      "urgent": false,
-      "what_to_do": "The 14 unsuccessful offerors: expect a possible protest window and look for adjacent FSC modernization scope. New entrants: approach the winner for niche subcontracting in AI-enabled financial operations.",
-      "free_preview": false
+      "action_window": "Frozen at FY2026 rates through Dec 11, 2026 and for the life of any further stopgap. Moves only with a full-year Defense bill.",
+      "what_to_do": "Hospital support contractors: the recapture plan is the agency's stated intent even while the money is frozen, so price FY2027 option years on the assumption the cut lands when the bill does. Digital health sellers: the $200.4 million is the line the campaign order's targets (s4) assume, and a full-year CR would leave the targets without the increase.",
+      "sources": [
+        {
+          "label": "MMT, Oct 2, 2026: The Recapture Year (reads the FY2027 MHS justification, Volume 1, PBA-19, OP-5 and PB-31R exhibits)",
+          "url": "https://missionmeetstech.com/newsletter/the-recapture-year/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT Premium Capture Corner, Oct 2, 2026: Where the Recapture Money Moves",
+          "url": "https://missionmeetstech.com/premium/briefs/capture-corner-2026-10-02.html",
+          "grade": "Verified"
+        },
+        {
+          "label": "CRS R49353: continuing appropriations for FY2027",
+          "url": "https://www.congress.gov/crs-product/R49353",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "Request; CR-frozen",
+      "anchor": "s10"
     },
     {
       "id": "s11",
-      "agency": "HHS/ONC",
-      "program": "TEFCA Interoperability & Information-Blocking Enforcement",
-      "signal": "QHIN participation is now de facto required; information-blocking enforcement and the HTI rule series continue to tighten. Governance authority sits at HHS.",
+      "agency": "DHA",
+      "program": "Blood cold-chain monitoring after the French attacks: the independence requirement nobody has written",
+      "signal": "In the fall of 2026 attacks reached the refrigeration controls around French retail sites and three French blood service sites through a supplier, with no product lost because the blood establishment's own alarms caught it. DHA's rule (DHA-AI 4140.01, 2022) requires monitoring around the clock with notification on failure and, on MMT's reading, nothing about alarms independent of the controller or a vendor link; draft DHA 27 52 33 offers building management integration as an option. The Department's own July 2025 report says 14 of 22 blood donor and processing facilities need substantial equipment replacement within five years.",
       "confidence": "verified",
-      "action_window": "Enforcement expanding; January 1, 2027 as a practical lock date for QHIN alignment.",
-      "urgent": false,
-      "what_to_do": "HIE and EHR vendors: confirm FHIR endpoints and TEFCA/QHIN posture; update capability statements to reference compliance. Non-alignment is becoming a disqualifier in health-data procurements.",
-      "free_preview": false
+      "action_window": "Senate Armed Services Committee report language directs a briefing on DHA cybersecurity by Feb 1, 2027. Equipment replacement window: five years from July 2025. Army Rees Scientific monitoring sustainment in Korea runs to 2031.",
+      "what_to_do": "Three inventories are being demanded at once (AI agents, facility controllers, cryptography), and medical refrigeration controllers with vendor remote access are the item all three miss. If you sell monitoring, independent alarms with isolated secondary sensors and hard-wired cutoffs are the Health-ISAC fix on record; write it into your proposal before a revision of 4140.01 or a final 27 52 33 requires it. Facility and medical logistics contractors: the replacement cycle is the buy, and the monitoring spec rides on it.",
+      "sources": [
+        {
+          "label": "Department of War: Blood Processing Laboratory Infrastructure report, July 25, 2025",
+          "url": "https://www.health.mil/Reference-Center/Reports/2025/07/25/Blood-Processing-Laboratory-Infrastructure",
+          "grade": "Verified"
+        },
+        {
+          "label": "DHA performance criteria 11 53 23, blood bank refrigerators (WBDG)",
+          "url": "https://www.wbdg.org/FFC/DHA/DHA%2011%2053%2023.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "Senate Armed Services Committee, FY2027 NDAA report language (committee filing version)",
+          "url": "https://www.armed-services.senate.gov/imo/media/doc/fy27_ndaa_report_language_committee_filing_version.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 20, 2026: The Week Everything Broke",
+          "url": "https://missionmeetstech.com/newsletter/the-week-everything-broke/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s11"
     },
     {
       "id": "s12",
       "agency": "DHA",
-      "program": "MHS GENESIS Sustainment / DHMSM Bridge",
-      "signal": "Sole-source bridge to the incumbent ($1.131B IDIQ + $263.34M nine-month transition option) sustains deployed MHS GENESIS sites while HCDS competes the follow-on.",
+      "program": "Records release and the health informatics study: EO 14426 contract review due about January 6, 2027",
+      "signal": "Executive Order 14426 ordered service treatment records to VA at discharge (effective about October 8), a review of existing IT contracts for interoperability requirements within 120 days (about January 6, 2027) and systems and policy changes by about March 7, 2027. GAO's recommendation that DHA assess its records processing framework, including consolidating databases or using AI, is inside the health informatics business-function study, and the legacy data consolidation requirement under the Enterprise Intelligence and Data Solutions program has been through an RFI.",
       "confidence": "verified",
-      "action_window": "Bridge active; the competitive follow-on (HCDS) is the real prize — see signal #2.",
-      "urgent": false,
-      "what_to_do": "Current subs: lock teaming-agreement portability into the HCDS competition now. New entrants: build relationships with the deployed-site PMOs during the bridge period.",
-      "free_preview": false
+      "action_window": "About Jan 6, 2027: contract review. About Mar 7, 2027: systems and policy. Two STR Zero Day pilots (a limited-source control pilot and a sole-source prototype) will be judged against the second date with no public decision rule.",
+      "what_to_do": "The January 6 review is where interoperability requirements get written into contracts you already hold. If you hold a DHA or VA IT vehicle that touches HAIMS, MHS GENESIS, the Joint Longitudinal Viewer or VBMS, ask your contracting officer now whether a modification is coming and what the data standards will be. The archive lane (legacy consolidation under EIDS) and the measurement lane (day-10 escalations and the PHI disclosure log already generate turnaround data at every facility) are the two buys a release-of-information modernization splits into.",
+      "sources": [
+        {
+          "label": "Executive Order 14426, Accelerating Access to Veterans' Benefits and Employment Opportunities (91 FR 58003)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-11/pdf/2026-18738.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "GAO-25-107432: DHA management challenges with medical facilities (business-function study)",
+          "url": "https://www.gao.gov/products/gao-25-107432",
+          "grade": "Verified"
+        },
+        {
+          "label": "OrangeSlices: DHA RFI, EIDS Legacy Data Consolidation Solution (aggregator)",
+          "url": "https://orangeslices.ai/dha-rfi-enterprise-intelligence-and-data-solutions-eids-program-legacy-data-consolidation-solution-ldcs-requirement/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT, Nov 3, 2026: The Desk After the Clinic",
+          "url": "https://missionmeetstech.com/newsletter/the-desk-after-the-clinic/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 6, 2026: Where the Lost Days Go",
+          "url": "https://missionmeetstech.com/newsletter/where-the-lost-days-go/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s12"
     },
     {
       "id": "s13",
-      "agency": "ARPA-H",
-      "program": "ADVOCATE (Agentic AI-Enabled Cardiovascular Care)",
-      "signal": "Program to produce the first FDA-authorized clinical agentic AI. Three Technical Areas; the TA2 winner owns the oversight layer for subsequent clinical agentic AI. Funded from FY2026 appropriations regardless of the FY2027 budget outcome.",
+      "agency": "VA",
+      "program": "Post-quantum key hardware: services awarded, products buy inactive, readiness assessment is the deliverable",
+      "signal": "VA made post-quantum readiness a mandatory enterprise requirement for its ten hardware security modules in a June 2026 request for information (36C10B26Q0474, 22 responses, 10 from SDVOSBs). It awarded the services piece September 17, 2026 (36C10B26Q0752) to Greenbrier Government Solutions for $10,321,363.88 as an SDVOSB set-aside, and certified an August 25 brand-name justification saying only the manufacturer can put a post-quantum implementation into the validated modules. The products buy, planned on NASA SEWP V, lists its solicitation date as unknown and went inactive October 11 with nothing saying it was cancelled.",
       "confidence": "verified",
-      "action_window": "Awards expected mid-2026; monitor for follow-on solicitations and the oversight-layer build-out.",
-      "urgent": false,
-      "what_to_do": "Research-oriented and clinical-AI firms should track the award announcements and position for the validation-framework build. Expect cooperative agreements and OTAs, not a traditional IDIQ.",
-      "free_preview": false
+      "action_window": "Readiness assessment within the services base period. Products buy status unknown since Oct 11, 2026. FIPS 140-3 validation queue averaged 348 days per R Street's September count.",
+      "what_to_do": "The certificate holder sets the schedule, so the question for any HSM or PKI sustainment action is the manufacturer's post-quantum firmware date and whether it has been submitted for validation. VA's readiness assessment will be the first government document to print an OEM firmware date; if you compete for other agencies' key infrastructure work, that assessment becomes the reference. SDVOSBs: VA split this lane and competed the services among you.",
+      "sources": [
+        {
+          "label": "SAM.gov 36C10B26Q0474, VA Zero Trust Encryption request for information, June 2026",
+          "url": "https://sam.gov/opp/cefe37153fc54c809ca8274983691bb5/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Dec 4, 2026: Hurry Up and Wait",
+          "url": "https://missionmeetstech.com/newsletter/hurry-up-and-wait/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 20, 2026: The Week Everything Broke",
+          "url": "https://missionmeetstech.com/newsletter/the-week-everything-broke/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "Services awarded Sep 17, 2026",
+      "deep_dive": {
+        "what_it_funds": "Sustainment of VA's enterprise hardware security modules, the ten machines under its public key infrastructure and key management: maintenance, firmware and partition licensing on Thales TCT Luna Network HSMs, a readiness assessment in the base period, and the services to run the transition. Project VA-26-00027030.",
+        "what_changed": "The August 25 justification was not in MMT's November 20 issue and changes what the National Security Agency's December 2 advisory means for VA: post-quantum delivery on installed key hardware is the manufacturer's firmware date plus validation time, and non-OEM firmware voids the FIPS 140-3 Level 3 certificate. The services award landed September 17; the products presolicitation (August 12) went inactive October 11.",
+        "competitive": "Nine of 22 RFI respondents were rated capable. The services went to an SDVOSB from Oceana, West Virginia. The products are brand-name limited, so the competition there is among SEWP V resellers of one manufacturer, if the buy comes back.",
+        "timeline": "Base period of the services award: readiness assessment. Jan 1, 2027: CNSA 2.0 required in new national security system acquisitions. Dec 31, 2030 and 2031: federal key establishment and signature deadlines."
+      },
+      "anchor": "s13"
     },
     {
       "id": "s14",
-      "agency": "NIH",
-      "program": "Scientific & Technical Support Services IDIQ",
-      "signal": "$3B ceiling, 5-year vehicle; performance period 9/15/2026-9/14/2031.",
+      "agency": "Gov-wide",
+      "program": "Post-quantum calendar: NSA says accelerate, the FAR rule is due about December 19, and the January 1 gate is fixed",
+      "signal": "On December 2, 2026 the National Security Agency told national security system owners and contractors to immediately accelerate the post-quantum transition, and ONCD, NSA and CISA said AI companies had disclosed discoveries affecting some cryptography in use while posing no immediate and widespread threat. No deadline moved: agency plans were due October 22, a FAR proposed rule is due about December 19, CNSA 2.0 is required in new national security system acquisitions from January 1, 2027, and key establishment and signatures have 2030 and 2031 dates. GAO found none of 24 agencies had fully addressed key migration practices.",
       "confidence": "verified",
-      "action_window": "Solicitation stage; POP starts September 15, 2026 — a fast runway.",
+      "action_window": "About Dec 19, 2026: FAR proposed rule and NIST's revised validation process. Jan 1, 2027: CNSA 2.0 acquisition gate; contracts require products that implement PQC or can be updated to. Jan 1, 2028: NIAP stops accepting products that do not meet CNSA 2.0.",
       "urgent": true,
-      "what_to_do": "Scientific/technical services firms with NIH past performance should be in final proposal prep. Subs: line up teaming with likely primes before the POP start compresses task-order competition.",
-      "free_preview": false
+      "what_to_do": "Pull the FAR proposed rule the day it posts and read the definition of covered contractors, the evidence it accepts and the flow-downs; the comment period is the one chance to shape it. Ask DHA which of its systems are designated national security systems for the January 1 gate. For every product you sell into a federal health system, know which of its modules hold a certificate that covers post-quantum algorithms, by certificate number, because that is the question the validation queue turns into a schedule.",
+      "sources": [
+        {
+          "label": "NIAP Policy Letter 33, August 31, 2026 (CNSA 2.0 contract requirement from Jan 1, 2027)",
+          "url": "https://www.niap-ccevs.org/Policy/policy-ltr-33.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "OMB M-26-15, Execution of the Migration to Post-Quantum Cryptography, June 24, 2026",
+          "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "NSA: Commercial National Security Algorithm Suite 2.0",
+          "url": "https://www.nsa.gov/resources/cnsa-suite/",
+          "grade": "Verified"
+        },
+        {
+          "label": "GAO-27-108740: agency post-quantum migration practices, October 2026",
+          "url": "https://www.gao.gov/assets/gao-27-108740.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "Breaking Defense, Dec 2026: NSA urges immediate shift to post-quantum encryption for national security systems",
+          "url": "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT, Dec 4, 2026: Hurry Up and Wait",
+          "url": "https://missionmeetstech.com/newsletter/hurry-up-and-wait/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "NSA advisory Dec 2, 2026",
+      "deep_dive": {
+        "what_it_funds": "Nothing directly. It is a calendar: the executive order's FAR rulemaking, OMB's migration plans, NSA's CNSA 2.0 acquisition gates and NIAP's product cutoff. The money shows up as modifications to existing contracts (interoperability and cryptography clauses) and as sustainment buys like VA's (s13).",
+        "what_changed": "The December 2 advisory and the joint statement. Eight technology companies backed the guidance in a joint statement the next day. The House Homeland Security Committee's Democrats asked for a classified briefing. Nothing in wide use was shown broken, and a review group of cryptographers said the published lattice research falls far short of compromising the NIST standards.",
+        "competitive": "The validation line is the constraint: R Street counted 203 modules waiting, a 348-day average and 16 post-quantum FIPS 140-3 certificates as of September. A vendor with a validated post-quantum module, or a firm date for one, can answer a January 1 contract requirement; everyone else is promising a date in someone else's queue.",
+        "timeline": "Dec 19, 2026 cluster: FAR proposed rule, NIST validation revision, NSA's first report to the President. Jan 1, 2027: CNSA 2.0 gate. Feb 1, 2027: Senate-directed briefing on DHA cybersecurity. Mar 19, 2027: second rule and cryptographic bill of materials guidance. Dec 31, 2030 and 2031: key establishment and signatures."
+      },
+      "anchor": "s14"
     },
     {
       "id": "s15",
       "agency": "CMS",
-      "program": "SPARC II (Strategic Partners Acquisition Readiness — recompete)",
-      "signal": "Recompete of the $25B-ceiling SPARC vehicle for CMS enterprise systems and data work; SPARC II ceiling TBD.",
-      "confidence": "directional",
-      "action_window": "Solicitation stage; a foundational CMS IT vehicle for the next decade.",
-      "urgent": false,
-      "what_to_do": "If CMS is core to your pipeline, a SPARC II seat is close to table stakes — commit capture resources. Assess whether you compete as a prime or align with a likely primes' team.",
-      "free_preview": false
+      "program": "Fraud Defense Contracts (UPIC successor): ordering on UPIC ends May 9, 2027, no draft solicitation yet",
+      "signal": "CMS's October 5, 2026 Request for Information for Fraud Defense Contracts proposes that CMS, not contractors, drive lead generation and prioritization, with contractors building the cases and CMS approval required before a contractor uses AI or other automation. Responses were due November 4. The Unified Program Integrity Contractor vehicle it would replace carries a $2.5 billion ceiling with about $1.83 billion obligated since 2016 and an ordering period ending May 9, 2027. No draft solicitation had posted as of November 13.",
+      "confidence": "verified",
+      "action_window": "RFI closed Nov 4, 2026. UPIC ordering ends May 9, 2027. A solicitation has to land in the first half of 2027 or CMS bridges.",
+      "urgent": true,
+      "what_to_do": "The RFI's pricing question, how to pay for the work without rewarding the volume of investigations or referrals over their quality, is the proposal section to draft now. Incumbent UPICs: your transition plan is the asset. Analytics firms: CMS taking the lead-generation role means the agency buys the data platform and the contractors buy access to it, so the platform competition and the case-building competition are different pursuits with different teams.",
+      "contract_ref": "cms-fraud-defense-contracts-upic-successor",
+      "sources": [
+        {
+          "label": "SAM.gov: CMS Request for Information, Fraud Defense Contracts, October 5, 2026",
+          "url": "https://sam.gov/opp/70445cc63cdd4a25b0901d4905179d71/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "McDermott: A UPIC overhaul, CMS takes the wheel",
+          "url": "https://www.mcdermottlaw.com/insights/a-upic-overhaul-cms-takes-the-wheel/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "HigherGov: UPIC vehicle record",
+          "url": "https://www.highergov.com/vehicle/unified-program-integrity-contract-upic-1391/",
+          "grade": "Corroborated"
+        }
+      ],
+      "badge": "RFI closed Nov 4, 2026",
+      "deep_dive": {
+        "what_it_funds": "Medicare and Medicaid program integrity investigations: claims analysis, medical review and evidence collection on cases CMS selects and prioritizes, replacing the five regional UPICs and their contractor-led lead generation.",
+        "what_changed": "The RFI reverses who finds the cases. It also requires CMS approval before any contractor automation touches a case and asks industry how to price quality over volume. The proposed CRUSH rule (s18) and the ACCESS and WISeR payment models are the policy side of the same shift toward CMS-directed, data-first integrity.",
+        "competitive": "Five regional UPICs today; one structure to be decided. The firms that can show a measured false-positive rate and a documented decision record for each referral are answering the RFI's quality question with evidence; the ones that can show case volume are answering the question CMS said it does not want to reward.",
+        "timeline": "Nov 4, 2026: RFI responses. 2027: solicitation expected ahead of the May 9 UPIC ordering end. Watch the CMS forecast for a dated line."
+      },
+      "anchor": "s15"
     },
     {
       "id": "s16",
       "agency": "CMS",
-      "program": "RMADA 3 (Research, Measurement, Assessment, Design & Analysis)",
-      "signal": "~$5B ceiling recompete (5-year ordering once open) for CMS research, measurement, and model-evaluation work.",
-      "confidence": "directional",
-      "action_window": "Solicitation stage.",
-      "urgent": false,
-      "what_to_do": "Health-services research and analytics firms should prep RMADA 3 proposals; past performance on CMS model evaluation and measurement is the differentiator.",
-      "free_preview": false
+      "program": "Supplemental Medical Review Contract: $100M+ line, solicitation December 15, award May 2027",
+      "signal": "CMS's November 1, 2026 forecast lists a new Supplemental Medical Review Contract at $100 million or more with a solicitation planned for December 15, 2026 and award in May 2027. The SMRC performs medical reviews on topics CMS directs, outside the regional claims contractors' routine review. The same line carried a September 11 date in the September workbook and no award date; October moved it to December 15 with the May award.",
+      "confidence": "verified",
+      "action_window": "Solicitation Dec 15, 2026 (forecast). Award May 10, 2027 (forecast). Forecast dates are planning figures.",
+      "urgent": true,
+      "what_to_do": "The signal to read in the solicitation is whether it carries accuracy or evaluation terms for AI-assisted review, which would make this the first large CMS review buy to write the proof into the operating contract. If you are positioning a review platform, the SMRC is the first dated door; the UPIC successor (s15) is the larger one behind it.",
+      "contract_ref": "cms-supplemental-medical-review-contract-smrc",
+      "sources": [
+        {
+          "label": "CMS Fiscal Year Forecast of Contract Opportunities, November 1, 2026 (xlsx)",
+          "url": "https://www.cms.gov/files/document/800-002-cms-fiscal-year-forecast-opportunities-1november2026.xlsx",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "Solicitation Dec 15, 2026 (forecast)",
+      "anchor": "s16"
     },
     {
       "id": "s17",
-      "agency": "IHS",
-      "program": "Health IT Modernization / PATH EHR (RPMS replacement)",
-      "signal": "$2.5B IDIQ ceiling through ~2033; commercial-EHR migration off RPMS via per-task-order deployment (e.g., TO #9 at $325.7M).",
+      "agency": "VA",
+      "program": "PIVOT: a SaaS claims scorer whose RFI writes the decision record into the requirement",
+      "signal": "VA's third Request for Information for the Payment Integrity Validation and Oversight Tool (36C10B26Q0121, January 2026) seeks software as a service that scores community care claims before payment, with audit trails, rule version control and rollback, explainable outputs with confidence scores and claim-to-payment traceability. No solicitation had been seen as of November 13, and none was found December 4.",
       "confidence": "verified",
-      "action_window": "Task-order pipeline (sustainment + deployment) rolling through the POP.",
-      "urgent": false,
-      "what_to_do": "EHR vendors and integrators with tribal/rural health experience should target the deployment and sustainment task orders. Past performance in underserved settings is critical to evaluation.",
-      "free_preview": false
+      "action_window": "Third RFI; no solicitation as of Dec 4, 2026. VA paid $44.8 billion for community care in FY2026, $31.2 billion of it to hospitals and physicians.",
+      "what_to_do": "Three RFIs without a solicitation means the requirement is still being shaped, and the shaping is happening in the RFI language about explainability and traceability. If you have a scoring product, answer with the decision record itself: how a rule version is tied to a payment decision and how a reviewer sees why a claim was flagged. That is the proof CMS is also asking for (s15, s16), and VA's pre-payment setting makes it the stricter test.",
+      "contract_ref": "va-pivot-payment-integrity-validation-and-oversight-tool",
+      "sources": [
+        {
+          "label": "SAM.gov 36C10B26Q0121, VA PIVOT Request for Information",
+          "url": "https://sam.gov/opp/f9df025632db4b0a847a486b6c400d39/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 24, 2026: The Pencil Test",
+          "url": "https://missionmeetstech.com/newsletter/the-pencil-test/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s17"
     },
     {
       "id": "s18",
-      "agency": "FDA",
-      "program": "SIRCE II (Inspection, Recalls, Compliance & Enforcement Systems)",
-      "signal": "Est. ~$218M+ (floor; full scope may approach $400M) to modernize FDA inspection/recall/compliance systems.",
-      "confidence": "directional",
-      "action_window": "Solicitation stage.",
-      "urgent": false,
-      "what_to_do": "Regulatory-systems integrators should position now; case-management and data-integration past performance carries the evaluation.",
-      "free_preview": false
+      "agency": "CMS",
+      "program": "CRUSH proposed rule (comments due January 19, 2027), ACCESS live, WISeR through 2031",
+      "signal": "CMS issued the proposed CRUSH program integrity rule November 16, 2026 with comments due January 19, 2027, and the Administrator described moving a 1979 COBOL Medicare claims system to the cloud for about $1 billion. The ACCESS payment model launched July 2026 with more than 160 participants; WISeR, the AI-assisted prior authorization model, runs January 2026 to December 2031 in six states. State testing programs were named as the way to find where software stops assisting and starts deciding.",
+      "confidence": "verified",
+      "action_window": "Jan 19, 2027: CRUSH comments due. WISeR through Dec 2031. First ACCESS results not yet published.",
+      "what_to_do": "File on CRUSH if program integrity is your market; the rule's enforcement provisions set the terms the Fraud Defense contracts (s15) will operate under. The claims-system cloud move is a stated intent with a round number, not a procurement; watch the CMS forecast for the line. For prior authorization vendors, WISeR's six states are the only federal measurement of AI-assisted review running today, and its results will be quoted in every 2027 solicitation that touches the topic.",
+      "sources": [
+        {
+          "label": "CMS Innovation Center: WISeR model",
+          "url": "https://www.cms.gov/priorities/innovation/innovation-models/wiser",
+          "grade": "Verified"
+        },
+        {
+          "label": "CMS Innovation Center: ACCESS model",
+          "url": "https://www.cms.gov/priorities/innovation/innovation-models/access",
+          "grade": "Verified"
+        },
+        {
+          "label": "Health Data Management: CMS Administrator on the CRUSH fraud rule at HLTH 2026",
+          "url": "https://www.healthdatamanagement.com/articles/mehmet-oz-cms-crush-fraud-rule-hlth-2026/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT, Nov 24, 2026: The Pencil Test",
+          "url": "https://missionmeetstech.com/newsletter/the-pencil-test/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s18"
     },
     {
       "id": "s19",
-      "agency": "HHS",
-      "program": "HOPSS — HHS One Professional Services Solutions",
-      "signal": "Reported ~$3.6B ceiling department-wide professional-services vehicle consolidating HHS advisory and support work.",
-      "confidence": "directional",
-      "action_window": "Solicitation stage.",
-      "urgent": false,
-      "what_to_do": "Professional-services firms across the HHS operating divisions should assess a HOPSS seat as a multi-year gateway; decide prime vs. teamed strategy early.",
-      "free_preview": false
+      "agency": "CMS",
+      "program": "Q1 FY2027 forecast lines: January 4 through February 26",
+      "signal": "CMS's forecast dates fourteen lines between December 1 and February 26: Plan Management Compliance Review ($50M to $100M) and the FMSG Technical Support Contractor (January 4), Ombudsman Reporting and Program Support (January 5), Enterprise Portal Service (January 15), the HCAHPS national implementation (January 25), the Shared Savings ACO recompete at $100M or more (January 30), Common Working File (February 5), Common Electronic Data Interchange (February 14) and the new Marketplace Program Integrity Contract at $50M to $100M (February 26). Seven lines dated October 19 through November 30 have passed with no re-dating, including the Cybersecurity Risk Management Program Support Services and Fiscal Intermediary Shared System maintainer lines.",
+      "confidence": "verified",
+      "action_window": "Jan 4 to Feb 26, 2027 solicitation dates (forecast, from the October 1 workbook; a November 1 workbook exists and was not fully re-pulled).",
+      "urgent": true,
+      "what_to_do": "Open the November 1 workbook before you quote any CMS date; the table on MMT's Forecast Delta page is the October read and says so. The recompetes (Shared Savings ACO, Common Working File, CEDI, Ombudsman) can proceed under a stopgap; the Marketplace Program Integrity Contract is a new requirement and waits on appropriations. The seven passed lines are the ones to check on SAM.gov this week, because a passed forecast date with no notice usually means the date moved and the file did not. SPARC still has no posted recompete and RMADA 3 was awarded July 8, 2026 (17 IDIQs, ordering through July 8, 2031), so the CMS route in outside the forecast is task orders under the vehicles with ordering time left.",
+      "sources": [
+        {
+          "label": "CMS Fiscal Year Forecast of Opportunities, October 1, 2026 (xlsx; the address now serves the newest workbook)",
+          "url": "https://www.cms.gov/files/document/800-002-cms-fiscal-year-forecast-opportunities-1october2026.xlsx",
+          "grade": "Verified"
+        },
+        {
+          "label": "CMS Fiscal Year Forecast of Contract Opportunities, November 1, 2026 (xlsx)",
+          "url": "https://www.cms.gov/files/document/800-002-cms-fiscal-year-forecast-opportunities-1november2026.xlsx",
+          "grade": "Verified"
+        },
+        {
+          "label": "CMS Contract Opportunities page",
+          "url": "https://www.cms.gov/about-cms/work-us/business-resources/contract-opportunities",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT Forecast Delta, December 2026 read",
+          "url": "https://missionmeetstech.com/premium/forecast-delta/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "CMS workbook, Oct 1 and Nov 1, 2026",
+      "deep_dive": {
+        "what_it_funds": "CMS's own dated plan for IT and program support buys in the first half of FY2027, from the $100M-plus Shared Savings ACO and SMRC lines to the $5M to $10M payment-standardization and IPF PPS support lines.",
+        "what_changed": "Between the September and October workbooks, 16 rows left and 10 arrived; the Supplemental Medical Review Contract gained a December 15 date and a May award, the FISS maintainer slipped to October 20 with a January 15 award, and Plan Management Compliance Review doubled its band. A November 1 workbook has since posted; MMT read it for the SMRC line and did not re-pull the rest, so the Forecast Delta table is the October file.",
+        "competitive": "Twenty CMS lines carry a Q1 FY2027 solicitation date. The recompetes name their incumbents in the workbook; the new lines (Marketplace Program Integrity, Cybersecurity Risk Management Program Support) do not, and those are the ones whose dates a stopgap moves.",
+        "timeline": "Dec 15: SMRC. Jan 4: PMCR and FMSG. Jan 15: EPS. Jan 25: HCAHPS. Jan 30: Shared Savings ACO. Feb 5: CWF. Feb 14: CEDI. Feb 26: Marketplace Program Integrity."
+      },
+      "anchor": "s19"
     },
     {
       "id": "s20",
-      "agency": "TRICARE",
-      "program": "T-5 Managed Care Support (MCS) + TPharm5",
-      "signal": "Humana (East) $7.34B CY2026 option and Evernorth pharmacy $719.4M executing; TPharm5 pharmacy award reported ~$4.29B. Option-year execution across the T-5 portfolio.",
+      "agency": "VA",
+      "program": "OIT lines dated December 1 and January 1: OMEGA, ECO CCI, and the IO hosting, application and mainframe recompetes",
+      "signal": "VA's forecast, as pulled from the governmentwide tool on September 10, dates the OMEGA recompete ($500M to $999M) and the ECO CCI managed services recompete ($20M to $49M) December 1, 2026, and the IO Application Hosting Compute and Storage ($100M to $249M), IO Application Services ($250M to $499M) and IO Mainframe Services ($20M to $49M) lines January 1, 2027, with awards in FY27 Q2 and Q4. VA's own forecast page rolled its label to fiscal year 2027 without changing its May 7, 2026 review stamp.",
       "confidence": "verified",
-      "action_window": "Option years in execution; recompete positioning is a longer-cycle play.",
-      "urgent": false,
-      "what_to_do": "Subcontractors and specialty networks: confirm scope under the CY2026 option years. Watch for utilization shifts as care-reattraction policy moves volume between MTFs and the networks.",
-      "free_preview": false
+      "action_window": "Dec 1, 2026 and Jan 1, 2027 forecast dates; the January 1 dates read as first quarter, not a day. None re-verified since Sep 10, 2026.",
+      "what_to_do": "These are T4NG2 and SEWP-era recompetes with named incumbents, so the capture work is a teaming decision, not a discovery. Check the Technology Acquisition Center's SAM.gov postings for the two December 1 lines now; if neither has posted, the forecast is behind, and the January lines will be too. The Data Analytics Service Line support line (October 28, new) is the one that waits on appropriations.",
+      "sources": [
+        {
+          "label": "Forecast of Contracting Opportunities tool (governmentwide; VA rows), acquisitiongateway.gov",
+          "url": "https://acquisitiongateway.gov/forecast",
+          "grade": "Verified"
+        },
+        {
+          "label": "VA Forecast of Contracting Opportunities (vendor portal query; version 26.3, reviewed 05/07/2026)",
+          "url": "https://www.vendorportal.ecms.va.gov/eVP/FCO/fco.aspx",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT Forecast Delta, December 2026 read",
+          "url": "https://missionmeetstech.com/premium/forecast-delta/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "VA forecast, Sep 2026 pull",
+      "anchor": "s20"
     },
     {
       "id": "s21",
-      "agency": "CMS",
-      "program": "Rural Health Transformation Program",
-      "signal": "$50B FY2026-FY2030 program routing funds through states for rural health delivery and infrastructure, including health IT and telehealth.",
+      "agency": "IHS",
+      "program": "January 1 sustainment cluster: telehealth, identity, logging and PACS renewals while PATH expands",
+      "signal": "IHS's forecast dates sixteen lines between December 1 and February 1, most of them January 1 sustainment and license buys: the Clinical Video Telehealth recompete, the ETS Okta license renewal, Splunk Cloud for the OMB M-21-31 logging mandate, a brand-name Cisco network refresh, PACS maintenance at four sites, a five-year CAD support IDIQ and an ICU telemetry system. These are the buys a continuing resolution does not stop, because they continue work funded in FY2026.",
       "confidence": "verified",
-      "action_window": "State awards rolling; sub-award and vendor opportunities follow state plans.",
-      "urgent": false,
-      "what_to_do": "Telehealth, RPM, and rural-delivery vendors should track state award plans and position with state agencies and grantees — the money moves through states, not a single federal buy.",
-      "free_preview": false
+      "action_window": "Jan 1, 2027 forecast dates (SBCX publishes month and year only). Awards January through July 2027.",
+      "what_to_do": "Small-business and ISBEE-eligible firms: this is the IHS calendar that actually fires in Q1, and every line names its incumbent product. The PATH EHR future task orders and the RPMS replacement software line ($700K to $1.5M, November 1) are the modernization money; the January renewals are the relationship. Do not bid the Cisco or Okta lines as if they were open; they are not.",
+      "sources": [
+        {
+          "label": "HHS OSDBU SBCX Opportunity Forecast (IHS rows)",
+          "url": "https://osdbu.hhs.gov/industry/opportunity-forecast",
+          "grade": "Verified"
+        },
+        {
+          "label": "IHS PATH EHR program page",
+          "url": "https://www.ihs.gov/hit/path-ehr/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT contract tracker: IHS PATH EHR future task orders",
+          "url": "https://missionmeetstech.com/contracts/ihs-path-ehr-future-task-orders-sustainment-deployment-pipeline/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s21"
     },
     {
       "id": "s22",
-      "agency": "HHS",
-      "program": "NGITS BPA Recompete (Hosting, Operations, Engineering)",
-      "signal": "Est. ~$485M+ aggregate across three BPAs (application hosting ~$139M, operations ~$207M, engineering ~$139M).",
-      "confidence": "directional",
-      "action_window": "Program watch; recompete approaching.",
-      "urgent": false,
-      "what_to_do": "Infrastructure and managed-services firms should prep for the three-lane recompete; cloud-migration and 24x7 operations past performance is the differentiator.",
-      "free_preview": false
+      "agency": "VA",
+      "program": "EHRM / Oracle Health Federal EHR: 13 sites live in 2026, 26 planned for 2027 from January, and a $27 billion ceiling on the Hill",
+      "signal": "VA finished its 13-site 2026 deployment plan in October with the Cleveland and Anchorage go-lives, and GAO and VA put the 2027 plan at 26 deployments starting in January. At Senate and House hearings November 18 and 19, Oracle's contract ceiling was reported at $27 billion, up from $10 billion, against a GAO lifecycle estimate of $56.5 billion; Oracle's co-CEO said VA's price includes access to clinical AI and that the company wants VA on its Clinical AI Agent.",
+      "confidence": "verified",
+      "action_window": "26 deployments planned for 2027, starting January. Oracle contract runs to May 2028. Full implementation targeted by early 2031.",
+      "what_to_do": "The 2027 wave doubles the 2026 pace, and every site needs the same support stack: change management, training, legacy data, local infrastructure and interface work. If you held 2026 site work, your past performance is current; if you did not, the January sites are already staffed and the spring and summer sites are the ones being planned now. The clinical AI question is Oracle's to answer at VA, which means the third-party opening is around the record, as at DHA (s4).",
+      "contract_ref": "va-ehrm-electronic-health-record-modernization",
+      "sources": [
+        {
+          "label": "Nextgov, Oct 2026: VA completes 2026 EHR system deployments with final two site go-lives",
+          "url": "https://www.nextgov.com/modernization/2026/10/va-completes-2026-ehr-system-deployments-final-two-site-go-lives/416823/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "Nextgov, Nov 2026: Oracle defends VA's EHR system costs as lawmakers question the $17B increase",
+          "url": "https://www.nextgov.com/modernization/2026/11/oracle-defends-vas-ehr-system-costs-lawmakers-question-latest-17b-increase/417352/",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "GAO-27-109529 (26 deployments planned for 2027)",
+          "url": "https://www.gao.gov/assets/gao-27-109529.pdf",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 24, 2026: The Pencil Test",
+          "url": "https://missionmeetstech.com/newsletter/the-pencil-test/",
+          "grade": "Verified"
+        }
+      ],
+      "badge": "26 sites planned for 2027",
+      "anchor": "s22"
     },
     {
       "id": "s23",
-      "agency": "CMS",
-      "program": "NITAAC sunset (CIO-SP3 / CIO-CS) & MPSM",
-      "signal": "The reported CIO-CS follow-on is off: NITAAC's June 9, 2026 notice sunsets CIO-SP3, CIO-SP3 SB and CIO-CS on October 29, 2026 (last day to award new orders; performance ends by December 31, 2028), with no successor. Medicare Payment Systems Modernization task orders continue, but the commodity-plus-services backbone they rode moves to GSA paper.",
-      "confidence": "confirmed",
-      "action_window": "Orders under CIO-SP3 / CIO-CS must be awarded by Oct 29, 2026.",
-      "urgent": true,
-      "what_to_do": "Resellers and claims-systems integrators holding NITAAC seats: get pending orders awarded before Oct 29, 2026, then position the same scope on Alliant 3, Polaris, or GSA MAS. Stop building capture plans around a CIO-CS successor; the official notice says there is none.",
-      "free_preview": false
+      "agency": "VA",
+      "program": "Ambient scribe vehicle: a $775.72M ceiling reported, a protest outcome not found, and an open safety-reporting recommendation",
+      "signal": "Trade analysis puts VA's enterprise ambient AI multiple-award vehicle at a $775.72 million five-year ceiling across all vendors, with Abridge and others named as holders by secondary sources; the award notice was not pulled and obligations were not checked. The tracker's listing for the IDIQ solicitation (36C10B26R0006) still carries the GAO protest (B-424447) whose decision was due August 6, and a December 4 search of gao.gov found no published decision. VA's inspector general found no AI-specific safety-event reporting for AI-written notes as of June 2026; recommendation 3 is assigned to the Under Secretary for Health and VA concurred.",
+      "confidence": "directional",
+      "action_window": "Task-order pace on the vehicle is the thing to watch in Q4 2026 and Q1 2027. OIG recommendation 3 open. Protest outcome pending official confirmation.",
+      "what_to_do": "If you are on the vehicle, the task orders are the market and the OIG recommendation is the differentiator: a live AI event category in VA patient safety reporting is the marker, and a vendor that ships the reporting hook before VA requires it is answering the open recommendation. If you are not on it, the surrounding workflows (coding review, order entry, prior authorization) are where VA has not yet bought, and the Request for Services work (s3) is the nearest dated requirement.",
+      "contract_ref": "va-ambient-scribe-idiq-36c10b26r0006",
+      "sources": [
+        {
+          "label": "ibl.ai: VA $775M ambient scribe IDIQ ceiling and workflow evaluation (trade analysis)",
+          "url": "https://ibl.ai/blog/va-775m-ambient-scribe-idiq-ceiling-workflow-evaluation",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "VA OIG 26-00182-140: review of generative AI chat tools in clinical settings",
+          "url": "https://vaoig.gov/reports/national-healthcare-review/review-generative-artificial-intelligence-chat-tools-clinical",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 24, 2026: The Pencil Test",
+          "url": "https://missionmeetstech.com/newsletter/the-pencil-test/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Dec 1, 2026: It Can't All Be Hype",
+          "url": "https://missionmeetstech.com/newsletter/it-cant-all-be-hype/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s23"
     },
     {
       "id": "s24",
+      "agency": "VA",
+      "program": "Radiology AI: VISN 1 platform awarded to V3Gate; VHA enterprise imaging sources sought closed November 10",
+      "signal": "VA's Network Contracting Office 1 awarded the VISN 1 radiology artificial intelligence platform (36C24126Q0237, a software-as-a-medical-device platform with implementation services) to V3Gate, LLC for $1,952,000. VHA's radiology and cardiology enterprise imaging system notice (36C10B26Q0453) went out as an RFI in May and came back as a sources sought October 26 with responses due November 10, 2026; a solicitation is the next signal. The National Enterprise Imaging System remains in acquisition strategy development with no RFP found on December 4.",
+      "confidence": "directional",
+      "action_window": "Sources sought closed Nov 10, 2026. Solicitation is the next signal; aggregator listings that name a November RFP date for an unrestricted 36C10B27R0003 could not be verified on an official source.",
+      "what_to_do": "Pull the VISN 1 award documents: whether the award carries a reading-time or detection baseline is the finding, because it is the first VA radiology AI buy with a dollar figure and a measurable job. Enterprise imaging primes: the sources sought is the market research of record, and the Intelerad sole-source for the National Teleradiology Program PACS in April shows VA will buy around the enterprise program when it has to.",
+      "contract_ref": "va-enterprise-imaging-neis-multi-visn-pacs-bi-directional",
+      "sources": [
+        {
+          "label": "SAM Search listing: 36C10B26Q0453, VHA Radiology and Cardiology Enterprise Imaging System (aggregator; confirm on SAM.gov)",
+          "url": "https://samsearch.co/gov-explore/federal/da10-vha-radiology-and-cardiology-enterprise-imaging-system/36C10B26Q0453",
+          "grade": "Corroborated"
+        },
+        {
+          "label": "MMT, Dec 1, 2026: It Can't All Be Hype",
+          "url": "https://missionmeetstech.com/newsletter/it-cant-all-be-hype/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT contract tracker: VA Enterprise Imaging (NEIS)",
+          "url": "https://missionmeetstech.com/contracts/va-enterprise-imaging-neis-multi-visn-pacs-bi-directional/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s24"
+    },
+    {
+      "id": "s25",
+      "agency": "HHS/ONC",
+      "program": "HIPAA access rule final, the Security Rule overhaul targeted for July 2027, and TEFCA's January 1 lock",
+      "signal": "HHS finalized the HIPAA right-of-access rule in November 2026: 15 days to answer a records request (down from 30), delivery to a qualifying patient-controlled personal health application, online fee posting and a $784 million first-year cost estimate, with Federal Register publication slated for November 19. The HIPAA Security Rule overhaul remains proposed with final action targeted for July 2027, and no HHS rule requires post-quantum cryptography. The TEFCA and information blocking dates MMT flagged in October still make January 1, 2027 the practical lock date.",
+      "confidence": "directional",
+      "action_window": "Access rule effective and compliance dates not confirmed in the sources read. Security Rule final targeted July 2027. Jan 1, 2027: TEFCA and information blocking.",
+      "what_to_do": "Fifteen days is a systems requirement dressed as a policy one: release-of-information workflows that run on fax queues and manual redaction (s12) cannot hit it, and DHA's own 30-business-day standard is now twice the civilian clock. Health IT vendors with records-release, patient-app delivery or identity-verification products have a dated federal reason to be in front of VA, DHA and IHS compliance offices in Q1.",
+      "sources": [
+        {
+          "label": "healthit.gov: TEFCA",
+          "url": "https://www.healthit.gov/topic/interoperability/policy/trusted-exchange-framework-and-common-agreement-tefca",
+          "grade": "Verified"
+        },
+        {
+          "label": "healthit.gov: ONC leadership (fetched Oct 5, 2026)",
+          "url": "https://www.healthit.gov/about/leadership/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 24, 2026: The Pencil Test",
+          "url": "https://missionmeetstech.com/newsletter/the-pencil-test/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Dec 4, 2026: Hurry Up and Wait",
+          "url": "https://missionmeetstech.com/newsletter/hurry-up-and-wait/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s25"
+    },
+    {
+      "id": "s26",
+      "agency": "HHS",
+      "program": "HOPSS: SOAR extended to June 2027, the $3.6B small business recompete still paused",
+      "signal": "NIH paused the HHS One Professional Services Solutions IDIQ after extending the $3.6 billion SOAR vehicle to June 2027. Nothing new was found on December 4; the October read stands.",
+      "confidence": "directional",
+      "action_window": "SOAR runs to Jun 2027. HOPSS timing is the agency's to announce.",
+      "what_to_do": "Small businesses on SOAR: the extension is your revenue through FY2027 Q3, and the HOPSS proposal you drafted is the one you will submit, so keep the team warm rather than disbanding it. Everyone else: a SAM.gov alert on the HOPSS notice is the whole watch.",
+      "contract_ref": "hhs-hopss-hhs-one-professional-services-solutions",
+      "sources": [
+        {
+          "label": "SAM.gov: HHS One Professional Services Solution (HOPSS)",
+          "url": "https://sam.gov/opp/b6ddc0e79993425c9f87d46b67bfed64/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "OrangeSlices: NIH hits pause on HHS HOPSS IDIQ as $3.6B SOAR vehicle is extended",
+          "url": "https://orangeslices.ai/nih-hits-pause-on-hhs-hopps-idiq-as-3-6b-soar-vehicle-is-extended/",
+          "grade": "Corroborated"
+        }
+      ],
+      "badge": "SOAR extended to Jun 2027",
+      "anchor": "s26"
+    },
+    {
+      "id": "s27",
+      "agency": "GSA",
+      "program": "Where the NITAAC work landed: Alliant 3, OASIS+, SEWP VI, and the SEWP V buys still in flight",
+      "signal": "The last order on CIO-SP3, CIO-SP3 SB and CIO-CS was October 29, and SEWP VI went live November 1. Health IT buying that used NITAAC is now on GSA's Alliant 3 and OASIS+ and on NASA's SEWP; VA's post-quantum products buy (s13) was planned on SEWP V and is the kind of order that sits across the transition.",
+      "confidence": "verified",
+      "action_window": "NITAAC ordering ended Oct 29, 2026. SEWP VI live since Nov 1, 2026. Orders placed on the NITAAC vehicles since June carry a Dec 31, 2028 performance cap.",
+      "what_to_do": "Update the vehicle map in every capture plan: if it still says NITAAC, the plan is wrong. For SEWP, know whether a customer's pending order is on V or VI, because the contract holder lists differ and a buy that went inactive during the transition (like VA's HSM products) may come back on the other vehicle.",
+      "sources": [
+        {
+          "label": "GSA Alliant 3 program page",
+          "url": "https://www.gsa.gov/technology/it-contract-vehicles-and-purchasing-programs/gwacs/alliant-3",
+          "grade": "Verified"
+        },
+        {
+          "label": "NASA SEWP VI transition updates",
+          "url": "https://www.sewp.nasa.gov/sewpv/sewpvi_transition_updates.shtml",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT Premium GSA org chart (FAS reorganization, May 1, 2026)",
+          "url": "https://missionmeetstech.com/premium/org-charts/gsa",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s27"
+    },
+    {
+      "id": "s28",
+      "agency": "TRICARE",
+      "program": "T-5 and TPharm5 option years, a purchased care shortfall, and directory rules in the Senate bill",
+      "signal": "The T-5 managed care support and TPharm5 contracts are executing option years. The FY2026 TRICARE Program Management financial report posted November 18, and MMT's reading of the FY2026 figures put purchased care $629.9 million short at year end. The Senate committee's FY2027 defense bill carries directory accuracy requirements for future managed care support contracts, inspector general spot tests and a digital complaints system, and has not reached the floor.",
+      "confidence": "verified",
+      "action_window": "Option years executing. Senate bill provisions pending. FY2027 request describes T-5 transition problems as largely resolved.",
+      "what_to_do": "Network accuracy and complaint handling are becoming contract terms, which means they become subcontract terms for the firms that run directories, credentialing and member services under the regional primes. If that is you, read the Senate language now, because the next modification will carry it. The purchased care shortfall is the number behind every DHA referral management decision (s6).",
+      "contract_ref": "tricare-managed-care-support-t-5-mcs",
+      "sources": [
+        {
+          "label": "MMT contract tracker: TRICARE T-5 entries",
+          "url": "https://missionmeetstech.com/contract-tracker/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Oct 2, 2026: The Recapture Year (Private Sector Care Program request)",
+          "url": "https://missionmeetstech.com/newsletter/the-recapture-year/",
+          "grade": "Verified"
+        },
+        {
+          "label": "TRICARE Program Management, FY2026 Agency Financial Report (health.mil, Nov 18, 2026)",
+          "url": "https://www.health.mil/Reference-Center/Reports/2026/11/18/FY26-TPRM-AFR",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 6, 2026: Where the Lost Days Go",
+          "url": "https://missionmeetstech.com/newsletter/where-the-lost-days-go/",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT, Nov 24, 2026: The Pencil Test",
+          "url": "https://missionmeetstech.com/newsletter/the-pencil-test/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s28"
+    },
+    {
+      "id": "s29",
       "agency": "Gov-wide",
-      "program": "FY2026 Close (Sep 30) & FY2027 Start (Oct 1)",
-      "signal": "The end-of-year obligation push runs now through September 30. FY2027 begins October 1 and opens the recompete pipeline above; a continuing-resolution scenario would delay new-start awards and stretch bridge contracts.",
-      "confidence": "analytical",
-      "action_window": "Q4 FY2026 obligation window is open now; watch the FY2027 appropriations/CR track.",
-      "urgent": true,
-      "what_to_do": "Chase in-scope task orders and mods against expiring FY2026 money now — this is the last obligation window. Model a CR scenario into your FY2027 forecast: new-starts slip, incumbents get bridged, and the fast-obligation task orders move first.",
-      "free_preview": false
+      "program": "GAO's FY2026 protest numbers and the VA unequal-discussions sustain",
+      "signal": "GAO's annual report for fiscal year 2026 (November 23) counted 1,500 protests, 43 sustains out of 412 merits decisions (10 percent, the lowest in the series back to FY2001) and a 50 percent effectiveness rate. On November 9 GAO sustained American Veteran Contracting Solutions (B-424389.2, B-424389.3), an SDVOSB protest of a VA National Cemetery Administration headstone award, because VA gave the awardee a second round of discussions and the protester one.",
+      "confidence": "verified",
+      "action_window": "Standing. Leading sustain grounds in FY2026: unreasonable technical evaluation, unreasonable past performance evaluation, flawed selection decision.",
+      "what_to_do": "A sustain is rarer than ever and the ones that happen are record errors. In any VA set-aside competition, the debriefing question is how many rounds each offeror got and whether your open concern was still open when the last round closed. The GAO Sustains tracker carries the December read.",
+      "sources": [
+        {
+          "label": "GAO-26-900695: Bid Protest Annual Report to Congress for Fiscal Year 2026",
+          "url": "https://www.gao.gov/products/gao-26-900695",
+          "grade": "Verified"
+        },
+        {
+          "label": "GAO: American Veteran Contracting Solutions, LLC, B-424389.2, B-424389.3, November 9, 2026",
+          "url": "https://www.gao.gov/products/b-424389.2,b-424389.3",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT GAO Sustains tracker",
+          "url": "https://missionmeetstech.com/premium/gao-sustain/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s29"
+    },
+    {
+      "id": "s30",
+      "agency": "NIH",
+      "program": "Scientific and Technical Support Services ($3B): cancelled after the Rule of Two sustain, recompete on NIH's clock",
+      "signal": "NIH cancelled solicitation 75N98026R00042 on August 26, 2026, twelve days after GAO sustained LJR Solutions (B-424487) on the set-aside determination. The requirement comes back as a new solicitation once NIH redoes its market research and decides whether to set it aside in whole or in part. Nothing new was found on December 4.",
+      "confidence": "verified",
+      "action_window": "Cancelled Aug 26, 2026. No new notice as of Dec 4. The HOPSS pause (s26) is the other NIH vehicle decision in the same office.",
+      "what_to_do": "Small businesses with NIAID scientific, bioinformatics or clinical research support past performance: a capability statement that answers the Rule of Two directly, naming two or more comparable small firms if you can, is the move while the market research is open. Large primes: your small business teaming plan is the hedge against a partial set-aside.",
+      "contract_ref": "nih-scientific-technical-support-services-idiq-3b",
+      "sources": [
+        {
+          "label": "GAO: LJR Solutions, LLC, B-424487, August 14, 2026",
+          "url": "https://www.gao.gov/products/b-424487",
+          "grade": "Verified"
+        },
+        {
+          "label": "SAM.gov: cancellation notice, 75N98026R00042",
+          "url": "https://sam.gov/opp/1620f45624f243768c242f6d95ea8f8d/view",
+          "grade": "Verified"
+        },
+        {
+          "label": "MMT GAO Sustains tracker, October 2026 read",
+          "url": "https://missionmeetstech.com/premium/gao-sustain/",
+          "grade": "Verified"
+        }
+      ],
+      "anchor": "s30"
     }
   ]
 }

@@ -24,14 +24,16 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "..", "..");
 const DATASET = JSON.parse(readFileSync(join(REPO, "data", "idiq-vehicles.json"), "utf8"));
 const ROWS = DATASET.vehicles;
-const TODAY = "2026-09-20";
+const TODAY = "2026-10-19";
+// The newest re-verification pass; a `verified` after this is a typo, not a fact.
+const LATEST_VERIFIED = "2026-11-27";
 const BANNED = ["pivotal", "comprehensive", "robust", "transformative", "delve", "leverage", "synergy", "paradigm", "holistic", "streamline", "actionable", "ecosystem"];
 
 describe("baseline integrity", () => {
   it("every entry carries a verified date, a source, and a note with no em dash, exclamation point or banned word", () => {
     for (const v of VEHICLES) {
       expect(v.verified, v.canonical).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(v.verified <= TODAY, `${v.canonical} verified in the future`).toBe(true);
+      expect(v.verified <= LATEST_VERIFIED, `${v.canonical} verified in the future`).toBe(true);
       expect(typeof v.source, v.canonical).toBe("string");
       expect(v.notes, v.canonical).not.toMatch(/—|!/);
       for (const w of BANNED) expect(new RegExp(`\\b${w}\\b`, "i").test(v.notes), `${v.canonical}: banned word ${w}`).toBe(false);
@@ -90,7 +92,8 @@ describe("context and search helpers", () => {
   it("formatVehiclesContext prints 'MMT baseline, verified <date>' per vehicle", () => {
     const ctx = formatVehiclesContext(detectVehicles("who holds CIO-SP4 and T4NG2 seats?"));
     expect(ctx).toContain("### CIO-SP4");
-    expect(ctx).toContain("- MMT baseline, verified 2026-09-10: CIO-SP4 was cancelled");
+    // CIO-SP4 re-verified 2026-10-19 against the NITAAC notice; T4NG2 still carries its 2026-09-10 date
+    expect(ctx).toContain("- MMT baseline, verified 2026-10-19: CIO-SP4 was cancelled");
     expect(ctx).toContain("### T4NG2");
     expect(ctx).toMatch(/- MMT baseline, verified 2026-09-10: T4NG2/);
     expect(ctx).not.toMatch(/—/);
@@ -128,12 +131,13 @@ describe("registered in lib/data-freshness.js on a 90-day cadence", () => {
     for (const r of rows) expect(r.error, r.label).toBe(null);
     const t4 = rows.find((r) => r.label === "T4NG2");
     expect(t4.date).toBe("2026-09-10");
-    expect(t4.age_days).toBe(10);
+    expect(t4.age_days).toBe(39);
     expect(t4.stale).toBe(false);
-    // the entries whose only in-repo source is this file's April commit are honestly stale
-    for (const label of ["HITDSS", "DHITSC", "ITES-SW2"]) expect(rows.find((r) => r.label === label).stale, label).toBe(true);
+    // Staleness follows the verified date against the 90-day cadence, whichever
+    // entries happen to be old. Naming entries here broke on every re-verification.
+    for (const r of rows) expect(r.stale, r.label).toBe(r.age_days > 90);
     // and past 90 days every row would go stale
-    const later = evaluate({ root: REPO, today: "2026-12-31" });
+    const later = evaluate({ root: REPO, today: "2027-03-31" });
     expect(later.datasets.filter((r) => r.id === "known-vehicles").every((r) => r.stale)).toBe(true);
   });
 
