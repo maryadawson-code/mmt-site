@@ -97,6 +97,12 @@ describe("selectDue", () => {
     expect(selectDue(sample, "2026-09-26")).toEqual({ post: null, unapproved: false });
     expect(selectDue(undefined, "2026-09-26").post).toBe(null);
   });
+  it("a paused campaign's post is not due: neither published nor alerted on", () => {
+    const posts = [{ id: "p", campaign: "ask-mmt-2026", publish_date: "2026-10-21", approved: false, format: "text", body: "x" }];
+    expect(selectDue(posts, "2026-10-21", { "ask-mmt-2026": { paused: "2026-10-20" } })).toEqual({ post: null, unapproved: false });
+    expect(selectDue(posts, "2026-10-21", { "ask-mmt-2026": {} }).post).toBe(posts[0]);
+    expect(selectDue(posts, "2026-10-21").post).toBe(posts[0]);
+  });
   it("live file: every Ask MMT date resolves to exactly one candidate", () => {
     for (const d of posts.filter((p) => p.campaign === "ask-mmt-2026").map((p) => p.publish_date)) {
       expect(selectDue(posts, d).post, d).toBeTruthy();
@@ -113,5 +119,62 @@ describe("labels + content", () => {
   it("contentFor posts the body verbatim when the link lives in the first comment", () => {
     expect(contentFor({ body: "hello", link_in_body: true, link_target: null })).toBe("hello");
     expect(contentFor({ body: "hello", link_in_body: false, link_target: "/pricing" })).toBe("hello\n\n/pricing");
+  });
+});
+
+// Q1 FY27 campaign (2026-12-03): 30 text posts, all approved, Mon/Wed/Thu from
+// 2026-12-07 to 2027-02-18, never on a Tuesday or a Friday (issue days, Mary's
+// instruction 2026-12-03). Monday posts keep every URL out of the body and
+// carry the link in first_comment; Wednesday and Thursday posts carry the UTM
+// link in the body so the path to /pricing never depends on a human comment.
+describe("Q1 FY27 campaign", () => {
+  const q1 = posts.filter((p) => p.campaign === "q1-fy27");
+  const dow = (d) => new Date(d + "T12:00:00Z").getUTCDay(); // 1 = Mon
+  it("is 30 approved text posts the autopilot can publish without a human", () => {
+    expect(q1.length).toBe(30);
+    for (const p of q1) {
+      expect(p.format, p.id).toBe("text");
+      expect(p.approved, p.id).toBe(true);
+      expect(p.needs_asset, p.id).toBe(false);
+      expect(p.link_in_body, p.id).toBe(true);
+    }
+  });
+  it("runs Mon/Wed/Thu from 2026-12-07 to 2027-02-18, never on an issue day, and never collides with another campaign", () => {
+    const dates = q1.map((p) => p.publish_date).sort();
+    expect(dates[0]).toBe("2026-12-07");
+    expect(dates[dates.length - 1]).toBe("2027-02-18");
+    for (const d of dates) expect([1, 3, 4], d).toContain(dow(d)); // Tue (2) and Fri (5) are issue days
+    const others = new Set(posts.filter((p) => p.campaign !== "q1-fy27").map((p) => p.publish_date));
+    expect(dates.filter((d) => others.has(d))).toEqual([]);
+  });
+  it("Monday posts carry no URL in the body and a first_comment link; the rest carry the campaign UTM link", () => {
+    const utm = /utm_source=linkedin&utm_medium=social&utm_campaign=q1-fy27&utm_content=/;
+    for (const p of q1) {
+      if (dow(p.publish_date) === 1) {
+        expect(p.body, p.id).not.toMatch(/https?:\/\//);
+        expect(p.first_comment, p.id).toMatch(utm);
+        expect(p.link_target, p.id).toBe(null);
+      } else {
+        expect(p.body, p.id).toMatch(utm);
+        expect(p.body, p.id).toContain("utm_content=" + p.utm_content);
+        expect(p.link_target, p.id).toMatch(/^\//);
+      }
+    }
+  });
+  it("every utm_content is unique and the copy keeps the voice rules", () => {
+    const slugs = new Set(q1.map((p) => p.utm_content));
+    expect(slugs.size).toBe(q1.length);
+    const banned = /\b(pivotal|comprehensive|robust|transformative|delve|leverage|synergy|paradigm|holistic|streamline|actionable|ecosystem)\b|not just|furthermore|moreover|in conclusion|additionally|twice a week|delivered to your inbox/i;
+    for (const p of q1) {
+      expect(p.body, p.id).not.toMatch(/[!\u2013\u2014]/);
+      expect(p.body, p.id).not.toMatch(banned);
+      expect(p.body.length, p.id).toBeLessThanOrEqual(1500);
+    }
+  });
+  it("the campaign is registered, labeled and not paused", () => {
+    expect(data.campaigns["q1-fy27"].label).toMatch(/Q1 FY27/);
+    expect(data.campaigns["q1-fy27"].paused).toBeUndefined();
+    expect(campaignLabel({ campaign: "q1-fy27" }, data)).toBe(data.campaigns["q1-fy27"].label);
+    for (const p of q1) expect(selectDue(posts, p.publish_date, data.campaigns).post, p.publish_date).toEqual(p);
   });
 });

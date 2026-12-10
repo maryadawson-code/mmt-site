@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
       - run: npm ci
       - run: npm run build 2>&1 | tee build.log
       - name: Check for build errors
@@ -45,25 +45,97 @@ jobs:
           if [ $MISSING -gt 0 ]; then exit 1; fi
           echo "All critical files present"
 
+  # Ranking only. A paywall leak in the help widget's page index stops the
+  # build itself (validate-site-index.js in the netlify.toml command, no
+  # flag). This job is where a golden question that stopped finding its page
+  # shows up red on the pull request. It is its own job, and nothing needs
+  # it, so a worse first link never holds a production deploy or an issue
+  # drop. build-check cannot carry this: it pipes the build through tee and
+  # a validator that exits 1 there leaves the step green.
+  help-widget-answers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - run: npm ci
+      - run: node build.js
+      - run: node scripts/validate-site-index.js --strict
+
   post-deploy-smoke:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build-check
     runs-on: ubuntu-latest
     steps:
       - name: Wait for Netlify
-        run: sleep 300
-      - name: Health check
+        env:
+          HEALTH_URL: https://missionmeetstech.com/.netlify/functions/health
+          WANT: ${{ github.sha }}
         run: |
-          HEALTH=$(curl -sf https://missionmeetstech.com/.netlify/functions/health)
-          echo "$HEALTH" | jq .
-          STATUS=$(echo "$HEALTH" | jq -r '.status')
-          if [ "$STATUS" != "UP" ]; then
-            echo "::error::Health check failed"
+          # This step used to `sleep 300` and then check whatever was live. Netlify
+          # builds here run past five minutes, so the smoke checks below were often
+          # testing the PREVIOUS deploy. health.js reports the commit it was built
+          # from (2026-09-21), so wait for THIS push: up to ten minutes, done the
+          # moment it is live. If it never shows up the checks still run, as before,
+          # with a warning that says which commit they ran against.
+          # TRIES and PAUSE exist so tests/unit/deploy-gate-wait-step.test.js can run
+          # this exact script in a second; the workflow never sets them.
+          TRIES="${TRIES:-60}"
+          PAUSE="${PAUSE:-10}"
+          V=""
+          for i in $(seq 1 "$TRIES"); do
+            V=$(curl -s --max-time 10 "$HEALTH_URL" | jq -r '.version // empty' 2>/dev/null || true)
+            if [ "$V" = "$WANT" ]; then
+              echo "Live: $V on try $i"
+              exit 0
+            fi
+            sleep "$PAUSE"
+          done
+          echo "::warning::After $TRIES tries health reports '${V:-nothing}', not this push ($WANT). The checks below ran against whatever was live."
+      - name: Health check
+        env:
+          HEALTH_URL: https://missionmeetstech.com/.netlify/functions/health
+        run: |
+          # health.js says "healthy" | "degraded" | "unhealthy" (HTTP 200/200/503).
+          # This step used to wait for "UP", a word the endpoint never says, so it
+          # failed on every push to main and a real failure had nowhere to show.
+          # Anything outside the three known words fails closed and names itself,
+          # so a vocabulary change cannot pass for a site problem again.
+          # tests/unit/deploy-gate-health-step.test.js runs this exact script
+          # against the real handler, because this job never runs on a PR.
+          CODE=$(curl -sf --max-time 30 -o health.json -w '%{http_code}' "$HEALTH_URL") || {
+            if [ "${CODE:-000}" = "000" ]; then
+              echo "::error::Health endpoint not reached (no HTTP response). That is not a verdict on the site."
+            else
+              echo "::error::Health endpoint returned HTTP $CODE (503 is health.js reporting unhealthy)"
+            fi
             exit 1
-          fi
+          }
+          jq . health.json || true
+          STATUS=$(jq -r '.status // empty' health.json 2>/dev/null) || STATUS=""
+          case "$STATUS" in
+            healthy)
+              echo "Health: healthy"
+              ;;
+            degraded)
+              echo "::warning::Health is degraded. The site is up (HTTP 200); see the checks above."
+              ;;
+            unhealthy)
+              echo "::error::Health is unhealthy"
+              exit 1
+              ;;
+            *)
+              echo "::error::Health status was '${STATUS:-<empty>}'. Expected healthy, degraded, or unhealthy. If health.js changed its words, change this step with it."
+              exit 1
+              ;;
+          esac
       - name: Critical page check
         run: |
-          for p in "" "proposal-pulse.html" "tactical-brief.html" "about.html" "contract-tracker.html"; do
+          # /tactical-brief.html has been a forced 301 to /marketpulse.html since
+          # 2026-03-19 (_redirects). This loop wants a 200, and it sat behind the
+          # always-failing health step, so it never ran to say so.
+          for p in "" "proposal-pulse.html" "marketpulse.html" "about.html" "contract-tracker.html"; do
             CODE=$(curl -so /dev/null -w "%{http_code}" "https://missionmeetstech.com/$p")
             if [ "$CODE" != "200" ]; then
               echo "::error::/$p returned $CODE"

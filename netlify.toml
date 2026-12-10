@@ -4,13 +4,18 @@
   # validate-dist.js fails the build if dist/ contains any public-facing
   # drift pattern from docs/site-spec.md §14a. If it exits non-zero,
   # Netlify will refuse to deploy.
-  command = "node scripts/sync-newsletters.js; node scripts/sync-linkedin-newsletter.js; node build.js && node scripts/validate-dist.js && node scripts/validate-routes.js && node scripts/newsletter-inventory.js && node scripts/capture-corner-inventory.js && node scripts/qa-contrast-scan.js && node scripts/validate-agency-parity.js && node scripts/validate-agency-profiles.js && node scripts/validate-contract-tracker.js && node scripts/validate-cso-aois.js && node scripts/validate-forecast-delta.js && node scripts/validate-data-freshness.js && node scripts/scan-pii.js && node scripts/validate-no-scrubbed-stubs.js && node scripts/validate-ask-mmt-coverage.js"
+  command = "node scripts/sync-newsletters.js; node scripts/sync-linkedin-newsletter.js; node scripts/validate-node-version.js && node build.js &&node scripts/validate-dist.js && node scripts/validate-routes.js && node scripts/validate-site-index.js && node scripts/newsletter-inventory.js && node scripts/capture-corner-inventory.js && node scripts/qa-contrast-scan.js && node scripts/validate-agency-parity.js && node scripts/validate-agency-profiles.js && node scripts/validate-contract-tracker.js && node scripts/validate-cso-aois.js && node scripts/validate-idiq-vehicles.js && node scripts/validate-capture-intelligence.js && node scripts/validate-gao-sustain.js && node scripts/validate-forecast-delta.js && node scripts/validate-data-freshness.js && node scripts/scan-pii.js && node scripts/validate-no-scrubbed-stubs.js && node scripts/validate-ask-mmt-coverage.js && node scripts/validate-reference-data.js && node scripts/validate-links.js"
 
 [build.environment]
-  # Pin the build + functions runtime. Netlify's functions runtime follows
-  # the build's Node version; production has been on 22 via the image default.
-  # Explicit so a default change upstream (or a CI pin drift) cannot move it.
-  NODE_VERSION = "22"
+  # Pin the build Node to the security floor in lib/node-floor.js (same number
+  # as .nvmrc, package.json engines and every workflow; tests/unit/node-floor
+  # fails when they drift). A bare "22" resolved whatever 22.x the image had on
+  # the day, which after the 2026-10-21 Node.js security release was a Node
+  # with a remote-code-execution bug in its Brotli decoder.
+  # The functions runtime follows this major (nodejs22.x on Lambda); its
+  # patch level is Netlify's to roll, not this file's. health.js reports the
+  # version the functions actually run and goes "degraded" below the floor.
+  NODE_VERSION = "22.23.4"
 
 [functions]
   directory = "netlify/functions"
@@ -25,6 +30,9 @@
     "contracts.json",
     "capture-intelligence.json",
     "data/idiq-vehicles.json",
+    "data/reference/**",
+    "data/orgcharts/**",
+    "data/leadership-snapshots/index.json",
     "data/cso-aois.json",
     "data/forecast-pipeline.json",
     "content/forecast-delta/**",
@@ -69,27 +77,41 @@
 [functions."weekly-report"]
   schedule = "0 14 * * 1"
 
+# health.js reports the commit it was built from as `version`. build.js writes
+# netlify/build-info.json at the end of every build (COMMIT_REF is not in the
+# function runtime). Bundled with this function only, on purpose: in the global
+# list it would change every function's bundle on every deploy.
+[functions."health"]
+  included_files = ["netlify/build-info.json"]
+
+# The site help widget answers from the page index build.js writes at the end
+# of every build (scripts/build-site-index.js). Bundled with this function
+# only: the bundler concatenates this list with the global one above, so the
+# function also keeps the content corpus. scripts/validate-site-index.js in
+# the build command fails the deploy when the index is missing or thin.
+[functions."support-agent"]
+  included_files = ["netlify/site-index/mmt-site-index.json"]
+
 # Agent Access — nightly recommendation scoring (Phase 4). Feeds
 # recommended_cache. No-op until AGENT_SCORING_ENABLED=true AND provider keys
 # land (the router is fail-closed), so the cron is safe to register now.
 [functions."agent-score-batch"]
   schedule = "0 7 * * *"
 
+# Agent Access overage billed through Stripe (docs/agent-platform-spec.md
+# section 2.5). Daily. Claims the day through lib/cron-claim.js before any
+# Stripe call (crons are at-least-once). Bills nothing while
+# netlify/functions/data/agent-pricing.json is unconfirmed, for any month before
+# its billing_starts_month, or when the Stripe price disagrees with the
+# published rate.
+[functions."agent-overage-report"]
+  schedule = "20 9 * * *"
+
 # Agent Access — abuse/harvest alert sweep (Phase 5, §5). No-op until
 # AGENT_ALERTS_ENABLED=true. Hourly (Netlify's smallest reliable cadence here);
 # tighten if real-time §5 detection is needed once traffic exists.
 [functions."agent-alert-sweep"]
   schedule = "0 * * * *"
-
-# Agent Access LAUNCH emails — one-shot. Every 10 min so they fire shortly
-# after deploy, then the date-guard + idempotency make every later tick a
-# no-op. Kill switches: AGENT_LAUNCH_DISABLED (premium) / AGENT_FREE_DISABLED
-# (free). RETIRE both crons + functions after they have sent.
-[functions."agent-access-premium-send"]
-  schedule = "*/10 * * * *"
-
-[functions."agent-access-free-send"]
-  schedule = "*/10 * * * *"
 
 # Feature-vote Day-7 tally — hourly; the fn checks now >= deadline and
 # exits no-op until the 7-day window closes, then runs once (idempotent).
@@ -142,6 +164,20 @@
 
 [functions."contract-intel-refresh"]
   schedule = "0 11 * * *"
+
+# Contract Tracker + CSO AoI re-verification. Daily 02:15 UTC (22:15 ET),
+# after the pursuit-calendar cron's SAM.gov spend at 00:00 UTC and before
+# the business day. Reads contracts.json and data/cso-aois.json from main,
+# checks each listing against SAM.gov (solicitation number, or signal term
+# as a title) and USASpending (an awarded entry's vendor), and commits
+# status + last_verified to main through the GitHub Contents API, the way
+# pursuit-calendar-seed-refresh commits the seed. Every SAM.gov call is
+# priority "scheduled" through lib/sam-quota.js, so the subscriber reserve
+# is never spent. Replaces the retired .github/workflows/
+# contract-tracker-reverify.yml, whose SAM key answered 401 on every run
+# (2026-10-09). Kill switch: TRACKER_REVERIFY_DISABLED=true.
+[functions."contract-tracker-reverify"]
+  schedule = "15 2 * * *"
 
 # Single-Bidder Contracts refresh — 1st of month at 6 AM ET (11:00 UTC).
 # Sprint 4 MMT-402. Pulls SAM.gov awards with numberOfOffersReceived=1
@@ -384,172 +420,6 @@
 #   • Idempotency key in ops_events.
 #   • Delete the function + this block within ~14 days of the run date.
 
-# May 15, 2026 Capture Corner: "SCMDSO Intelligence Brief — 36C10B26Q0376"
-# Premium companion to the May 15 public article "The Reorg Lives or
-# Dies in the Loading Dock." Date-guarded (RUN_DATE_UTC=2026-05-15),
-# idempotency-keyed in ops_events as may15_premium_capture_sent.
-# Daily fire at 10:00 UTC (06:00 ET); no-op every day except 2026-05-15.
-# Kill switch: MAY15_PREMIUM_CAPTURE_DISABLED=true. Retire by 2026-05-29.
-[functions."may15-premium-capture-send"]
-  schedule = "0 10 * * *"
-
-# May 19, 2026 Capture Corner: "The Program-Integrity Market Just Moved
-# Upstream" — premium companion to the public Tuesday article "The Fraud
-# Was in the Workflow." Date-guarded (RUN_DATE_UTC=2026-05-19),
-# idempotency-keyed in ops_events as may19_fraud_workflow_sent.
-# Schedule fires every 15 min so it ships within 15 min of deploy on/after
-# 2026-05-19 UTC. Kill switch: MAY19_FRAUD_WORKFLOW_DISABLED=true.
-# Retire by 2026-06-02 (delete function + data/may-19-release/** entry).
-[functions."may19-fraud-workflow-send"]
-  schedule = "*/15 * * * *"
-
-# May 22, 2026 Capture Corner: "The Federal Radiology AI Procurement
-# Vehicle Has Not Been Built. Five Plays to Influence the One That Will
-# Be." — premium companion to the public Friday article "The Workflow
-# Was Designed to Deliver." Date-guarded (RUN_DATE_UTC=2026-05-22),
-# idempotency-keyed in ops_events as may22_radiology_procurement_sent.
-# Schedule fires every 15 min so it ships within 15 min of deploy on/after
-# 2026-05-22 UTC. Kill switch: MAY22_RADIOLOGY_PROCUREMENT_DISABLED=true.
-# Retire by 2026-06-05 (delete function + data/may-22-release/** entry).
-[functions."may22-radiology-procurement-send"]
-  schedule = "*/15 * * * *"
-
-# May 26, 2026 Capture Corner: "Clinical AI Assurance — Four DHA Offices,
-# Six Contract Clauses, Eight Questions, and the Window Before the
-# Requirement Is Written." — premium companion to the public Tuesday
-# article "A Researcher Talked a Clinical AI Out of Its Own Rules. DHA
-# Is Fielding the Same Design." Date-guarded (RUN_DATE_UTC=2026-05-26),
-# idempotency-keyed in ops_events as may26_clinical_ai_sent. Schedule
-# fires daily at 10:00 UTC (06:00 ET EDT); no-op every day until
-# 2026-05-26 then sends once. Kill switch: MAY26_CLINICAL_AI_DISABLED=true.
-# Retire by 2026-06-09 (delete function + data/may-26-release/** entry).
-[functions."may26-clinical-ai-send"]
-  schedule = "0 10 * * *"
-
-# May 27, 2026 Capture Corner: "How POTFF III Gets Won — Four SOW
-# Changes, One Oral in Tampa, 24 Labor Categories, and Where the
-# Eight-Year Incumbent Is Exposed." Premium companion to the public
-# LinkedIn newsletter "POTFF III: One Contract, Eight Years, 74,000
-# Operators." Teaser-only email (per Mary 2026-05-27): pushes back to
-# the gated page at /premium/briefs/capture-corner-2026-05-27.html.
-# Date-guarded (RUN_DATE_UTC=2026-05-27), idempotency-keyed in
-# ops_events as may27_potff3_capture_sent. Schedule fires every 15 min
-# so it ships within 15 min of deploy on/after 2026-05-27 UTC. Kill
-# switch: MAY27_POTFF3_CAPTURE_DISABLED=true.
-# Retire by 2026-06-10 (delete function + data/may-27-release/** entry).
-[functions."may27-potff3-capture-send"]
-  schedule = "*/15 * * * *"
-
-# May 29, 2026 Capture Corner: "The DHA Contract Map." Premium companion
-# to the public newsletter "DHA Is Replacing How It Buys. The Budget
-# Already Voted." Teaser-only email: pushes back to the gated page at
-# /premium/briefs/capture-corner-2026-05-29.html. Date-guarded
-# (RUN_DATE_UTC=2026-05-29), idempotency-keyed in ops_events as
-# may29_acq_transformation_capture_sent. Schedule fires at 10:00 UTC
-# (06:00 ET) so it ships Friday morning on/after 2026-05-29 UTC. Kill
-# switch: MAY29_ACQ_TRANSFORMATION_DISABLED=true.
-# Retire by 2026-06-12 (delete function + data/may-29-release/** entry).
-[functions."may29-acq-transformation-capture-send"]
-  schedule = "0 10 * * *"
-
-# June 2, 2026 Capture Corner: "VA Enterprise AI. The Buy Is Greenfield,
-# Direct-to-Lab, and Usage-Only." Premium companion to the public newsletter
-# "Industry Leader, Out of Scope." Teaser-only email that pushes readers back
-# to the gated page at /premium/briefs/capture-corner-2026-06-02.html.
-# Date-guarded (RUN_DATE_UTC=2026-06-02), idempotency-keyed in ops_events as
-# jun2_va_enterprise_ai_capture_sent. Schedule fires at 13:00 UTC (09:00 ET)
-# so it ships with the 9 AM issue on/after 2026-06-02 UTC. Kill switch:
-# JUN2_VA_ENTERPRISE_AI_DISABLED=true.
-# Retire by 2026-06-16 (delete function + data/jun-2-release/** entry).
-[functions."jun2-va-enterprise-ai-capture-send"]
-  schedule = "0 13 * * *"
-
-# CAPTURE CORNER (June 9, 2026) → active premium subscribers. Teaser email
-# linking to the gated page, companion to the public issue "The Honesty
-# Premium." Date guard (on/after 2026-06-09 UTC) + ops_events idempotency
-# (jun9_honesty_premium_capture_sent). Schedule fires at 13:00 UTC (09:00 ET)
-# so it ships with the 9 AM issue; also HTTP-invocable for an immediate run.
-# Kill switch: JUN9_HONESTY_PREMIUM_DISABLED=true.
-# Retire by 2026-06-23 (delete function + data/jun-9-release/** entry).
-[functions."jun9-honesty-premium-capture-send"]
-  schedule = "0 13 * * *"
-
-# CAPTURE CORNER (June 12, 2026) → active premium subscribers. Teaser email
-# linking to the gated page, companion to the public issue "The Expert You
-# Cannot Buy Off the Shelf." Date guard (on/after 2026-06-12 UTC) + ops_events
-# idempotency (jun12_expert_test_capture_sent). Schedule fires at 13:00 UTC
-# (09:00 ET) so it ships with the 9 AM issue; also HTTP-invocable for an
-# immediate run. Kill switch: JUN12_EXPERT_TEST_DISABLED=true.
-# Retire by 2026-06-26 (delete function + data/jun-12-release/** entry).
-[functions."jun12-expert-test-capture-send"]
-  schedule = "0 13 * * *"
-
-# THE FRIDAY BRIEF (June 5, 2026) → active premium subscribers.
-# Fires once: Fri June 5 at 10:00 UTC = 06:00 ET (EDT). Date guard +
-# ops_events idempotency + JUN5_FRIDAY_BRIEF_DISABLED kill switch.
-# Retire by 2026-06-19 (delete function + data/jun-5-release/** entry).
-[functions."jun5-friday-brief-send"]
-  schedule = "0 10 5 6 *"
-
-# June 2, 2026 build trigger: fires the Netlify build hook at 13:00 UTC
-# (09:00 ET EDT) to publish the future-dated newsletter article
-# "Industry Leader, Out of Scope" at the LinkedIn anchor time. Date-guarded
-# (RUN_DATE_UTC=2026-06-02), idempotency-keyed in ops_events as
-# jun2_build_triggered. Kill switch: JUN2_BUILD_TRIGGER_DISABLED=true.
-# Retire by 2026-06-16.
-[functions."jun2-build-trigger"]
-  schedule = "0 13 * * *"
-
-# May 26, 2026 build trigger: fires Netlify build hook at 13:00 UTC
-# (09:00 ET EDT) to publish the future-dated newsletter article at the
-# LinkedIn anchor time. Date-guarded (RUN_DATE_UTC=2026-05-26),
-# idempotency-keyed in ops_events as may26_build_triggered. Kill switch:
-# MAY26_BUILD_TRIGGER_DISABLED=true. Retire by 2026-06-09.
-[functions."may26-build-trigger"]
-  schedule = "0 13 * * *"
-
-# May 17, 2026 SPECIAL ISSUE Capture Corner: "DHA Budget & Org Realignment"
-# Triggered by Mary's intelligence drop on the FY2027 DoD budget zeroing
-# the dedicated DHMSM procurement line + OWHA standup + PAE Medical
-# Software & Business Systems taking acquisition authority. Includes
-# a $50 deep-dive CTA (mailto-based; Mary scopes + invoices manually).
-# Schedule fires every 15 min so it ships within 15 min of deploy on/after
-# 2026-05-17 UTC; idempotency-keyed in ops_events as
-# may17_dha_budget_realignment_sent. Kill switch:
-# MAY17_DHA_BUDGET_DISABLED=true. Retire by 2026-05-31.
-[functions."may17-dha-budget-realignment-send"]
-  schedule = "*/15 * * * *"
-
-# One-off LEADERSHIP UPDATE: DHA Component Acquisition Executive (AD-RDA /
-# CAE) seat is now CONFIRMED (was Acting since the April 2026 reorg). Emails
-# active premium subscribers and points them to /premium/org-charts/dha. The
-# email does NOT name the person, by Mary's direction. Fires every 15 min so
-# it ships within 15 min of deploy on/after 2026-07-09 UTC; idempotency-keyed
-# in ops_events as jul9_dha_cae_confirmed_sent (claimed before the send loop).
-# Kill switch: JUL9_DHA_CAE_DISABLED=true. Retire by 2026-07-23.
-[functions."jul9-dha-cae-confirmed-send"]
-  schedule = "*/15 * * * *"
-
-# FREE companion to the above: same DHA CAE-confirmed update, sent to the
-# Buttondown newsletter (free) list. Independent pipeline (Buttondown, not
-# Resend), idempotent via Buttondown's own sent-email history so it cannot
-# collide with the paid ops_events marker. Body: data/jul9-dha-cae-release/
-# free-newsletter.md. Kill switch: JUL9_DHA_CAE_FREE_DISABLED=true.
-# Retire by 2026-07-23 alongside the paid companion.
-[functions."jul9-dha-cae-free-send"]
-  schedule = "*/15 * * * *"
-
-# One-off PREMIUM ORG-INTELLIGENCE briefing: the April 2026 DHA reorg +
-# June AD-RDA All Hands split SDD into two lanes. Emails active premium
-# subscribers and points them to the full briefing at
-# /updates/2026-07-14-sdd-dha-org-placement (premium-gated). Follow-on to
-# jul9-dha-cae-confirmed-send. Fires every 15 min so it ships within 15 min
-# of deploy on/after 2026-07-14 UTC; idempotency-keyed in ops_events as
-# jul14_sdd_dha_placement_sent (claimed before the send loop). Kill switch:
-# JUL14_SDD_DHA_DISABLED=true. Retire by 2026-07-28.
-[functions."jul14-sdd-dha-placement-send"]
-  schedule = "*/15 * * * *"
-
 # Hourly Stripe -> mp_users safety-net sync.
 # Stripe Payment Links (the pricing page checkout) periodically produce
 # subscriptions whose webhook events never reach /.netlify/functions/
@@ -583,12 +453,13 @@
 [functions."premium-trial-expire"]
   schedule = "0 13 * * *"
 
-# linkedin-autopost — publishes the FY-End LinkedIn campaign (24 text posts)
-# to Mary's personal profile via PostPeer, one per day at 13:30 UTC (09:30 ET
-# during the EDT campaign window). GATED OFF by default: no-ops unless
-# LINKEDIN_AUTOPOST_ENABLED="true" AND POSTPEER_API_KEY + _ACCOUNT_ID are set.
-# Text-only (8 asset posts are skipped with an alert). Idempotent; fail-safe.
-# See CLAUDE.md sprint 2026-07-01.
+# linkedin-autopost — publishes whatever data/linkedin-campaign/posts.json
+# has approved for today (FY-End 2026, Ask MMT 2026 (paused), Q1 FY27 from
+# 2026-12-08 to 2027-02-18) to Mary's personal profile via PostPeer, one per
+# day at 13:30 UTC (09:30 ET in summer, 08:30 ET in winter). GATED OFF by
+# default: no-ops unless LINKEDIN_AUTOPOST_ENABLED="true" AND POSTPEER_API_KEY
+# + _ACCOUNT_ID are set. Text-only (asset posts are skipped with an alert).
+# Idempotent; fail-safe. See sprints 2026-07-01 and 2026-12-03.
 [functions."linkedin-autopost"]
   schedule = "30 13 * * *"
 
@@ -799,14 +670,6 @@
 # (The /pricing -> /pricing.html and /tools -> /tools.html 200-rewrites
 # live further down in this file and continue to serve the asset.)
 [[redirects]]
-  from = "/pricing.html"
-  to = "/pricing"
-  status = 301
-[[redirects]]
-  from = "/dashboard.html"
-  to = "/dashboard"
-  status = 301
-[[redirects]]
   from = "/dashboard"
   to = "/dashboard.html"
   status = 200
@@ -867,6 +730,11 @@
   to = "/.netlify/functions/tokens-activity"
   status = 200
   force = true
+[[redirects]]
+  from = "/api/tokens/usage"
+  to = "/.netlify/functions/tokens-usage"
+  status = 200
+  force = true
 
 # ── Agent Access — read API v1 (Phase 3) ────────────────────────────────────
 # Bearer-token auth + budget/session/rate gates live in lib/agent-auth.js.
@@ -918,6 +786,90 @@
 
 # Agent Access — MCP server (what "add a connector" in Claude/ChatGPT speaks).
 # POST JSON-RPC, bearer-token auth (lib/agent-auth). Streamable HTTP, stateless.
+# Market-entry reference (2026-09-20, scope reference:read). Item routes pass
+# resource + id in the query; list routes stay query-free so filters such as
+# ?agency=VA reach the function untouched. The handler also reads event.path.
+[[redirects]]
+  from = "/api/v1/agencies/:code"
+  to = "/.netlify/functions/agent-reference?resource=agencies&id=:code"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/agencies"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/vehicles/:vehicle_id"
+  to = "/.netlify/functions/agent-reference?resource=vehicles&id=:vehicle_id"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/vehicles"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/authorization-paths/:id"
+  to = "/.netlify/functions/agent-reference?resource=authorization-paths&id=:id"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/authorization-paths"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/states/:code"
+  to = "/.netlify/functions/agent-reference?resource=states&id=:code"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/states"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/innovation-pathways"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/compliance-rules"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/buying-routes"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/org-charts/:agency"
+  to = "/.netlify/functions/agent-reference?resource=org-charts&id=:agency"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/org-charts"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/contracts/:slug"
+  to = "/.netlify/functions/agent-reference?resource=contracts&id=:slug"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/contracts"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/api/v1/calendar"
+  to = "/.netlify/functions/agent-reference"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/api/mcp"
   to = "/.netlify/functions/agent-mcp"
@@ -1154,7 +1106,7 @@
 # Target is enforced by scripts/capture-corner-inventory.js.
 [[redirects]]
   from = "/capture-corner/latest"
-  to = "/premium/briefs/capture-corner-2026-09-15.html"
+  to = "/premium/briefs/capture-corner-2026-12-08.html"
   status = 302
 
 # Premium-brief PDF downloads — clean URLs under /premium-briefs/.
@@ -1212,12 +1164,12 @@
 
 [[redirects]]
   from = "/contracts/mhs-genesis/"
-  to = "/contracts/mhs-genesis-electronic-health-record/"
+  to = "/contracts/mhs-genesis-dhmsm-bridge/"
   status = 301
 
 [[redirects]]
   from = "/contracts/mhs-genesis"
-  to = "/contracts/mhs-genesis-electronic-health-record/"
+  to = "/contracts/mhs-genesis-dhmsm-bridge/"
   status = 301
 
 [[redirects]]
@@ -1413,6 +1365,20 @@
 [[redirects]]
   from = "/appropriations"
   to = "/premium/cr-exposure.html"
+  status = 200
+
+# Market-entry coverage (2026-09-20)
+[[redirects]]
+  from = "/market-entry"
+  to = "/premium/market-entry.html"
+  status = 200
+[[redirects]]
+  from = "/state-medicaid"
+  to = "/premium/state-medicaid.html"
+  status = 200
+[[redirects]]
+  from = "/agencies/states"
+  to = "/premium/state-medicaid.html"
   status = 200
 
 [[redirects]]

@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-09-15T20:55:33.241Z",
+  "generated_at": "2026-11-15T20:00:30.675Z",
   "source_dir": "content/newsletter",
-  "source_count": 136,
+  "source_count": 148,
   "newest_in_source": {
-    "file": "2026-09-15-vas-manual-tells-raters-to-enter-service-that-never-happened.md",
-    "title": "VA's Manual Tells Raters to Enter Service That Never Happened",
-    "date": "2026-09-15T00:00:00.000Z",
-    "slug": "vas-manual-tells-raters-to-enter-service-that-never-happened",
+    "file": "2026-11-13-the-fax-machine-knew-what-day-it-was.md",
+    "title": "The Fax Machine Knew What Day It Was",
+    "date": "2026-11-13T00:00:00.000Z",
+    "slug": "the-fax-machine-knew-what-day-it-was",
     "future_dated": false
   },
   "newest_in_dist_latest": {
-    "slug": "vas-manual-tells-raters-to-enter-service-that-never-happened",
-    "title": "VA's Manual Tells Raters to Enter Service That Never Happened"
+    "slug": "the-fax-machine-knew-what-day-it-was",
+    "title": "The Fax Machine Knew What Day It Was"
   },
   "in_sync": true,
   "imported_in_this_run": [],
@@ -37,5 +37,11 @@
       "note": "Article body not present in content/newsletter/. See docs/newsletter-source-of-truth-gap.md for resolution paths."
     }
   ],
-  "held_future_articles": []
+  "held_future_articles": [
+    {
+      "file": "2026-11-17-the-help-is-already-wrapped.md",
+      "title": "The Help Is Already Wrapped",
+      "publish_date": "2026-11-17T00:00:00.000Z"
+    }
+  ]
 }

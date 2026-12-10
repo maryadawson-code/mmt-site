@@ -1,54 +1,26 @@
 {
   "_meta": {
     "description": "Pursuit Calendar seed events. Source of truth when Supabase pursuit_calendar table is unreachable. Times are America/New_York (ET). Status is computed dynamically by the renderer for date-based events; explicit status values (Protest, Protest Due, Watch, Needs Source) are honored as-is.",
-    "last_curated_at": "2026-09-14",
+    "last_curated_at": "2026-12-07",
     "curator": "automated",
     "timezone": "America/New_York",
-    "window_start": "2026-09-14",
-    "window_end": "2026-12-13"
+    "window_start": "2026-12-07",
+    "window_end": "2027-03-07"
   },
   "events": [
     {
-      "id": "a026007a-c479-47b8-8c04-4356005f8c8d",
-      "title": "Portfolio Acquisition Executive, Medical Digital Solutions, (PAE MDS) End User Services (EUS) Area of Interest Application, Workflow, Adoption, and Change Support (AWACS)",
-      "event_date": "2026-09-14",
+      "id": "a4fd1af5-253a-4bfd-abe2-323dedd28f63",
+      "title": "NOTICE OF INTENT TO SOLE SOURCE-Omnicell Virtual Server",
+      "event_date": "2026-12-08",
       "event_time_et": null,
       "agency": "DHA",
-      "vehicle": "HT003826SC005-AOI0001",
-      "ref": null,
-      "category": "deadline",
-      "status_override": null,
-      "source_url": "https://sam.gov/workspace/contract/opp/5ad10c73d29b487fa70e750479bb0517/view",
-      "source_system": "sam.gov",
-      "notes": "Sol: HT003826SC005-AOI0001 · NAICS 541512 · Set-aside: No Set aside used"
-    },
-    {
-      "id": "143e8c0a-3aaa-48d3-825e-9c8c155209ac",
-      "title": "Glucometers and Abbott i-STAT Analyzers RALS Data Management System",
-      "event_date": "2026-09-20",
-      "event_time_et": null,
-      "agency": "DHA",
-      "vehicle": "HT940626NOI3825",
+      "vehicle": "HT0014-27-Q-E017",
       "ref": null,
       "category": "rfi",
       "status_override": null,
-      "source_url": "https://sam.gov/workspace/contract/opp/3fc6e637e2674250b9338400a181060e/view",
+      "source_url": "https://sam.gov/workspace/contract/opp/64c0f7656a674a31bf6b7baeb9c9c293/view",
       "source_system": "sam.gov",
-      "notes": "Sol: HT940626NOI3825 · NAICS 541512 · Set-aside: No Set aside used"
-    },
-    {
-      "id": "71af6ea8-8f85-4a92-bf65-c4fd52af92cc",
-      "title": "Advanced Research Projects Agency for Health (ARPA-H) Small Business Innovation Research (SBIR)/Small Business Technology Transfer (STTR) Program",
-      "event_date": "2026-10-01",
-      "event_time_et": null,
-      "agency": "ARPA-H",
-      "vehicle": "7599226SN106",
-      "ref": null,
-      "category": "deadline",
-      "status_override": null,
-      "source_url": "https://sam.gov/workspace/contract/opp/0e6b5119ca2540868b047f155d57ea9d/view",
-      "source_system": "sam.gov",
-      "notes": "Sol: 7599226SN106 · NAICS 541715 · Set-aside: Small Business Set Aside - Total"
+      "notes": "Sol: HT0014-27-Q-E017 · NAICS 541512 · Set-aside: No Set aside used"
     }
   ]
 }

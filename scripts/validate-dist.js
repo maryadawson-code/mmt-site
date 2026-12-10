@@ -105,6 +105,10 @@ const PATTERNS = [
   // Real gates use the `data-gate-overlay="premium"` chip + locked
   // labels (see build.js generateContractTrackerHtml).
   { name: 'block-character redaction (████)',  re: /████/ },
+  // A BUILD: marker without an injection is decoration; dist must contain
+  // zero raw markers (CLAUDE.md). 2026-09-30: EVENTS_FEATURED, TOPIC_COUNT and
+  // JSONLD_NEWSLETTER on archive pages 2+ shipped as HTML comments for months.
+  { name: 'raw BUILD marker',                  re: /<!--\s*BUILD:[A-Z0-9_]+\s*-->|BUILD:[A-Z][A-Z0-9_]{3,}/ },
   // Sprint A 2026-05-13 anti-regression gates. These patterns were the
   // root cause of the P0 leaks closed in this sprint — any reintroduction
   // ships premium content to anyone who runs atob() in DevTools.
@@ -454,8 +458,41 @@ if (fs.existsSync(corpusFile)) {
         `${premiumLeaks.length} items with premium=true; public corpus must be premium-free`
       );
     }
+    // 2026-11-15: a premium=false contract or vehicle item used to carry
+    // vendor, value, NAICS, pursuit score, ceiling, primes and MMT notes,
+    // the fields contract-fields.js and idiq-fields.js gate on
+    // loadEntitlement(). The public file may hold none of those lines.
+    const { GATED_LINE_RE } = require('./build-content-corpus.js');
+    const gatedLeaks = (corpus.items || []).filter(it => it
+      && (it.type === 'contract_intel' || it.type === 'idiq_vehicle')
+      && (GATED_LINE_RE.test(String(it.excerpt || '')) || (it.type === 'contract_intel' && it.source_url)));
+    if (gatedLeaks.length > 0) {
+      addFailure(
+        'public corpus carries entitlement-gated fields',
+        path.relative(path.resolve(__dirname, '..'), corpusFile),
+        `${gatedLeaks.length} contract/vehicle items carry gated field lines or a contract source link (first: ${gatedLeaks[0].id})`
+      );
+    }
   } catch (err) {
     addFailure('public corpus unreadable (Sprint C)', corpusFile, err.message);
+  }
+}
+
+// 3. Every premium page carries the inline mmt_premium gate (build.js
+// ensurePremiumGates), and no page nests two dash-main elements
+// (injectDashShell unwraps inline shells). Both regressed silently before
+// 2026-10-01: 41 CSS-only premium pages and 26 double-padded dash pages.
+const PREMIUM_GATE_ALLOW = new Set(['premium/api-health.html', 'premium/api-health/index.html']);
+for (const file of files) {
+  // `files` holds dist-relative paths.
+  const rel = String(file).split(path.sep).join('/');
+  const html = fs.readFileSync(path.join(DIST_DIR, rel), 'utf8');
+  if (rel.startsWith('premium/') && !PREMIUM_GATE_ALLOW.has(rel) && !/localStorage\.getItem\(['"]mmt_premium['"]\)/.test(html)) {
+    addFailure('premium page without the inline mmt_premium gate', rel, 'add the calendar.html gate or list the page in PREMIUM_GATE_ALLOW with a reason');
+  }
+  const dashMains = (html.match(/class="dash-main"/g) || []).length;
+  if (dashMains > 1) {
+    addFailure('nested dash-main (inline shell survived injectDashShell)', rel, `${dashMains} dash-main elements`);
   }
 }
 

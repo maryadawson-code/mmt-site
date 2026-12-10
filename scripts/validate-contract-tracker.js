@@ -41,18 +41,21 @@ const EXPECTED_SLUGS = [
   "fda-sentinel-3-0", "va-health-services-devsecops",
   "va-data-center-and-telecommunications-modernization",
   "va-supply-chain-devsecops-helm", "cio-cs-follow-on-the-store",
+  "va-ieo-tista-36c10b26f0468",
   "va-ehrm-electronic-health-record-modernization",
   "mhs-genesis-dhmsm-bridge",
   "federal-electronic-health-record-modernization-fehrm",
   "t4ng2-va-it-services", "peo-dhms-cso-competitive-solutions-opening",
   "va-health-connect-iht-2-0", "enterprise-intelligence-data-solutions-eids",
   "dha-enterprise-wide-cso-ht003826sc005",
+  "dha-paratus-cso-ht003826sc004",
   "dha-enterprise-generative-ai", "cms-rural-health-transformation",
   "ihs-health-it-modernization-rpms-replacement",
   "mhs-genesis-theater-jomis-operational-medicine-systems",
   "dha-telehealth-programs", "cms-cloud-infrastructure-oci",
   "cdm-defend-health-data-cybersecurity",
   "tricare-managed-care-support-t-5-mcs", "tpharm5-tricare-pharmacy",
+  "usfhp-diss-data-integration-support-services",
   "dha-zero-trust-2-0-gsp", "mpsm-medicare-payment-systems-modernization",
   "tefca-rce-health-information-exchange",
   "cdc-dcipher-disease-surveillance",
@@ -91,6 +94,11 @@ const EXPECTED_SLUGS = [
   "va-omega-onboarding-mgmt-engineering-governance-assurance",
   "va-application-hosting-compute-and-storage",
   "dha-peo-dhms-workforce-3-0-wf3-idiq",
+  // 2026-11-15: three listings from the Founding Member brief "Who Proves
+  // the Decision Was Right" (2026-11-13).
+  "cms-fraud-defense-contracts-upic-successor",
+  "cms-supplemental-medical-review-contract-smrc",
+  "va-pivot-payment-integrity-validation-and-oversight-tool",
 ];
 
 const REQUIRED_FIELDS = ["slug", "name", "agency", "status", "description", "source_urls", "last_verified"];

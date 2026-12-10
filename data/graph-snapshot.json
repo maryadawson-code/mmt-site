@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-09-15T19:22:16.435Z",
-  "node_count": 469,
-  "edge_count": 687,
+  "generated_at": "2026-11-15T19:59:53.737Z",
+  "node_count": 518,
+  "edge_count": 766,
   "nodes": [
     {
       "id": "peo-dhms-deployment",
@@ -10,11 +10,11 @@
       "properties": {
         "contract_number": "HT003826RE001",
         "ceiling_usd": 300000000,
-        "pop_start": "2026-06-01",
-        "pop_end": "2031-05-31",
+        "pop_start": "2026-08-01",
+        "pop_end": "2031-08-31",
         "set_aside": "Unrestricted",
         "vehicle_type": "Multiple Award IDIQ",
-        "status": "Solicitation-stage / upcoming"
+        "status": "Active / Awarded"
       }
     },
     {
@@ -104,9 +104,9 @@
         "ceiling_usd": 969000000,
         "pop_start": "",
         "pop_end": "2025-10-31",
-        "set_aside": "Multiple Award IDIQ",
-        "vehicle_type": "",
-        "status": "614000000"
+        "set_aside": "",
+        "vehicle_type": "Multiple Award IDIQ",
+        "status": "Winding Down"
       }
     },
     {
@@ -120,7 +120,7 @@
         "pop_end": "2026-05-30",
         "set_aside": "Single Award",
         "vehicle_type": "Single Award IDC",
-        "status": "Active"
+        "status": "Period ended May 30 2026 per cited award record; extension or successor not verified"
       }
     },
     {
@@ -214,11 +214,11 @@
       "properties": {
         "contract_number": "HHSM-500-2016-00051I",
         "ceiling_usd": 25000000000,
-        "pop_start": "2016-06-08",
-        "pop_end": "2026-06-07",
+        "pop_start": "2017-02-21",
+        "pop_end": "2027-02-20",
         "set_aside": "Multi-tier (LB/SB/WOSB)",
         "vehicle_type": "Multiple Award IDIQ",
-        "status": "Active nearing recompete"
+        "status": "Active: ordering period ends Feb 20 2027; no successor planned"
       }
     },
     {
@@ -350,7 +350,7 @@
         "pop_end": "2033-10-01",
         "set_aside": "Single Award",
         "vehicle_type": "Single Award IDIQ",
-        "status": "Active Pilot Year"
+        "status": "Active / deployment phase"
       }
     },
     {
@@ -376,20 +376,26 @@
         "ceiling_usd": 5000000000,
         "pop_start": "",
         "pop_end": "",
-        "set_aside": "",
-        "vehicle_type": "Unrestricted + regional",
-        "status": "TBD"
+        "set_aside": "Unrestricted + regional",
+        "vehicle_type": "Multiple Award IDIQ",
+        "status": "In Evaluation (no award found on SAM.gov or USASpending as of Oct 19 2026)"
       }
+    },
+    {
+      "id": "naics-423450",
+      "type": "Topic",
+      "canonical_name": "NAICS 423450",
+      "properties": {}
     },
     {
       "id": "va-mspv-gen-z",
       "type": "Vehicle",
       "canonical_name": "VA MSPV Gen-Z V1",
       "properties": {
-        "contract_number": "",
+        "contract_number": "36C10X23D0028 to 36C10X23D0033",
         "ceiling_usd": null,
-        "pop_start": "",
-        "pop_end": "",
+        "pop_start": "2023-06-01",
+        "pop_end": "2033-05-31",
         "set_aside": "Multiple Award",
         "vehicle_type": "Multiple Award IDIQ",
         "status": "Active"
@@ -448,11 +454,11 @@
       "properties": {
         "contract_number": "W9127826RA017",
         "ceiling_usd": null,
-        "pop_start": "2026-07-01",
+        "pop_start": "",
         "pop_end": "",
         "set_aside": "Multi-pool (8(a)/SDVOSB carveouts)",
         "vehicle_type": "Multiple Award Task Order Contract",
-        "status": "Active Solicitation"
+        "status": "Presolicitation (Mar 11 2026) is the latest notice found on SAM.gov as of Oct 19 2026"
       }
     },
     {
@@ -520,7 +526,7 @@
         "contract_number": "",
         "ceiling_usd": 50000000000,
         "pop_start": "2021-07-02",
-        "pop_end": "2026-07-01",
+        "pop_end": "2029-07-01",
         "set_aside": "8(a) Total Set-Aside",
         "vehicle_type": "GWAC",
         "status": "Active"
@@ -559,7 +565,7 @@
         "pop_end": "2026-02-19",
         "set_aside": "Multiple Award",
         "vehicle_type": "Multiple Award IDIQ",
-        "status": "Legacy / Expired or Expiring"
+        "status": "Expired Feb 19 2026"
       }
     },
     {
@@ -622,15 +628,21 @@
       }
     },
     {
-      "id": "ccn-dental-36c10g26r0004",
-      "type": "Solicitation",
-      "canonical_name": "CCN Dental (36C10G26R0004)",
+      "id": "ccn-next-gen-dental-36c10g26r0004",
+      "type": "Program",
+      "canonical_name": "CCN Next Gen Dental (36C10G26R0004)",
       "properties": {
-        "classification": "Solicitation",
-        "status": "active",
+        "classification": "Award",
+        "status": "awarded",
         "naics": "621210",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-05"
       }
+    },
+    {
+      "id": "optum-serve",
+      "type": "Contractor",
+      "canonical_name": "Optum Serve",
+      "properties": {}
     },
     {
       "id": "va-ambient-scribe-idiq-36c10b26r0006",
@@ -644,15 +656,27 @@
       }
     },
     {
-      "id": "dha-data-governance-wosb-set-aside",
+      "id": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
       "type": "Solicitation",
-      "canonical_name": "DHA Data Governance (WOSB Set-Aside)",
+      "canonical_name": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "properties": {
         "classification": "Solicitation",
-        "status": "active",
+        "status": "awarded",
         "naics": "541512",
-        "last_verified": "2026-03-31"
+        "last_verified": "2026-11-14"
       }
+    },
+    {
+      "id": "taurian-consulting-2-llc",
+      "type": "Contractor",
+      "canonical_name": "Taurian Consulting 2 LLC",
+      "properties": {}
+    },
+    {
+      "id": "contract-ht001126ce015",
+      "type": "Contractor",
+      "canonical_name": "contract HT001126CE015",
+      "properties": {}
     },
     {
       "id": "peo-dhms-deployment-solutions-new-idiq",
@@ -673,7 +697,7 @@
         "classification": "Solicitation",
         "status": "upcoming",
         "naics": "334510",
-        "last_verified": "2026-03-30"
+        "last_verified": "2026-09-25"
       }
     },
     {
@@ -684,7 +708,7 @@
         "classification": "Solicitation",
         "status": "upcoming",
         "naics": "541512, 541519, 541611",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-05"
       }
     },
     {
@@ -717,7 +741,7 @@
         "classification": "Solicitation",
         "status": "active",
         "naics": "541512",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-05"
       }
     },
     {
@@ -741,6 +765,29 @@
         "naics": "541512",
         "last_verified": "2026-08-17"
       }
+    },
+    {
+      "id": "va-ie-o-tista-task-order-36c10b26f0468",
+      "type": "Program",
+      "canonical_name": "VA IE&O (TISTA, task order 36C10B26F0468)",
+      "properties": {
+        "classification": "Vendor-Announced",
+        "status": "awarded",
+        "naics": "541512",
+        "last_verified": "2026-11-14"
+      }
+    },
+    {
+      "id": "tista-science",
+      "type": "Contractor",
+      "canonical_name": "TISTA Science",
+      "properties": {}
+    },
+    {
+      "id": "technology-corporation",
+      "type": "Contractor",
+      "canonical_name": "Technology Corporation",
+      "properties": {}
     },
     {
       "id": "cio-cs-follow-on-the-store",
@@ -852,7 +899,7 @@
       "properties": {
         "classification": "Solicitation",
         "status": "active",
-        "last_verified": "2026-08-20"
+        "last_verified": "2026-10-19"
       }
     },
     {
@@ -862,15 +909,49 @@
       "properties": {}
     },
     {
+      "id": "dha-paratus-cso-ht003826sc004",
+      "type": "Solicitation",
+      "canonical_name": "DHA PARATUS CSO (HT003826SC004)",
+      "properties": {
+        "classification": "Solicitation",
+        "status": "active",
+        "last_verified": "2026-10-19"
+      }
+    },
+    {
+      "id": "aoi-1-award-not-verified",
+      "type": "Contractor",
+      "canonical_name": "AoI 1 award not verified",
+      "properties": {}
+    },
+    {
       "id": "peo-dhms-cso-competitive-solutions-opening",
       "type": "Solicitation",
       "canonical_name": "PEO DHMS CSO (Competitive Solutions Opening)",
       "properties": {
         "classification": "Solicitation",
-        "status": "active",
+        "status": "closed",
         "naics": "541512",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-19"
       }
+    },
+    {
+      "id": "window-closed",
+      "type": "Contractor",
+      "canonical_name": "Window closed",
+      "properties": {}
+    },
+    {
+      "id": "aoi-awards-are-tracked-in-data",
+      "type": "Contractor",
+      "canonical_name": "AoI awards are tracked in data",
+      "properties": {}
+    },
+    {
+      "id": "cso-aois-json",
+      "type": "Contractor",
+      "canonical_name": "cso-aois.json",
+      "properties": {}
     },
     {
       "id": "va-health-connect-iht-2-0",
@@ -880,7 +961,7 @@
         "classification": "IDIQ",
         "status": "awarded",
         "naics": "621999",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-11-14"
       }
     },
     {
@@ -990,7 +1071,7 @@
         "classification": "Contract",
         "status": "awarded",
         "naics": "541512",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-05"
       }
     },
     {
@@ -1058,13 +1139,25 @@
         "classification": "Needs Source",
         "status": "active",
         "naics": "541512",
-        "last_verified": "2026-04-29"
+        "last_verified": "2026-09-25"
       }
     },
     {
       "id": "cisa-dhs",
       "type": "Agency",
       "canonical_name": "CISA / DHS",
+      "properties": {}
+    },
+    {
+      "id": "booz-allen-hamilton-hhs-sits-in-cdm-defend-group-d",
+      "type": "Contractor",
+      "canonical_name": "Booz Allen Hamilton . HHS sits in CDM DEFEND Group D,",
+      "properties": {}
+    },
+    {
+      "id": "booz-allen-holds-the-defend-work-covering-it",
+      "type": "Contractor",
+      "canonical_name": "Booz Allen holds the DEFEND work covering it.",
       "properties": {}
     },
     {
@@ -1111,6 +1204,23 @@
       "id": "evernorth",
       "type": "Contractor",
       "canonical_name": "Evernorth",
+      "properties": {}
+    },
+    {
+      "id": "usfhp-data-integration-support-services-diss",
+      "type": "Program",
+      "canonical_name": "USFHP Data Integration Support Services (DISS)",
+      "properties": {
+        "classification": "Contract",
+        "status": "active",
+        "naics": "541512",
+        "last_verified": "2026-09-30"
+      }
+    },
+    {
+      "id": "microhealth-llc",
+      "type": "Contractor",
+      "canonical_name": "MicroHealth LLC",
       "properties": {}
     },
     {
@@ -1268,7 +1378,7 @@
         "classification": "Award",
         "status": "awarded",
         "naics": "541618",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-11-14"
       }
     },
     {
@@ -1363,7 +1473,7 @@
         "classification": "Award",
         "status": "awarded",
         "naics": "541519",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-11-14"
       }
     },
     {
@@ -1378,9 +1488,9 @@
       "canonical_name": "NIH Scientific & Technical Support Services IDIQ ($3B)",
       "properties": {
         "classification": "Solicitation",
-        "status": "active",
+        "status": "closed",
         "naics": "541714",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-19"
       }
     },
     {
@@ -1391,8 +1501,98 @@
         "classification": "Solicitation",
         "status": "awarded",
         "naics": "541720",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-19"
       }
+    },
+    {
+      "id": "17-idiq-holders-abt-global",
+      "type": "Contractor",
+      "canonical_name": "17 IDIQ holders : Abt Global",
+      "properties": {}
+    },
+    {
+      "id": "acumen",
+      "type": "Contractor",
+      "canonical_name": "Acumen",
+      "properties": {}
+    },
+    {
+      "id": "arbor-research",
+      "type": "Contractor",
+      "canonical_name": "Arbor Research",
+      "properties": {}
+    },
+    {
+      "id": "actuarial-research-corp",
+      "type": "Contractor",
+      "canonical_name": "Actuarial Research Corp",
+      "properties": {}
+    },
+    {
+      "id": "booz-allen",
+      "type": "Contractor",
+      "canonical_name": "Booz Allen",
+      "properties": {}
+    },
+    {
+      "id": "deloitte",
+      "type": "Contractor",
+      "canonical_name": "Deloitte",
+      "properties": {}
+    },
+    {
+      "id": "gdit",
+      "type": "Contractor",
+      "canonical_name": "GDIT",
+      "properties": {}
+    },
+    {
+      "id": "guidehouse",
+      "type": "Contractor",
+      "canonical_name": "Guidehouse",
+      "properties": {}
+    },
+    {
+      "id": "l-m-policy-research",
+      "type": "Contractor",
+      "canonical_name": "L&M Policy Research",
+      "properties": {}
+    },
+    {
+      "id": "lewin-group",
+      "type": "Contractor",
+      "canonical_name": "Lewin Group",
+      "properties": {}
+    },
+    {
+      "id": "livanta",
+      "type": "Contractor",
+      "canonical_name": "Livanta",
+      "properties": {}
+    },
+    {
+      "id": "mathematica",
+      "type": "Contractor",
+      "canonical_name": "Mathematica",
+      "properties": {}
+    },
+    {
+      "id": "norc",
+      "type": "Contractor",
+      "canonical_name": "NORC",
+      "properties": {}
+    },
+    {
+      "id": "tria-federal",
+      "type": "Contractor",
+      "canonical_name": "Tria Federal",
+      "properties": {}
+    },
+    {
+      "id": "westat",
+      "type": "Contractor",
+      "canonical_name": "Westat",
+      "properties": {}
     },
     {
       "id": "acf-ccwis-support-task-recompete-child-welfare-information-s",
@@ -1413,7 +1613,7 @@
         "classification": "Program Watch",
         "status": "active",
         "naics": "541512",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-05"
       }
     },
     {
@@ -1424,7 +1624,7 @@
         "classification": "Program Watch",
         "status": "active",
         "naics": "541511",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-19"
       }
     },
     {
@@ -1441,7 +1641,7 @@
         "classification": "Solicitation",
         "status": "upcoming",
         "naics": "541511",
-        "last_verified": "2026-08-17"
+        "last_verified": "2026-10-05"
       }
     },
     {
@@ -1452,13 +1652,19 @@
         "classification": "Program Watch",
         "status": "upcoming",
         "naics": "541511",
-        "last_verified": "2026-05-29"
+        "last_verified": "2026-10-05"
       }
     },
     {
-      "id": "wrma-recompete-watch",
+      "id": "wrma",
       "type": "Contractor",
-      "canonical_name": "WRMA — recompete watch",
+      "canonical_name": "WRMA",
+      "properties": {}
+    },
+    {
+      "id": "recompete-watch",
+      "type": "Contractor",
+      "canonical_name": "recompete watch",
       "properties": {}
     },
     {
@@ -1466,11 +1672,29 @@
       "type": "Program",
       "canonical_name": "CDC Electronic Case Reporting (eCR) Modernization",
       "properties": {
-        "classification": "Program Watch",
-        "status": "upcoming",
+        "classification": "Vendor-Announced",
+        "status": "awarded",
         "naics": "541511",
-        "last_verified": "2026-05-29"
+        "last_verified": "2026-10-05"
       }
+    },
+    {
+      "id": "j-michael-consulting-with-deloitte-per-orangeslices",
+      "type": "Contractor",
+      "canonical_name": "J Michael Consulting with Deloitte, per OrangeSlices",
+      "properties": {}
+    },
+    {
+      "id": "sep-11-2026",
+      "type": "Contractor",
+      "canonical_name": "Sep 11, 2026",
+      "properties": {}
+    },
+    {
+      "id": "value-not-reported",
+      "type": "Contractor",
+      "canonical_name": "value not reported",
+      "properties": {}
     },
     {
       "id": "va-edge-enterprise-digital-government-enablement",
@@ -1629,6 +1853,57 @@
       "id": "optimal-strategix-group-bcg-federal-holds-94-of-obligations",
       "type": "Contractor",
       "canonical_name": "Optimal Strategix Group. BCG Federal holds ~94% of obligations .",
+      "properties": {}
+    },
+    {
+      "id": "cms-fraud-defense-contracts-upic-successor",
+      "type": "Program",
+      "canonical_name": "CMS Fraud Defense Contracts (UPIC successor)",
+      "properties": {
+        "classification": "Program Watch",
+        "status": "upcoming",
+        "naics": "",
+        "last_verified": "2026-11-13"
+      }
+    },
+    {
+      "id": "cms-supplemental-medical-review-contract-smrc",
+      "type": "Solicitation",
+      "canonical_name": "CMS Supplemental Medical Review Contract (SMRC)",
+      "properties": {
+        "classification": "Solicitation",
+        "status": "upcoming",
+        "naics": "",
+        "last_verified": "2026-11-13"
+      }
+    },
+    {
+      "id": "incumbent-not-stated-in-the-forecast-line",
+      "type": "Contractor",
+      "canonical_name": "Incumbent not stated in the forecast line",
+      "properties": {}
+    },
+    {
+      "id": "pending-official-confirmation",
+      "type": "Contractor",
+      "canonical_name": "pending official confirmation.",
+      "properties": {}
+    },
+    {
+      "id": "va-payment-integrity-validation-and-oversight-tool-pivot",
+      "type": "Program",
+      "canonical_name": "VA Payment Integrity Validation and Oversight Tool (PIVOT)",
+      "properties": {
+        "classification": "Program Watch",
+        "status": "upcoming",
+        "naics": "",
+        "last_verified": "2026-11-13"
+      }
+    },
+    {
+      "id": "not-yet-competed-rfi-stage",
+      "type": "Contractor",
+      "canonical_name": "Not yet competed. RFI stage .",
       "properties": {}
     },
     {
@@ -1893,11 +2168,12 @@
       }
     },
     {
-      "id": "stephen-ferrara",
+      "id": "dr-vincent-lee-ball",
       "type": "Person",
-      "canonical_name": "Stephen Ferrara",
+      "canonical_name": "Dr. Vincent Lee Ball",
       "properties": {
-        "role": "Principal Deputy ASW(HA)"
+        "role": "Principal Deputy ASW(HA)",
+        "title": "Principal Deputy Assistant Secretary of War for Health Affairs"
       }
     },
     {
@@ -2007,11 +2283,11 @@
       }
     },
     {
-      "id": "brig-gen-bill-a-soliz",
+      "id": "mr-william-walker",
       "type": "Person",
-      "canonical_name": "Brig. Gen. Bill A. Soliz",
+      "canonical_name": "Mr. William Walker",
       "properties": {
-        "title": "Acting Assistant Director, Healthcare Administration & Operations"
+        "title": "Assistant Director, Healthcare Administration and Operations"
       }
     },
     {
@@ -2023,11 +2299,11 @@
       }
     },
     {
-      "id": "mr-brett-scheideman",
+      "id": "rear-adm-ivonne-arena",
       "type": "Person",
-      "canonical_name": "Mr. Brett Scheideman",
+      "canonical_name": "Rear Adm. Ivonne Arena",
       "properties": {
-        "title": "Acting Principal Deputy RDA / Deputy CAE (DCAE)"
+        "title": "Principal Deputy, AD-RDA/CAE"
       }
     },
     {
@@ -2079,11 +2355,19 @@
       }
     },
     {
+      "id": "brig-gen-jason-lennen",
+      "type": "Person",
+      "canonical_name": "Brig. Gen. Jason Lennen",
+      "properties": {
+        "title": "Director, Office of Warfighter Health Advantage (OWHA)"
+      }
+    },
+    {
       "id": "rear-adm-tracy-farrill",
       "type": "Person",
       "canonical_name": "Rear Adm. Tracy Farrill",
       "properties": {
-        "title": "Director, Office of Warfighter Health Advantage (OWHA)"
+        "title": "Retiring; former Director, Office of Warfighter Health Advantage (OWHA)"
       }
     },
     {
@@ -2095,18 +2379,26 @@
       }
     },
     {
+      "id": "col-valerie-sams",
+      "type": "Person",
+      "canonical_name": "Col. Valerie Sams",
+      "properties": {
+        "title": "Chief, Joint Trauma System (JTS)"
+      }
+    },
+    {
+      "id": "rear-adm-sara-newman",
+      "type": "Person",
+      "canonical_name": "Rear Adm. Sara Newman",
+      "properties": {
+        "title": "Director, DHA-Public Health"
+      }
+    },
+    {
       "id": "oasd-ha",
       "type": "Agency",
       "canonical_name": "Office of the Assistant Secretary of War for Health Affairs (ASW(HA))",
       "properties": {}
-    },
-    {
-      "id": "dr-stephen-ferrara",
-      "type": "Person",
-      "canonical_name": "Dr. Stephen Ferrara",
-      "properties": {
-        "title": "Principal Deputy Assistant Secretary of War for Health Affairs"
-      }
     },
     {
       "id": "ms-susan-orsega",
@@ -2151,15 +2443,15 @@
       "type": "Person",
       "canonical_name": "Lt. Gen. (Dr.) John J. Degoes",
       "properties": {
-        "title": "Surgeon General of the Air Force and Space Force"
+        "title": "Surgeon General of the Air Force and Space Force; Commander, Air Force Medical Command"
       }
     },
     {
-      "id": "rear-adm-rick-freedman",
+      "id": "rear-adm-matthew-case",
       "type": "Person",
-      "canonical_name": "Rear Adm. Rick Freedman",
+      "canonical_name": "Rear Adm. Matthew Case",
       "properties": {
-        "title": "Acting Surgeon General of the Navy"
+        "title": "Acting Surgeon General of the Navy; Acting Chief, Bureau of Medicine and Surgery"
       }
     },
     {
@@ -2223,11 +2515,27 @@
       }
     },
     {
+      "id": "sara-reistad-long",
+      "type": "Person",
+      "canonical_name": "Sara Reistad-Long",
+      "properties": {
+        "title": "Chief Strategy Officer, Strategic Affairs Office"
+      }
+    },
+    {
+      "id": "gene-civillico",
+      "type": "Person",
+      "canonical_name": "Gene Civillico",
+      "properties": {
+        "title": "Director, Health Science Futures"
+      }
+    },
+    {
       "id": "tyler-best",
       "type": "Person",
       "canonical_name": "Tyler Best",
       "properties": {
-        "title": "Acting Director, Health Science Futures"
+        "title": "Deputy Director, Health Science Futures"
       }
     },
     {
@@ -2236,14 +2544,6 @@
       "canonical_name": "Glen Coppersmith",
       "properties": {
         "title": "Director, Proactive Health"
-      }
-    },
-    {
-      "id": "natalie-kates",
-      "type": "Person",
-      "canonical_name": "Natalie Kates",
-      "properties": {
-        "title": "Acting Director, Scalable Solutions"
       }
     },
     {
@@ -2283,7 +2583,7 @@
       "type": "Person",
       "canonical_name": "Andrew Carney",
       "properties": {
-        "title": "Program Manager, Resilient Systems"
+        "title": "Program Manager, Proactive Health"
       }
     },
     {
@@ -2291,7 +2591,7 @@
       "type": "Person",
       "canonical_name": "James Coburn",
       "properties": {
-        "title": "Portfolio Lead, Scalable Solutions"
+        "title": "Program Manager, Scalable Solutions"
       }
     },
     {
@@ -2335,11 +2635,41 @@
       }
     },
     {
+      "id": "catherine-stevens",
+      "type": "Person",
+      "canonical_name": "Catherine Stevens",
+      "properties": {
+        "title": "Director, Business Innovation Division"
+      }
+    },
+    {
       "id": "benjamin-bryant",
       "type": "Person",
       "canonical_name": "Benjamin Bryant",
       "properties": {
-        "title": "Deputy Director, Business Innovation Division; Acting Head of Contracting Activity"
+        "title": "Deputy Director, Business Innovation Division; Acting Head of Contracting Activity (per the HHS HCA roster)"
+      }
+    },
+    {
+      "id": "vha",
+      "type": "Agency",
+      "canonical_name": "Department of Veterans Affairs, Veterans Health Administration (Office of Veterans Community Care)",
+      "properties": {}
+    },
+    {
+      "id": "alicia-skolrood",
+      "type": "Person",
+      "canonical_name": "Alicia Skolrood",
+      "properties": {
+        "title": "Deputy Assistant Under Secretary for Health for Veterans Community Care (VCC)"
+      }
+    },
+    {
+      "id": "janet-cabeen",
+      "type": "Person",
+      "canonical_name": "Janet Cabeen",
+      "properties": {
+        "title": "Executive Director, Networks and Contracts Management, Office of Veterans Community Care (SES)"
       }
     },
     {
@@ -2370,6 +2700,14 @@
       "canonical_name": "Margarita Devlin",
       "properties": {
         "title": "Principal Deputy Under Secretary for Benefits, performing the duties of the Under Secretary"
+      }
+    },
+    {
+      "id": "sandra-d-flint",
+      "type": "Person",
+      "canonical_name": "Sandra D. Flint",
+      "properties": {
+        "title": "Deputy Under Secretary for Field Operations"
       }
     },
     {
@@ -3858,6 +4196,138 @@
       }
     },
     {
+      "id": "article-vas-manual-tells-raters-to-enter-service-that-never-happened",
+      "type": "Article",
+      "canonical_name": "VA's Manual Tells Raters to Enter Service That Never Happened",
+      "properties": {
+        "slug": "vas-manual-tells-raters-to-enter-service-that-never-happened",
+        "type": "article",
+        "url": "/newsletter/vas-manual-tells-raters-to-enter-service-that-never-happened/",
+        "published": "2026-09-15"
+      }
+    },
+    {
+      "id": "article-a-question-from-the-floor",
+      "type": "Article",
+      "canonical_name": "A Question From the Floor",
+      "properties": {
+        "slug": "a-question-from-the-floor",
+        "type": "article",
+        "url": "/newsletter/a-question-from-the-floor/",
+        "published": "2026-09-25"
+      }
+    },
+    {
+      "id": "article-the-floor-at-winston-salem",
+      "type": "Article",
+      "canonical_name": "The Floor at Winston-Salem",
+      "properties": {
+        "slug": "the-floor-at-winston-salem",
+        "type": "article",
+        "url": "/newsletter/the-floor-at-winston-salem/",
+        "published": "2026-09-29"
+      }
+    },
+    {
+      "id": "article-the-recapture-year",
+      "type": "Article",
+      "canonical_name": "The Recapture Year",
+      "properties": {
+        "slug": "the-recapture-year",
+        "type": "article",
+        "url": "/newsletter/the-recapture-year/",
+        "published": "2026-10-02"
+      }
+    },
+    {
+      "id": "article-the-waiting-days",
+      "type": "Article",
+      "canonical_name": "The Waiting Days",
+      "properties": {
+        "slug": "the-waiting-days",
+        "type": "article",
+        "url": "/newsletter/the-waiting-days/",
+        "published": "2026-10-13"
+      }
+    },
+    {
+      "id": "article-who-holds-the-hospital",
+      "type": "Article",
+      "canonical_name": "Who Holds the Hospital",
+      "properties": {
+        "slug": "who-holds-the-hospital",
+        "type": "article",
+        "url": "/newsletter/who-holds-the-hospital/",
+        "published": "2026-10-16"
+      }
+    },
+    {
+      "id": "article-the-blood-clock",
+      "type": "Article",
+      "canonical_name": "The Blood Clock",
+      "properties": {
+        "slug": "the-blood-clock",
+        "type": "article",
+        "url": "/newsletter/the-blood-clock/",
+        "published": "2026-10-20"
+      }
+    },
+    {
+      "id": "article-count-the-doors",
+      "type": "Article",
+      "canonical_name": "Count the Doors",
+      "properties": {
+        "slug": "count-the-doors",
+        "type": "article",
+        "url": "/newsletter/count-the-doors/",
+        "published": "2026-10-23"
+      }
+    },
+    {
+      "id": "article-the-day-a-doctor-said-yes",
+      "type": "Article",
+      "canonical_name": "The Day a Doctor Said Yes",
+      "properties": {
+        "slug": "the-day-a-doctor-said-yes",
+        "type": "article",
+        "url": "/newsletter/the-day-a-doctor-said-yes/",
+        "published": "2026-10-27"
+      }
+    },
+    {
+      "id": "article-the-desk-after-the-clinic",
+      "type": "Article",
+      "canonical_name": "The Desk After the Clinic",
+      "properties": {
+        "slug": "the-desk-after-the-clinic",
+        "type": "article",
+        "url": "/newsletter/the-desk-after-the-clinic/",
+        "published": "2026-11-03"
+      }
+    },
+    {
+      "id": "article-where-the-lost-days-go",
+      "type": "Article",
+      "canonical_name": "Where the Lost Days Go",
+      "properties": {
+        "slug": "where-the-lost-days-go",
+        "type": "article",
+        "url": "/newsletter/where-the-lost-days-go/",
+        "published": "2026-11-06"
+      }
+    },
+    {
+      "id": "article-the-fax-machine-knew-what-day-it-was",
+      "type": "Article",
+      "canonical_name": "The Fax Machine Knew What Day It Was",
+      "properties": {
+        "slug": "the-fax-machine-knew-what-day-it-was",
+        "type": "article",
+        "url": "/newsletter/the-fax-machine-knew-what-day-it-was/",
+        "published": "2026-11-13"
+      }
+    },
+    {
       "id": "article-capture-corner-2026-04-29",
       "type": "Article",
       "canonical_name": "DHA Reorganization: Sixteen Changes, Five That Move Your Pipeline",
@@ -4232,6 +4702,138 @@
       }
     },
     {
+      "id": "article-capture-corner-2026-09-15",
+      "type": "Article",
+      "canonical_name": "The Clause That Opens on January 6",
+      "properties": {
+        "slug": "capture-corner-2026-09-15",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-09-15.html",
+        "published": "2026-09-15"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-09-25",
+      "type": "Article",
+      "canonical_name": "The Requirement With No Program",
+      "properties": {
+        "slug": "capture-corner-2026-09-25",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-09-25.html",
+        "published": "2026-09-25"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-09-29",
+      "type": "Article",
+      "canonical_name": "The Receiving End",
+      "properties": {
+        "slug": "capture-corner-2026-09-29",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-09-29.html",
+        "published": "2026-09-29"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-10-02",
+      "type": "Article",
+      "canonical_name": "Where the Recapture Money Moves",
+      "properties": {
+        "slug": "capture-corner-2026-10-02",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-10-02.html",
+        "published": "2026-10-02"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-10-13",
+      "type": "Article",
+      "canonical_name": "Who Builds the Clock",
+      "properties": {
+        "slug": "capture-corner-2026-10-13",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-10-13.html",
+        "published": "2026-10-13"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-10-16",
+      "type": "Article",
+      "canonical_name": "The Bench Is the Buy",
+      "properties": {
+        "slug": "capture-corner-2026-10-16",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-10-16.html",
+        "published": "2026-10-16"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-10-20",
+      "type": "Article",
+      "canonical_name": "Who Fills the Quota",
+      "properties": {
+        "slug": "capture-corner-2026-10-20",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-10-20.html",
+        "published": "2026-10-20"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-10-23",
+      "type": "Article",
+      "canonical_name": "Who Builds the Door",
+      "properties": {
+        "slug": "capture-corner-2026-10-23",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-10-23.html",
+        "published": "2026-10-23"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-10-27",
+      "type": "Article",
+      "canonical_name": "Who Owns the Referral",
+      "properties": {
+        "slug": "capture-corner-2026-10-27",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-10-27.html",
+        "published": "2026-10-27"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-11-03",
+      "type": "Article",
+      "canonical_name": "Who Builds the Desk",
+      "properties": {
+        "slug": "capture-corner-2026-11-03",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-11-03.html",
+        "published": "2026-11-03"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-11-06",
+      "type": "Article",
+      "canonical_name": "Who Owns the Handoff",
+      "properties": {
+        "slug": "capture-corner-2026-11-06",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-11-06.html",
+        "published": "2026-11-06"
+      }
+    },
+    {
+      "id": "article-capture-corner-2026-11-13",
+      "type": "Article",
+      "canonical_name": "Who Times the Second Yes",
+      "properties": {
+        "slug": "capture-corner-2026-11-13",
+        "type": "premium_brief",
+        "url": "/premium/briefs/capture-corner-2026-11-13.html",
+        "published": "2026-11-13"
+      }
+    },
+    {
       "id": "article-premium-briefs-2026-03-21",
       "type": "Article",
       "canonical_name": "Week of March 21, 2026",
@@ -4306,270 +4908,6 @@
         "type": "monthly_brief",
         "url": "/premium/monthly/2026-02",
         "published": "2026-02"
-      }
-    },
-    {
-      "id": "article-premium-monthly-2026-03",
-      "type": "Article",
-      "canonical_name": "March 2026 — Q2 Pipeline Forecast",
-      "properties": {
-        "slug": "/premium/monthly/2026-03",
-        "type": "monthly_brief",
-        "url": "/premium/monthly/2026-03",
-        "published": "2026-03"
-      }
-    },
-    {
-      "id": "article-premium-monthly-2026-04",
-      "type": "Article",
-      "canonical_name": "April 2026: The DHA Reorg Quarter",
-      "properties": {
-        "slug": "/premium/monthly/2026-04",
-        "type": "monthly_brief",
-        "url": "/premium/monthly/2026-04",
-        "published": "2026-04"
-      }
-    },
-    {
-      "id": "article-premium-monthly-2026-05",
-      "type": "Article",
-      "canonical_name": "VA Enterprise Imaging: Procurement Map, Action Windows, Capture Priorities",
-      "properties": {
-        "slug": "/premium/monthly/2026-05",
-        "type": "monthly_brief",
-        "url": "/premium/monthly/2026-05",
-        "published": "2026-05"
-      }
-    },
-    {
-      "id": "article-community-care-network-next-gen-ccn-ng",
-      "type": "Article",
-      "canonical_name": "Community Care Network Next Gen (CCN NG)",
-      "properties": {
-        "slug": "community-care-network-next-gen-ccn-ng-",
-        "type": "contract_intel",
-        "url": "/contracts/community-care-network-next-gen-ccn-ng/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-ccn-dental-36c10g26r0004",
-      "type": "Article",
-      "canonical_name": "CCN Dental (36C10G26R0004)",
-      "properties": {
-        "slug": "ccn-dental-36c10g26r0004-",
-        "type": "contract_intel",
-        "url": "/contracts/ccn-dental-36c10g26r0004/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-va-ambient-scribe-idiq-36c10b26r0006",
-      "type": "Article",
-      "canonical_name": "VA Ambient Scribe IDIQ (36C10B26R0006)",
-      "properties": {
-        "slug": "va-ambient-scribe-idiq-36c10b26r0006-",
-        "type": "contract_intel",
-        "url": "/contracts/va-ambient-scribe-idiq-36c10b26r0006/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-dha-data-governance-wosb-set-aside",
-      "type": "Article",
-      "canonical_name": "DHA Data Governance (WOSB Set-Aside)",
-      "properties": {
-        "slug": "dha-data-governance-wosb-set-aside-",
-        "type": "contract_intel",
-        "url": "/contracts/dha-data-governance-wosb-set-aside/",
-        "published": "2026-03-31"
-      }
-    },
-    {
-      "id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "type": "Article",
-      "canonical_name": "PEO DHMS Deployment Solutions (New IDIQ)",
-      "properties": {
-        "slug": "peo-dhms-deployment-solutions-new-idiq-",
-        "type": "contract_intel",
-        "url": "/contracts/peo-dhms-deployment-solutions-new-idiq/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-va-enterprise-imaging-neis-multi-visn-pacs-bi-directional",
-      "type": "Article",
-      "canonical_name": "VA Enterprise Imaging (NEIS + Multi-VISN PACS + Bi-Directional)",
-      "properties": {
-        "slug": "va-enterprise-imaging-neis-multi-visn-pacs-bi-directional-",
-        "type": "contract_intel",
-        "url": "/contracts/va-enterprise-imaging-neis-multi-visn-pacs-bi-directional/",
-        "published": "2026-03-30"
-      }
-    },
-    {
-      "id": "article-hhs-hopss-hhs-one-professional-services-solutions",
-      "type": "Article",
-      "canonical_name": "HHS HOPSS - HHS One Professional Services Solutions",
-      "properties": {
-        "slug": "hhs-hopss-hhs-one-professional-services-solutions",
-        "type": "contract_intel",
-        "url": "/contracts/hhs-hopss-hhs-one-professional-services-solutions/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "type": "Article",
-      "canonical_name": "HCDS - Health Care Delivery Solutions (MHS GENESIS Follow-On)",
-      "properties": {
-        "slug": "hcds-health-care-delivery-solutions-mhs-genesis-follow-on-",
-        "type": "contract_intel",
-        "url": "/contracts/hcds-health-care-delivery-solutions-mhs-genesis-follow-on/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-fda-sentinel-3-0",
-      "type": "Article",
-      "canonical_name": "FDA Sentinel 3.0",
-      "properties": {
-        "slug": "fda-sentinel-3-0",
-        "type": "contract_intel",
-        "url": "/contracts/fda-sentinel-3-0/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-va-health-services-devsecops",
-      "type": "Article",
-      "canonical_name": "VA Health Services DevSecOps",
-      "properties": {
-        "slug": "va-health-services-devsecops",
-        "type": "contract_intel",
-        "url": "/contracts/va-health-services-devsecops/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-va-data-center-and-telecommunications-modernization",
-      "type": "Article",
-      "canonical_name": "VA Data Center and Telecommunications Modernization",
-      "properties": {
-        "slug": "va-data-center-and-telecommunications-modernization",
-        "type": "contract_intel",
-        "url": "/contracts/va-data-center-and-telecommunications-modernization/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-va-helm-scmdso-healthcare-environment-and-logistics-manageme",
-      "type": "Article",
-      "canonical_name": "VA HELM / SCMDSO (Healthcare Environment and Logistics Management)",
-      "properties": {
-        "slug": "va-helm-scmdso-healthcare-environment-and-logistics-management-",
-        "type": "contract_intel",
-        "url": "/contracts/va-supply-chain-devsecops-helm/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-cio-cs-follow-on-the-store",
-      "type": "Article",
-      "canonical_name": "CIO-CS Follow-On / The Store",
-      "properties": {
-        "slug": "cio-cs-follow-on-the-store",
-        "type": "contract_intel",
-        "url": "/contracts/cio-cs-follow-on-the-store/",
-        "published": "2026-09-10"
-      }
-    },
-    {
-      "id": "article-va-ehrm-electronic-health-record-modernization",
-      "type": "Article",
-      "canonical_name": "VA EHRM (Electronic Health Record Modernization)",
-      "properties": {
-        "slug": "va-ehrm-electronic-health-record-modernization-",
-        "type": "contract_intel",
-        "url": "/contracts/va-ehrm-electronic-health-record-modernization/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-mhs-genesis-dhmsm-bridge",
-      "type": "Article",
-      "canonical_name": "MHS GENESIS (DHMSM Bridge)",
-      "properties": {
-        "slug": "mhs-genesis-dhmsm-bridge-",
-        "type": "contract_intel",
-        "url": "/contracts/mhs-genesis-dhmsm-bridge/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-federal-electronic-health-record-modernization-fehrm",
-      "type": "Article",
-      "canonical_name": "Federal Electronic Health Record Modernization (FEHRM)",
-      "properties": {
-        "slug": "federal-electronic-health-record-modernization-fehrm-",
-        "type": "contract_intel",
-        "url": "/contracts/federal-electronic-health-record-modernization-fehrm/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-t4ng2-va-it-services",
-      "type": "Article",
-      "canonical_name": "T4NG2 (VA IT Services)",
-      "properties": {
-        "slug": "t4ng2-va-it-services-",
-        "type": "contract_intel",
-        "url": "/contracts/t4ng2-va-it-services/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-dha-enterprise-wide-cso-ht003826sc005",
-      "type": "Article",
-      "canonical_name": "DHA Enterprise-Wide CSO (HT003826SC005)",
-      "properties": {
-        "slug": "dha-enterprise-wide-cso-ht003826sc005-",
-        "type": "contract_intel",
-        "url": "/contracts/dha-enterprise-wide-cso-ht003826sc005/",
-        "published": "2026-08-20"
-      }
-    },
-    {
-      "id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "type": "Article",
-      "canonical_name": "PEO DHMS CSO (Competitive Solutions Opening)",
-      "properties": {
-        "slug": "peo-dhms-cso-competitive-solutions-opening-",
-        "type": "contract_intel",
-        "url": "/contracts/peo-dhms-cso-competitive-solutions-opening/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-va-health-connect-iht-2-0",
-      "type": "Article",
-      "canonical_name": "VA Health Connect / IHT 2.0",
-      "properties": {
-        "slug": "va-health-connect-iht-2-0",
-        "type": "contract_intel",
-        "url": "/contracts/va-health-connect-iht-2-0/",
-        "published": "2026-08-17"
-      }
-    },
-    {
-      "id": "article-enterprise-intelligence-data-solutions-eids",
-      "type": "Article",
-      "canonical_name": "Enterprise Intelligence & Data Solutions (EIDS)",
-      "properties": {
-        "slug": "enterprise-intelligence-data-solutions-eids-",
-        "type": "contract_intel",
-        "url": "/contracts/enterprise-intelligence-data-solutions-eids/",
-        "published": "2026-08-17"
       }
     }
   ],
@@ -4906,6 +5244,13 @@
       "weight": 1
     },
     {
+      "from_id": "dla-mspv-gen-vi",
+      "to_id": "naics-423450",
+      "relation": "covers_naics",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "va",
       "to_id": "va-mspv-gen-z",
       "relation": "manages",
@@ -5143,8 +5488,22 @@
     },
     {
       "from_id": "va",
-      "to_id": "ccn-dental-36c10g26r0004",
+      "to_id": "ccn-next-gen-dental-36c10g26r0004",
       "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "optum-serve",
+      "to_id": "ccn-next-gen-dental-36c10g26r0004",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "ccn-next-gen-dental-36c10g26r0004",
+      "to_id": "optum-serve",
+      "relation": "awarded_to",
       "properties": {},
       "weight": 1
     },
@@ -5157,8 +5516,36 @@
     },
     {
       "from_id": "dha",
-      "to_id": "dha-data-governance-wosb-set-aside",
+      "to_id": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
       "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "taurian-consulting-2-llc",
+      "to_id": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
+      "to_id": "taurian-consulting-2-llc",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "contract-ht001126ce015",
+      "to_id": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
+      "to_id": "contract-ht001126ce015",
+      "relation": "awarded_to",
       "properties": {},
       "weight": 1
     },
@@ -5215,6 +5602,41 @@
       "from_id": "va",
       "to_id": "va-helm-scmdso-healthcare-environment-and-logistics-manageme",
       "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "va",
+      "to_id": "va-ie-o-tista-task-order-36c10b26f0468",
+      "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "tista-science",
+      "to_id": "va-ie-o-tista-task-order-36c10b26f0468",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "va-ie-o-tista-task-order-36c10b26f0468",
+      "to_id": "tista-science",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "technology-corporation",
+      "to_id": "va-ie-o-tista-task-order-36c10b26f0468",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "va-ie-o-tista-task-order-36c10b26f0468",
+      "to_id": "technology-corporation",
+      "relation": "awarded_to",
       "properties": {},
       "weight": 1
     },
@@ -5388,8 +5810,71 @@
     },
     {
       "from_id": "dha",
+      "to_id": "dha-paratus-cso-ht003826sc004",
+      "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "aoi-1-award-not-verified",
+      "to_id": "dha-paratus-cso-ht003826sc004",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "dha-paratus-cso-ht003826sc004",
+      "to_id": "aoi-1-award-not-verified",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "dha",
       "to_id": "peo-dhms-cso-competitive-solutions-opening",
       "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "window-closed",
+      "to_id": "peo-dhms-cso-competitive-solutions-opening",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "peo-dhms-cso-competitive-solutions-opening",
+      "to_id": "window-closed",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "aoi-awards-are-tracked-in-data",
+      "to_id": "peo-dhms-cso-competitive-solutions-opening",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "peo-dhms-cso-competitive-solutions-opening",
+      "to_id": "aoi-awards-are-tracked-in-data",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cso-aois-json",
+      "to_id": "peo-dhms-cso-competitive-solutions-opening",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "peo-dhms-cso-competitive-solutions-opening",
+      "to_id": "cso-aois-json",
+      "relation": "awarded_to",
       "properties": {},
       "weight": 1
     },
@@ -5695,6 +6180,34 @@
       "weight": 1
     },
     {
+      "from_id": "booz-allen-hamilton-hhs-sits-in-cdm-defend-group-d",
+      "to_id": "cdm-defend-health-data-cybersecurity",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cdm-defend-health-data-cybersecurity",
+      "to_id": "booz-allen-hamilton-hhs-sits-in-cdm-defend-group-d",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "booz-allen-holds-the-defend-work-covering-it",
+      "to_id": "cdm-defend-health-data-cybersecurity",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cdm-defend-health-data-cybersecurity",
+      "to_id": "booz-allen-holds-the-defend-work-covering-it",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "dha",
       "to_id": "tricare-managed-care-support-t-5-mcs",
       "relation": "manages",
@@ -5760,6 +6273,27 @@
     {
       "from_id": "tpharm5-tricare-pharmacy",
       "to_id": "evernorth",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "dha",
+      "to_id": "usfhp-data-integration-support-services-diss",
+      "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "microhealth-llc",
+      "to_id": "usfhp-data-integration-support-services-diss",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "usfhp-data-integration-support-services-diss",
+      "to_id": "microhealth-llc",
       "relation": "awarded_to",
       "properties": {},
       "weight": 1
@@ -6024,6 +6558,216 @@
       "weight": 1
     },
     {
+      "from_id": "17-idiq-holders-abt-global",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "17-idiq-holders-abt-global",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "acumen",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "acumen",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "arbor-research",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "arbor-research",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "actuarial-research-corp",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "actuarial-research-corp",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "booz-allen",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "booz-allen",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "deloitte",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "deloitte",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "gdit",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "gdit",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "guidehouse",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "guidehouse",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "l-m-policy-research",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "l-m-policy-research",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "lewin-group",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "lewin-group",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "livanta",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "livanta",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "mathematica",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "mathematica",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "norc",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "norc",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "tria-federal",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "tria-federal",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "westat",
+      "to_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-rmada-3-research-measurement-assessment-design-analysis",
+      "to_id": "westat",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "hhs",
       "to_id": "acf-ccwis-support-task-recompete-child-welfare-information-s",
       "relation": "manages",
@@ -6073,7 +6817,7 @@
       "weight": 1
     },
     {
-      "from_id": "wrma-recompete-watch",
+      "from_id": "wrma",
       "to_id": "hrsa-ryan-white-rsr-data-modernization",
       "relation": "incumbent_of",
       "properties": {},
@@ -6081,7 +6825,21 @@
     },
     {
       "from_id": "hrsa-ryan-white-rsr-data-modernization",
-      "to_id": "wrma-recompete-watch",
+      "to_id": "wrma",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "recompete-watch",
+      "to_id": "hrsa-ryan-white-rsr-data-modernization",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "hrsa-ryan-white-rsr-data-modernization",
+      "to_id": "recompete-watch",
       "relation": "awarded_to",
       "properties": {},
       "weight": 1
@@ -6090,6 +6848,48 @@
       "from_id": "cdc",
       "to_id": "cdc-electronic-case-reporting-ecr-modernization",
       "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "j-michael-consulting-with-deloitte-per-orangeslices",
+      "to_id": "cdc-electronic-case-reporting-ecr-modernization",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cdc-electronic-case-reporting-ecr-modernization",
+      "to_id": "j-michael-consulting-with-deloitte-per-orangeslices",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "sep-11-2026",
+      "to_id": "cdc-electronic-case-reporting-ecr-modernization",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cdc-electronic-case-reporting-ecr-modernization",
+      "to_id": "sep-11-2026",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "value-not-reported",
+      "to_id": "cdc-electronic-case-reporting-ecr-modernization",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cdc-electronic-case-reporting-ecr-modernization",
+      "to_id": "value-not-reported",
+      "relation": "awarded_to",
       "properties": {},
       "weight": 1
     },
@@ -6297,6 +7097,69 @@
       "weight": 1
     },
     {
+      "from_id": "cms",
+      "to_id": "cms-fraud-defense-contracts-upic-successor",
+      "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms",
+      "to_id": "cms-supplemental-medical-review-contract-smrc",
+      "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "incumbent-not-stated-in-the-forecast-line",
+      "to_id": "cms-supplemental-medical-review-contract-smrc",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-supplemental-medical-review-contract-smrc",
+      "to_id": "incumbent-not-stated-in-the-forecast-line",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "pending-official-confirmation",
+      "to_id": "cms-supplemental-medical-review-contract-smrc",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "cms-supplemental-medical-review-contract-smrc",
+      "to_id": "pending-official-confirmation",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "va",
+      "to_id": "va-payment-integrity-validation-and-oversight-tool-pivot",
+      "relation": "manages",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "not-yet-competed-rfi-stage",
+      "to_id": "va-payment-integrity-validation-and-oversight-tool-pivot",
+      "relation": "incumbent_of",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "va-payment-integrity-validation-and-oversight-tool-pivot",
+      "to_id": "not-yet-competed-rfi-stage",
+      "relation": "awarded_to",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "vice-adm-darin-k-via-mc-usn",
       "to_id": "dha",
       "relation": "leads",
@@ -6324,11 +7187,11 @@
       "weight": 1
     },
     {
-      "from_id": "brig-gen-bill-a-soliz",
+      "from_id": "mr-william-walker",
       "to_id": "dha",
       "relation": "leads",
       "properties": {
-        "title": "Acting Assistant Director, Healthcare Administration & Operations"
+        "title": "Assistant Director, Healthcare Administration and Operations"
       },
       "weight": 1
     },
@@ -6342,11 +7205,11 @@
       "weight": 1
     },
     {
-      "from_id": "mr-brett-scheideman",
+      "from_id": "rear-adm-ivonne-arena",
       "to_id": "dha",
       "relation": "leads",
       "properties": {
-        "title": "Acting Principal Deputy RDA / Deputy CAE (DCAE)"
+        "title": "Principal Deputy, AD-RDA/CAE"
       },
       "weight": 1
     },
@@ -6405,11 +7268,20 @@
       "weight": 1
     },
     {
-      "from_id": "rear-adm-tracy-farrill",
+      "from_id": "brig-gen-jason-lennen",
       "to_id": "dha",
       "relation": "leads",
       "properties": {
         "title": "Director, Office of Warfighter Health Advantage (OWHA)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "rear-adm-tracy-farrill",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Retiring; former Director, Office of Warfighter Health Advantage (OWHA)"
       },
       "weight": 1
     },
@@ -6423,6 +7295,24 @@
       "weight": 1
     },
     {
+      "from_id": "col-valerie-sams",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Chief, Joint Trauma System (JTS)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "rear-adm-sara-newman",
+      "to_id": "dha",
+      "relation": "leads",
+      "properties": {
+        "title": "Director, DHA-Public Health"
+      },
+      "weight": 1
+    },
+    {
       "from_id": "hon-keith-bass",
       "to_id": "oasd-ha",
       "relation": "leads",
@@ -6432,7 +7322,7 @@
       "weight": 1
     },
     {
-      "from_id": "dr-stephen-ferrara",
+      "from_id": "dr-vincent-lee-ball",
       "to_id": "oasd-ha",
       "relation": "leads",
       "properties": {
@@ -6481,16 +7371,16 @@
       "to_id": "sg",
       "relation": "leads",
       "properties": {
-        "title": "Surgeon General of the Air Force and Space Force"
+        "title": "Surgeon General of the Air Force and Space Force; Commander, Air Force Medical Command"
       },
       "weight": 1
     },
     {
-      "from_id": "rear-adm-rick-freedman",
+      "from_id": "rear-adm-matthew-case",
       "to_id": "sg",
       "relation": "leads",
       "properties": {
-        "title": "Acting Surgeon General of the Navy"
+        "title": "Acting Surgeon General of the Navy; Acting Chief, Bureau of Medicine and Surgery"
       },
       "weight": 1
     },
@@ -6549,11 +7439,29 @@
       "weight": 1
     },
     {
+      "from_id": "sara-reistad-long",
+      "to_id": "arpa-h",
+      "relation": "leads",
+      "properties": {
+        "title": "Chief Strategy Officer, Strategic Affairs Office"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "gene-civillico",
+      "to_id": "arpa-h",
+      "relation": "leads",
+      "properties": {
+        "title": "Director, Health Science Futures"
+      },
+      "weight": 1
+    },
+    {
       "from_id": "tyler-best",
       "to_id": "arpa-h",
       "relation": "leads",
       "properties": {
-        "title": "Acting Director, Health Science Futures"
+        "title": "Deputy Director, Health Science Futures"
       },
       "weight": 1
     },
@@ -6563,15 +7471,6 @@
       "relation": "leads",
       "properties": {
         "title": "Director, Proactive Health"
-      },
-      "weight": 1
-    },
-    {
-      "from_id": "natalie-kates",
-      "to_id": "arpa-h",
-      "relation": "leads",
-      "properties": {
-        "title": "Acting Director, Scalable Solutions"
       },
       "weight": 1
     },
@@ -6616,7 +7515,7 @@
       "to_id": "arpa-h",
       "relation": "leads",
       "properties": {
-        "title": "Program Manager, Resilient Systems"
+        "title": "Program Manager, Proactive Health"
       },
       "weight": 1
     },
@@ -6625,7 +7524,7 @@
       "to_id": "arpa-h",
       "relation": "leads",
       "properties": {
-        "title": "Portfolio Lead, Scalable Solutions"
+        "title": "Program Manager, Scalable Solutions"
       },
       "weight": 1
     },
@@ -6675,11 +7574,38 @@
       "weight": 1
     },
     {
+      "from_id": "catherine-stevens",
+      "to_id": "arpa-h",
+      "relation": "leads",
+      "properties": {
+        "title": "Director, Business Innovation Division"
+      },
+      "weight": 1
+    },
+    {
       "from_id": "benjamin-bryant",
       "to_id": "arpa-h",
       "relation": "leads",
       "properties": {
-        "title": "Deputy Director, Business Innovation Division; Acting Head of Contracting Activity"
+        "title": "Deputy Director, Business Innovation Division; Acting Head of Contracting Activity (per the HHS HCA roster)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "alicia-skolrood",
+      "to_id": "vha",
+      "relation": "leads",
+      "properties": {
+        "title": "Deputy Assistant Under Secretary for Health for Veterans Community Care (VCC)"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "janet-cabeen",
+      "to_id": "vha",
+      "relation": "leads",
+      "properties": {
+        "title": "Executive Director, Networks and Contracts Management, Office of Veterans Community Care (SES)"
       },
       "weight": 1
     },
@@ -6707,6 +7633,15 @@
       "relation": "leads",
       "properties": {
         "title": "Principal Deputy Under Secretary for Benefits, performing the duties of the Under Secretary"
+      },
+      "weight": 1
+    },
+    {
+      "from_id": "sandra-d-flint",
+      "to_id": "vba",
+      "relation": "leads",
+      "properties": {
+        "title": "Deputy Under Secretary for Field Operations"
       },
       "weight": 1
     },
@@ -7649,6 +8584,181 @@
       "weight": 1
     },
     {
+      "from_id": "article-vas-manual-tells-raters-to-enter-service-that-never-happened",
+      "to_id": "dmdc",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-vas-manual-tells-raters-to-enter-service-that-never-happened",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-vas-manual-tells-raters-to-enter-service-that-never-happened",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-a-question-from-the-floor",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-a-question-from-the-floor",
+      "to_id": "federal-ehr",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-a-question-from-the-floor",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-a-question-from-the-floor",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-floor-at-winston-salem",
+      "to_id": "general-services-administration",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-recapture-year",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-recapture-year",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-recapture-year",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-waiting-days",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-waiting-days",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-who-holds-the-hospital",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-blood-clock",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-blood-clock",
+      "to_id": "far",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-blood-clock",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-desk-after-the-clinic",
+      "to_id": "chcs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-desk-after-the-clinic",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-desk-after-the-clinic",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-where-the-lost-days-go",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-where-the-lost-days-go",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-where-the-lost-days-go",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-fax-machine-knew-what-day-it-was",
+      "to_id": "far",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-fax-machine-knew-what-day-it-was",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "article-capture-corner-2026-04-29",
       "to_id": "dhmsm",
       "relation": "mentions",
@@ -8419,6 +9529,223 @@
       "weight": 1
     },
     {
+      "from_id": "article-capture-corner-2026-09-15",
+      "to_id": "dmdc",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-15",
+      "to_id": "far",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-15",
+      "to_id": "federal-ehr",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-15",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-15",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-15",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-15",
+      "to_id": "va-ehrm",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-25",
+      "to_id": "dha-director",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-25",
+      "to_id": "federal-ehr",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-25",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-25",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-09-25",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-02",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-13",
+      "to_id": "far",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-13",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-13",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-16",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-20",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-20",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-23",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-23",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-10-27",
+      "to_id": "vista",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-03",
+      "to_id": "asw-ha",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-03",
+      "to_id": "chcs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-03",
+      "to_id": "dha-director",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-03",
+      "to_id": "dha-j-6",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-03",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-03",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-06",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-06",
+      "to_id": "mhs-genesis",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-capture-corner-2026-11-13",
+      "to_id": "ota",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "article-premium-briefs-2026-03-21",
       "to_id": "federal-ehr",
       "relation": "mentions",
@@ -8552,662 +9879,24 @@
       "weight": 1
     },
     {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "dhmsm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "peo-dhms-deployment",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "jomis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "ota",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "peo-dhms",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-03",
-      "to_id": "va-oit",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "nitaac-cio-sp4",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "cio-sp4",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "dhmsm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "far",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "peo-dhms-deployment",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "peo-dhms",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "t4ng2",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-04",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-05",
-      "to_id": "fedramp",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-05",
-      "to_id": "t4ng2",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-premium-monthly-2026-05",
-      "to_id": "vista",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-community-care-network-next-gen-ccn-ng",
-      "to_id": "community-care-network-next-gen-ccn-ng",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-community-care-network-next-gen-ccn-ng",
-      "to_id": "mosa",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-ccn-dental-36c10g26r0004",
-      "to_id": "ccn-dental-36c10g26r0004",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-ambient-scribe-idiq-36c10b26r0006",
-      "to_id": "va-ambient-scribe-idiq-36c10b26r0006",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-dha-data-governance-wosb-set-aside",
-      "to_id": "dha-data-governance-wosb-set-aside",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-dha-data-governance-wosb-set-aside",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "federal-ehr",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "hcds",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "peo-dhms-deployment",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "ota",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "peo-dhms",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-deployment-solutions-new-idiq",
-      "to_id": "peo-dhms-deployment-solutions-new-idiq",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-enterprise-imaging-neis-multi-visn-pacs-bi-directional",
-      "to_id": "fedramp",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-enterprise-imaging-neis-multi-visn-pacs-bi-directional",
-      "to_id": "va-enterprise-imaging-neis-multi-visn-pacs-bi-directional",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hhs-hopss-hhs-one-professional-services-solutions",
-      "to_id": "department-of-health-and-human-services",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hhs-hopss-hhs-one-professional-services-solutions",
-      "to_id": "hhs-hopss-hhs-one-professional-services-solutions",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hhs-hopss-hhs-one-professional-services-solutions",
-      "to_id": "hopss",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "to_id": "dhmsm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "to_id": "hcds",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "to_id": "hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-hcds-health-care-delivery-solutions-mhs-genesis-follow-on",
-      "to_id": "peo-dhms",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-fda-sentinel-3-0",
-      "to_id": "department-of-health-and-human-services",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-fda-sentinel-3-0",
-      "to_id": "fda-sentinel-3-0",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-health-services-devsecops",
-      "to_id": "va-health-services-devsecops",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-data-center-and-telecommunications-modernization",
-      "to_id": "va-data-center-and-telecommunications-modernization",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-cio-cs-follow-on-the-store",
-      "to_id": "alliant-3",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-cio-cs-follow-on-the-store",
-      "to_id": "cio-cs-follow-on-the-store",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-cio-cs-follow-on-the-store",
-      "to_id": "cio-sp4",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-cio-cs-follow-on-the-store",
-      "to_id": "polaris",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-ehrm-electronic-health-record-modernization",
-      "to_id": "va-ehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-ehrm-electronic-health-record-modernization",
-      "to_id": "va-ehrm-electronic-health-record-modernization",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-ehrm-electronic-health-record-modernization",
-      "to_id": "vista",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-mhs-genesis-dhmsm-bridge",
-      "to_id": "dhmsm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-mhs-genesis-dhmsm-bridge",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-mhs-genesis-dhmsm-bridge",
-      "to_id": "hcds",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-mhs-genesis-dhmsm-bridge",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-mhs-genesis-dhmsm-bridge",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-mhs-genesis-dhmsm-bridge",
-      "to_id": "mhs-genesis-dhmsm-bridge",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-mhs-genesis-dhmsm-bridge",
-      "to_id": "mosa",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-federal-electronic-health-record-modernization-fehrm",
-      "to_id": "federal-ehr",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-federal-electronic-health-record-modernization-fehrm",
-      "to_id": "federal-electronic-health-record-modernization-fehrm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-federal-electronic-health-record-modernization-fehrm",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-federal-electronic-health-record-modernization-fehrm",
-      "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-federal-electronic-health-record-modernization-fehrm",
-      "to_id": "vista",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-t4ng2-va-it-services",
-      "to_id": "t4ng2",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-t4ng2-va-it-services",
-      "to_id": "t4ng2-va-it-services",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-t4ng2-va-it-services",
-      "to_id": "va-t4ng2",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-dha-enterprise-wide-cso-ht003826sc005",
-      "to_id": "dfars",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-dha-enterprise-wide-cso-ht003826sc005",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-dha-enterprise-wide-cso-ht003826sc005",
-      "to_id": "far",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-dha-enterprise-wide-cso-ht003826sc005",
-      "to_id": "peo-dhms",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "dfars",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "dhmsm",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "far",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "hcds",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "ota",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "peo-dhms",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-peo-dhms-cso-competitive-solutions-opening",
-      "to_id": "peo-dhms-cso-competitive-solutions-opening",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-va-health-connect-iht-2-0",
-      "to_id": "va-health-connect-iht-2-0",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-enterprise-intelligence-data-solutions-eids",
-      "to_id": "defense-health-agency",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-enterprise-intelligence-data-solutions-eids",
-      "to_id": "enterprise-intelligence-data-solutions-eids",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-enterprise-intelligence-data-solutions-eids",
-      "to_id": "mhs",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-enterprise-intelligence-data-solutions-eids",
-      "to_id": "peo-dhms",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
+      "from_id": "dha",
+      "to_id": "taurian-consulting-2-llc",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "dha",
+      "to_id": "contract-ht001126ce015",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "dha-data-governance-data-methods-and-strategy-ht001126ce015",
+        "derived": true
+      },
+      "weight": 0.8
     },
     {
       "from_id": "dha",
@@ -9255,6 +9944,46 @@
       "relation": "incumbent_of",
       "properties": {
         "via_contract": "dha-enterprise-wide-cso-ht003826sc005",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "dha",
+      "to_id": "aoi-1-award-not-verified",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "dha-paratus-cso-ht003826sc004",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "dha",
+      "to_id": "window-closed",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "peo-dhms-cso-competitive-solutions-opening",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "dha",
+      "to_id": "aoi-awards-are-tracked-in-data",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "peo-dhms-cso-competitive-solutions-opening",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "dha",
+      "to_id": "cso-aois-json",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "peo-dhms-cso-competitive-solutions-opening",
         "derived": true
       },
       "weight": 0.8
@@ -9325,6 +10054,16 @@
       "relation": "incumbent_of",
       "properties": {
         "via_contract": "tpharm5-tricare-pharmacy",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "dha",
+      "to_id": "microhealth-llc",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "usfhp-data-integration-support-services-diss",
         "derived": true
       },
       "weight": 0.8
@@ -9405,6 +10144,36 @@
       "relation": "incumbent_of",
       "properties": {
         "via_contract": "dha-peo-dhms-workforce-3-0-wf3-idiq",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "va",
+      "to_id": "optum-serve",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "ccn-next-gen-dental-36c10g26r0004",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "va",
+      "to_id": "tista-science",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "va-ie-o-tista-task-order-36c10b26f0468",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "va",
+      "to_id": "technology-corporation",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "va-ie-o-tista-task-order-36c10b26f0468",
         "derived": true
       },
       "weight": 0.8
@@ -9590,6 +10359,16 @@
       "weight": 0.8
     },
     {
+      "from_id": "va",
+      "to_id": "not-yet-competed-rfi-stage",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "va-payment-integrity-validation-and-oversight-tool-pivot",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
       "from_id": "hhs",
       "to_id": "general-dynamics-it-platform-oracle-cerner",
       "relation": "incumbent_of",
@@ -9670,6 +10449,196 @@
       "weight": 0.8
     },
     {
+      "from_id": "cms",
+      "to_id": "17-idiq-holders-abt-global",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "acumen",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "arbor-research",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "actuarial-research-corp",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "booz-allen",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "deloitte",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "gdit",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "guidehouse",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "l-m-policy-research",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "lewin-group",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "livanta",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "mathematica",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "norc",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "tria-federal",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "westat",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-rmada-3-research-measurement-assessment-design-analysis",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "incumbent-not-stated-in-the-forecast-line",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-supplemental-medical-review-contract-smrc",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cms",
+      "to_id": "pending-official-confirmation",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cms-supplemental-medical-review-contract-smrc",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cisa-dhs",
+      "to_id": "booz-allen-hamilton-hhs-sits-in-cdm-defend-group-d",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cdm-defend-health-data-cybersecurity",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cisa-dhs",
+      "to_id": "booz-allen-holds-the-defend-work-covering-it",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cdm-defend-health-data-cybersecurity",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
       "from_id": "cdc",
       "to_id": "palantir-technologies",
       "relation": "incumbent_of",
@@ -9680,8 +10649,48 @@
       "weight": 0.8
     },
     {
+      "from_id": "cdc",
+      "to_id": "j-michael-consulting-with-deloitte-per-orangeslices",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cdc-electronic-case-reporting-ecr-modernization",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cdc",
+      "to_id": "sep-11-2026",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cdc-electronic-case-reporting-ecr-modernization",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "cdc",
+      "to_id": "value-not-reported",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "cdc-electronic-case-reporting-ecr-modernization",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
       "from_id": "health-resources-services-administration-hrsa",
-      "to_id": "wrma-recompete-watch",
+      "to_id": "wrma",
+      "relation": "incumbent_of",
+      "properties": {
+        "via_contract": "hrsa-ryan-white-rsr-data-modernization",
+        "derived": true
+      },
+      "weight": 0.8
+    },
+    {
+      "from_id": "health-resources-services-administration-hrsa",
+      "to_id": "recompete-watch",
       "relation": "incumbent_of",
       "properties": {
         "via_contract": "hrsa-ryan-white-rsr-data-modernization",

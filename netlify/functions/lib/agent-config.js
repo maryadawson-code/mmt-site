@@ -48,6 +48,72 @@ const ALERTS = Object.freeze({
   RESPONSE_MB_PER_HR: num("AGENT_ALERT_MB_PER_HR", 50),   // harvest detection
 });
 
+// spec section 2 (docs/agent-platform-spec.md) — monthly call allowance per
+// agent credential, the published per-call overage rate and the overage limit.
+// Calls past the allowance are priced on the monthly statement and billed
+// through Stripe (agent-overage-report) up to the limit; then the agent pauses
+// until the next month (lib/agent-allowance-gate.js). The member is told at 80
+// percent, on the first overage call, and when it pauses.
+//
+// The numbers are Mary's and live in data/agent-pricing.json, a bundled file
+// rather than env: Lambda env is capped at 4KB, an env change does not reach a
+// function until its bundle changes, and one committed file means the built
+// copy and the running functions cannot disagree. The env vars still override
+// (AGENT_ALLOWANCE_CONFIRMED=false is the kill switch). A malformed file reads
+// as unconfirmed: nothing is quoted, emailed or billed.
+const PRICING_FILE = require("../data/agent-pricing.json");
+
+function readPricing(file) {
+  const f = file || {};
+  const calls = Number(f.calls_per_month_per_agent);
+  const rate = Number(f.overage_usd_per_call);
+  const valid = Number.isInteger(calls) && calls > 0 && Number.isFinite(rate) && rate > 0;
+  const cap = f.max_billable_overage_calls_per_agent_month;
+  // agent id -> calls past the allowance (integer >= 0) or null for no limit.
+  // A malformed entry is dropped, never guessed: that agent falls back to the default rule.
+  const overrides = {};
+  const rawOverrides = f.overage_limit_overrides && typeof f.overage_limit_overrides === "object" && !Array.isArray(f.overage_limit_overrides) ? f.overage_limit_overrides : {};
+  for (const [id, v] of Object.entries(rawOverrides)) {
+    if (!/^[0-9a-f-]{8,64}$/i.test(id)) continue;
+    if (v === null || (Number.isInteger(v) && v >= 0)) overrides[id] = v;
+  }
+  return {
+    calls: valid ? calls : 5000,
+    rate: valid ? rate : 0.01,
+    confirmed: valid && f.confirmed === true,
+    maxBillableOverage: Number.isInteger(cap) && cap >= 0 ? cap : null,
+    overageLimitOverrides: Object.freeze(overrides),
+    billingStartsMonth: /^\d{4}-(0[1-9]|1[0-2])$/.test(String(f.billing_starts_month || "")) ? f.billing_starts_month : null,
+    confirmedAt: f.confirmed_at || null,
+  };
+}
+
+function buildAllowance(file, env) {
+  const p = readPricing(file);
+  const e = env || {};
+  const flag = e.AGENT_ALLOWANCE_CONFIRMED;
+  const envNum = (name, fallback) => {
+    const n = Number(e[name]);
+    return e[name] != null && e[name] !== "" && Number.isFinite(n) && n > 0 ? n : fallback;
+  };
+  return Object.freeze({
+    CALLS_PER_MONTH: envNum("AGENT_ALLOWANCE_CALLS_MONTH", p.calls),
+    OVERAGE_USD_PER_CALL: envNum("AGENT_OVERAGE_USD_PER_CALL", p.rate),
+    ALERT_THRESHOLD: 0.8,
+    CONFIRMED: flag == null || flag === "" ? p.confirmed : flag === "true",
+    // Billing knobs (lib/agent-overage-billing.js). No month before
+    // BILLING_STARTS_MONTH is ever billed; null there means never bill.
+    // The overage limit (lib/agent-allowance-gate.js): what is served and what
+    // is billed past the allowance, per agent per month. null = no limit.
+    MAX_BILLABLE_OVERAGE_CALLS: p.maxBillableOverage,
+    OVERAGE_LIMIT_OVERRIDES: p.overageLimitOverrides,
+    BILLING_STARTS_MONTH: p.billingStartsMonth,
+    CONFIRMED_AT: p.confirmedAt,
+  });
+}
+
+const ALLOWANCE = buildAllowance(PRICING_FILE, process.env);
+
 // hardening §4 — pagination
 const PAGINATION = Object.freeze({
   DEFAULT_LIMIT: 25,
@@ -58,4 +124,4 @@ const PAGINATION = Object.freeze({
 // until legal clears AND this env flag is explicitly set to "true".
 const CUI_PATH_CLEARED = process.env.CUI_PATH_CLEARED === "true";
 
-module.exports = { RATE, SESSION_MAX_CALLS, BUDGET, BREAKER, ALERTS, PAGINATION, CUI_PATH_CLEARED };
+module.exports = { RATE, SESSION_MAX_CALLS, BUDGET, BREAKER, ALERTS, ALLOWANCE, PAGINATION, CUI_PATH_CLEARED, buildAllowance, readPricing };

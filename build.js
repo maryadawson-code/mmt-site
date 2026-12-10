@@ -14,6 +14,12 @@ const { monthsToExpiry: voteMonthsToExpiry } = require('./netlify/functions/lib/
 // /ask, /pricing and /help come from the same modules the server runs.
 const { SOURCE_CATALOG: askMmtSourceCatalog } = require('./netlify/functions/lib/ask-mmt-sources');
 const { CHAT_CAPS: askMmtChatCaps, FREE_CAP: askMmtFreeCap } = require('./netlify/functions/lib/ask-mmt-access');
+// Agent Access allowance and overage rate: Mary's numbers, from
+// netlify/functions/data/agent-pricing.json through lib/agent-config. The same
+// object the functions and the Stripe report read, so the page cannot quote a
+// number the bill does not use. Unconfirmed pricing renders nothing at all.
+const { ALLOWANCE: agentAllowance } = require('./netlify/functions/lib/agent-config');
+const agentAllowanceCopy = require('./netlify/functions/lib/agent-allowance-copy');
 const { isFutureDated } = require('./scripts/lib/publish-gate');
 
 // Autonomous feature-vote system: which vote features are live this build.
@@ -1068,7 +1074,7 @@ async function generateOgImages(articles, tags, contracts) {
     { filename: 'topics.png', title: 'Coverage Topics', subtitle: 'Browse all federal health IT topics', label: 'TOPICS' },
     { filename: 'proposal-pulse.png', title: 'ProposalPulse', subtitle: 'AI-scored federal proposal assessment', label: 'ASSESSMENT' },
     { filename: 'latest.png', title: 'Latest Articles', subtitle: 'All federal health IT intelligence', label: 'ARCHIVE' },
-    { filename: 'newswire.png', title: 'News Wire', subtitle: 'Federal health IT headlines from 10 sources', label: 'NEWS WIRE' },
+    { filename: 'newswire.png', title: 'Newswire', subtitle: 'Federal health IT headlines from 10 sources', label: 'NEWSWIRE' },
     { filename: 'contract-tracker.png', title: 'Contract Tracker', subtitle: 'Federal health IT procurement intelligence', label: 'CONTRACTS' },
     { filename: 'community.png', title: 'Community', subtitle: 'Join the Mission Meets Tech community', label: 'COMMUNITY' },
     { filename: 'events.png', title: 'Events Calendar', subtitle: 'Federal health IT conferences and deadlines', label: 'EVENTS' },
@@ -1264,6 +1270,66 @@ function generateLatestIssuesHtml(archive, count) {
   }).join('\n        ');
 }
 
+// One card markup for the archive, page one and pages 2+ alike (pages 2+
+// used a second, plainer template with no topics or read time until 2026-10-01).
+function renderArchiveCard(item, issueNum) {
+  const topicSlugs = (item.tags || []).map(t => slugify(t)).join(',');
+  const tags = (item.tags || []).map(t =>
+    `<a href="/topics/${slugify(t)}/" class="tag no-underline">${escapeHtml(t)}</a>`
+  ).join('');
+  const isExternal = item.url && item.url.startsWith('http');
+  const linkAttrs = isExternal ? 'target="_blank" rel="noopener"' : '';
+  const externalIcon = isExternal ? ' <svg width="0.75em" height="0.75em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:baseline;opacity:0.5;" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>' : '';
+  return `<article class="card article-card p-6 md:p-8" data-topics="${topicSlugs}">
+          <div class="flex items-start justify-between gap-4 mb-2">
+            <h3 class="text-subsection" style="font-size:clamp(1.1rem, 1.5vw, 1.35rem);"><a href="${item.url}" ${linkAttrs} class="no-underline hover:opacity-80" style="color:var(--mmt-navy);">${escapeHtml(item.title)}${externalIcon}</a></h3>
+            <span class="text-eyebrow whitespace-nowrap" style="font-size:0.7rem;">#${issueNum}</span>
+          </div>
+          <p class="text-caption mb-3">${calendarSvg}${escapeHtml(item.date)}${readTimeBadge(item.readTime)}</p>
+          <p class="text-caption leading-relaxed mb-4">${escapeHtml(item.description)}</p>
+          <div class="flex flex-wrap gap-2">${tags}</div>
+        </article>`;
+}
+
+
+// Every page under dist/premium carries the inline mmt_premium gate (the
+// check copied from premium/calendar.html). Pages that arrive here without
+// one (Capture Corner briefs, Friday briefs, two org charts on 2026-10-01)
+// used to rely on CSS alone: a non-member saw a blank page and the text sat
+// in the source. scripts/validate-dist.js fails the build if one slips through.
+const PREMIUM_GATE_SCRIPT = `  <script>
+    (function() {
+      var isPremium = localStorage.getItem('mmt_premium') === 'true';
+      var ts = localStorage.getItem('mmt_premium_ts');
+      var withinWindow = ts && (Date.now() - parseInt(ts)) < 30 * 24 * 60 * 60 * 1000;
+      if (!isPremium || !withinWindow) { window.location.href = '/dashboard.html'; }
+    })();
+  </script>
+`;
+const PREMIUM_GATE_ALLOWLIST = new Set(['premium/api-health.html', 'premium/api-health/index.html']);
+function ensurePremiumGates() {
+  const root = path.join(DIST_DIR, 'premium');
+  if (!fs.existsSync(root)) return;
+  let added = 0;
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) { walk(full); continue; }
+      if (!entry.name.endsWith('.html')) continue;
+      const rel = path.relative(DIST_DIR, full).split(path.sep).join('/');
+      if (PREMIUM_GATE_ALLOWLIST.has(rel)) continue;
+      let html = fs.readFileSync(full, 'utf8');
+      if (html.includes("localStorage.getItem('mmt_premium')") || html.includes('localStorage.getItem("mmt_premium")')) continue;
+      if (!html.includes('</head>')) continue;
+      html = html.replace('</head>', PREMIUM_GATE_SCRIPT + '</head>');
+      fs.writeFileSync(full, html);
+      added++;
+    }
+  };
+  walk(root);
+  console.log(`Premium gate: ${added} page(s) under dist/premium gained the inline mmt_premium check`);
+}
+
 function generateArchiveHtml(archive) {
   if (archive.length === 0) return '<p class="text-center py-10" style="color:var(--mmt-text-secondary);">No issues yet.</p>';
   const total = archive.length;
@@ -1279,22 +1345,7 @@ function generateArchiveHtml(archive) {
 
   return page1Items.map((item, i) => {
     const issueNum = total - i;
-    const topicSlugs = (item.tags || []).map(t => slugify(t)).join(',');
-    const tags = (item.tags || []).map(t =>
-      `<a href="/topics/${slugify(t)}/" class="tag no-underline">${escapeHtml(t)}</a>`
-    ).join('');
-    const isExternal = item.url && item.url.startsWith('http');
-    const linkAttrs = isExternal ? 'target="_blank" rel="noopener"' : '';
-    const externalIcon = isExternal ? ' <svg width="0.75em" height="0.75em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:baseline;opacity:0.5;" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>' : '';
-    const card = `<article class="card article-card p-6 md:p-8" data-topics="${topicSlugs}">
-          <div class="flex items-start justify-between gap-4 mb-2">
-            <h3 class="text-subsection" style="font-size:clamp(1.1rem, 1.5vw, 1.35rem);"><a href="${item.url}" ${linkAttrs} class="no-underline hover:opacity-80" style="color:var(--mmt-navy);">${escapeHtml(item.title)}${externalIcon}</a></h3>
-            <span class="text-eyebrow whitespace-nowrap" style="font-size:0.7rem;">#${issueNum}</span>
-          </div>
-          <p class="text-caption mb-3">${calendarSvg}${escapeHtml(item.date)}${readTimeBadge(item.readTime)}</p>
-          <p class="text-caption leading-relaxed mb-4">${escapeHtml(item.description)}</p>
-          <div class="flex flex-wrap gap-2">${tags}</div>
-        </article>`;
+    const card = renderArchiveCard(item, issueNum);
     // Insert subscribe CTA after 3rd article
     return i === 2 ? card + '\n        ' + subscribeCta : card;
   }).join('\n        ') + pagination;
@@ -2157,6 +2208,48 @@ function generateContractPages(contracts) {
 
 // --- Events Calendar ---
 
+// The three next upcoming events, for the "Coming up" band on events.html.
+// events.json is hand-maintained; when nothing is upcoming the band says so
+// instead of leaving the <!-- BUILD:EVENTS_FEATURED --> marker in dist.
+function generateEventsFeaturedHtml() {
+  const eventsPath = path.join(__dirname, 'events.json');
+  let events = [];
+  try {
+    if (fs.existsSync(eventsPath)) events = JSON.parse(fs.readFileSync(eventsPath, 'utf8'));
+  } catch (err) {
+    console.error('Error parsing events.json for the featured band:', err.message);
+  }
+  const now = new Date();
+  const upcoming = events
+    .filter(e => e && e.date && new Date(e.date) >= now)
+    .sort((a, b) => new Date(a.date) - new Date(b.date))
+    .slice(0, 3);
+  if (upcoming.length === 0) {
+    return '<p class="text-sm text-center" style="color:var(--mmt-text-secondary);">Nothing on the calendar yet. The next dated event lands here as soon as it is confirmed.</p>';
+  }
+  return `<div class="grid md:grid-cols-3 gap-4">
+` + upcoming.map(e => {
+    const dateStr = new Date(e.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const attrs = e.url ? `href="${escapeHtml(e.url)}" target="_blank" rel="noopener"` : 'href="#all-events"';
+    return `          <a ${attrs} class="card rounded-xl p-5 no-underline block transition-all">
+            <p class="text-xs font-medium mb-1 capitalize" style="color:var(--mmt-teal);">${escapeHtml(e.type || 'event')}</p>
+            <h3 class="text-base font-bold mb-1" style="color:var(--mmt-navy);">${escapeHtml(e.name || '')}</h3>
+            <p class="text-xs" style="color:var(--mmt-text-secondary);">${escapeHtml(dateStr)}${e.location ? ` &middot; ${escapeHtml(e.location)}` : ''}</p>
+          </a>`;
+  }).join('\n') + `
+        </div>`;
+}
+
+// Distinct topic tags across the archive, the number topics.html states.
+function countTopics(archive) {
+  const tags = new Set();
+  archive.forEach(item => (item.tags || []).forEach(tag => {
+    const clean = typeof tag === 'string' ? tag.trim() : '';
+    if (clean) tags.add(clean);
+  }));
+  return tags.size;
+}
+
 function generateEventsListHtml() {
   const eventsPath = path.join(__dirname, 'events.json');
   if (!fs.existsSync(eventsPath)) return '<p class="text-center py-10" style="color:var(--mmt-text-secondary);">Events data coming soon.</p>';
@@ -2283,6 +2376,117 @@ function captureProgramShort(program) {
 
 const CAPTURE_LOCK_SVG = '<svg width="12" height="12" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M144 144v48H304V144c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192V144C80 64.5 144.5 0 224 0s144 64.5 144 144v48h16c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V256c0-35.3 28.7-64 64-64H80z"/></svg>';
 
+
+// --- Capture Intelligence sheet page (intel-capture-intelligence.html) ---
+// Since 2026-10-05 the summary table, the deep-dive accordions, the strategic
+// context and the sources grid render from capture-intelligence.json, so a new
+// issue is a JSON edit. Markers: BUILD:CAPTURE_SHEET_*.
+const CAPTURE_CONF = {
+  verified: ['badge-verified', 'Verified'],
+  confirmed: ['badge-verified', 'Confirmed'],
+  directional: ['badge-directional', 'Directional'],
+  analytical: ['badge-analytical', 'Analytical'],
+  mmt_projection: ['badge-analytical', 'MMT projection'],
+  proposed: ['badge-proposed', 'Proposed'],
+};
+function captureConfBadge(conf) {
+  const [cls, label] = CAPTURE_CONF[String(conf || '').toLowerCase()] || ['badge-directional', escapeHtml(String(conf || 'Directional'))];
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+function captureLongDate(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return escapeHtml(String(iso || ''));
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+function captureSheetRows(sheet) {
+  return (sheet.signals || []).map((sg) => `              <tr>
+                <td class="agency">${escapeHtml(sg.agency)}</td>
+                <td class="program">${sg.deep_dive ? `<a href="#${escapeHtml(sg.id)}">${escapeHtml(sg.program)}</a>` : escapeHtml(sg.program)}</td>
+                <td>${escapeHtml(sg.signal)}</td>
+                <td>${captureConfBadge(sg.confidence)}</td>
+                <td class="window">${sg.urgent ? `<span class="urgent">${escapeHtml(sg.action_window)}</span>` : escapeHtml(sg.action_window)}</td>
+              </tr>`).join('\n');
+}
+function captureSourceLinks(sources) {
+  return (sources || []).map((src) => `<a href="${escapeHtml(src.url)}" rel="noopener">${escapeHtml(src.label)}</a>${src.grade ? ` (${escapeHtml(src.grade)})` : ''}`).join('; ');
+}
+function captureSheetDeepDive(sheet) {
+  let n = 0;
+  return (sheet.signals || []).filter((sg) => sg.deep_dive).map((sg) => {
+    n += 1;
+    const dd = sg.deep_dive;
+    const block = (title, text) => text ? `            <h3>${title}</h3>\n            <p>${escapeHtml(text)}</p>\n` : '';
+    return `        <details class="ci-accordion" id="${escapeHtml(sg.id)}">
+          <summary>
+            <span class="acc-number">${String(n).padStart(2, '0')}</span>
+            <div class="acc-header">
+              <div class="acc-title">${escapeHtml(sg.program)}</div>
+              <div class="acc-meta">
+                <span class="acc-agency">${escapeHtml(sg.agency)}</span>
+                ${captureConfBadge(sg.confidence)}
+                ${sg.badge ? `<span class="badge badge-corroborated">${escapeHtml(sg.badge)}</span>` : ''}
+              </div>
+            </div>
+            <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="acc-body">
+${block('What it funds', dd.what_it_funds)}${block('What changed', dd.what_changed)}${block('Competitive landscape', dd.competitive)}${block('Timeline', dd.timeline)}            <div class="action-box"><div class="action-label">Action Window</div><p>${escapeHtml(sg.what_to_do)}</p></div>
+            <div class="source-note">Sources: ${captureSourceLinks(sg.sources)}</div>
+          </div>
+        </details>`;
+  }).join('\n\n');
+}
+function captureSheetContext(sheet) {
+  const ctx = sheet.context;
+  if (!ctx || !Array.isArray(ctx.paragraphs) || ctx.paragraphs.length === 0) return '';
+  return `<section style="padding:48px 0;border-top:2px solid var(--ci-gold);">
+      <div class="wrap">
+        <h2 style="font-size:1.5rem;font-weight:700;color:var(--mmt-navy);margin-bottom:6px;">${escapeHtml(ctx.heading || 'Strategic Context')}</h2>
+${ctx.paragraphs.map((t) => `        <p style="font-size:15px;line-height:1.7;color:var(--mmt-text-secondary);margin:14px 0 0;">${escapeHtml(t)}</p>`).join('\n')}
+      </div>
+    </section>`;
+}
+function captureSheetSources(sheet) {
+  // One group per agency, every distinct source once, official and SAM first.
+  const groups = new Map();
+  for (const sg of sheet.signals || []) {
+    const key = String(sg.agency || 'Other').split(' / ')[0];
+    if (!groups.has(key)) groups.set(key, new Map());
+    for (const src of sg.sources || []) if (src && src.url && !groups.get(key).has(src.url)) groups.get(key).set(src.url, src);
+  }
+  return [...groups.entries()].map(([agency, srcs]) => `          <div class="sources-group">
+            <h3>${escapeHtml(agency)}</h3>
+            <ul>
+${[...srcs.values()].map((src) => `              <li><a href="${escapeHtml(src.url)}" rel="noopener">${escapeHtml(src.label)}</a></li>`).join('\n')}
+            </ul>
+          </div>`).join('\n');
+}
+function renderCaptureSheetPage(html, sheet) {
+  if (!sheet) return html;
+  const title = String(sheet.title || 'Capture Intelligence');
+  const rest = title.replace(/^Capture Intelligence:\s*/i, '');
+  const agencyCount = sheet.agency_count || new Set((sheet.signals || []).map((x) => String(x.agency).split(/\s*\/\s*/)[0])).size;
+  const counts = `${(sheet.signals || []).length} live signals · ${agencyCount} agencies`;
+  const map = {
+    '<!-- BUILD:CAPTURE_SHEET_TITLE -->': escapeHtml(title),
+    '<!-- BUILD:CAPTURE_SHEET_TITLE_REST -->': escapeHtml(rest),
+    '<!-- BUILD:CAPTURE_SHEET_DESCRIPTION -->': escapeHtml(sheet.description || ''),
+    '<!-- BUILD:CAPTURE_SHEET_SUBTITLE -->': escapeHtml(sheet.subtitle || ''),
+    '<!-- BUILD:CAPTURE_SHEET_MONTH -->': escapeHtml(sheet.month || ''),
+    '<!-- BUILD:CAPTURE_SHEET_DATE -->': escapeHtml(String(sheet.published_at || '').slice(0, 10)),
+    '<!-- BUILD:CAPTURE_SHEET_DATE_LONG -->': captureLongDate(sheet.published_at),
+    '<!-- BUILD:CAPTURE_SHEET_NEXT_REVIEW -->': captureLongDate(sheet.next_review || sheet.published_at),
+    '<!-- BUILD:CAPTURE_SHEET_COUNTS -->': counts,
+    '<!-- BUILD:CAPTURE_SHEET_ROWS -->': captureSheetRows(sheet),
+    '<!-- BUILD:CAPTURE_SHEET_DEEP_DIVE -->': captureSheetDeepDive(sheet),
+    '<!-- BUILD:CAPTURE_SHEET_CONTEXT -->': captureSheetContext(sheet),
+    '<!-- BUILD:CAPTURE_SHEET_SOURCES -->': captureSheetSources(sheet),
+  };
+  let out = html;
+  for (const [k, v] of Object.entries(map)) out = out.split(k).join(v);
+  return out;
+}
+
 // Number of free-preview signal cards shown on the homepage.
 function captureShownCount(sheet, n) {
   if (!sheet || !Array.isArray(sheet.signals)) return 0;
@@ -2335,7 +2539,7 @@ function injectBreadcrumbJsonLd(html, filename) {
     'topics.html': 'Topics',
     'latest.html': 'Intelligence',
     'proposal-pulse.html': 'ProposalPulse',
-    'newswire.html': 'News Wire',
+    'newswire.html': 'Newswire',
     'contract-tracker.html': 'Contracts',
     'events.html': 'Events',
     'privacy.html': 'Privacy',
@@ -2917,7 +3121,7 @@ function inlineTailwindCss(html) {
         <a href="/about.html" class="text-sm font-semibold no-underline" style="color:var(--mmt-text);">About</a>
         <span class="mobile-logged-out">
           <a href="/dashboard.html" class="text-sm font-semibold no-underline" style="color:var(--mmt-text-secondary);">Sign In</a>
-          <a href="/pricing.html" class="text-sm font-semibold no-underline" style="color:var(--mmt-teal);">★ Go Premium</a>
+          <a href="/pricing.html" class="text-sm font-semibold no-underline" style="color:var(--mmt-teal);">★ Premium</a>
         </span>
         <span class="mobile-logged-in" style="display:none;">
           <a href="/premium/dashboard/" class="text-sm font-semibold no-underline" style="color:var(--mmt-teal);">★ Dashboard</a>
@@ -2974,7 +3178,7 @@ function inlineTailwindCss(html) {
         <a href="/contracting.html" class="no-underline hover:opacity-70" style="color:var(--mmt-text-secondary);">Contracting Hub</a>
         <a href="/glossary.html" class="no-underline hover:opacity-70" style="color:var(--mmt-text-secondary);">Glossary</a>
         <a href="/agency-sources.html" class="no-underline hover:opacity-70" style="color:var(--mmt-text-secondary);">Agency Sources</a>
-        <a href="/newswire.html" class="no-underline hover:opacity-70" style="color:var(--mmt-text-secondary);">News Wire</a>
+        <a href="/newswire.html" class="no-underline hover:opacity-70" style="color:var(--mmt-text-secondary);">Newswire</a>
         <a href="/idiq-tracker.html" class="no-underline hover:opacity-70" style="color:var(--mmt-text-secondary);">IDIQ Tracker</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
@@ -3230,7 +3434,9 @@ function inlineTailwindCss(html) {
   // getting-started, contracting, events, newswire, agency-sources, glossary
   // Add Premium CTA block before footer on content pages (not tools, not pricing, not member pages)
   const isToolPage = html.includes('score-deck') || html.includes('tactical-brief-form') || html.includes('MMT_CONFIG');
-  const isMemberPage = html.includes('gate-email') || html.includes('welcome-premium') || html.includes('subscribed');
+  // Match the subscribed page by its title, not the word "subscribed", which
+  // appears in article prose and silently dropped the Premium band there.
+  const isMemberPage = html.includes('gate-email') || html.includes('welcome-premium') || html.includes("You're Subscribed");
   const hasContent = html.includes('<footer class="wrap"') && !isToolPage && !isMemberPage;
   if (hasContent && !html.includes('mmt-premium-cta-block')) {
     const premiumBlock = `
@@ -3272,6 +3478,16 @@ function injectDashShell(html, activePage) {
   }
   if (/class\s*=\s*"dash-header"/i.test(html)) {
     html = html.replace(/<div\s+class="dash-header"[\s\S]*?<\/div>\s*<\/div>/gi, '');
+  }
+  // 2026-10-01: 13 source pages also carried an inline dash-main; the shell
+  // injected below adds its own, so dist nested two (double padding).
+  const inlineMain = html.match(/<(main|div)\s+class="dash-main"[^>]*>/i);
+  if (inlineMain) {
+    html = html.replace(inlineMain[0], '<div data-dash-main-stripped="true">');
+    if (inlineMain[1].toLowerCase() === 'main') {
+      const closeAt = html.lastIndexOf('</main>');
+      if (closeAt > -1) html = html.slice(0, closeAt) + '</div>' + html.slice(closeAt + '</main>'.length);
+    }
   }
 
   const dashCss = `
@@ -3318,8 +3534,11 @@ function injectDashShell(html, activePage) {
     { href: '/glossary.html', label: 'Glossary', id: 'glossary', group: 'Reference' },
     { href: '/newswire.html', label: 'Newswire', id: 'newswire' },
     { href: '/agency-sources.html', label: 'Agency Sources', id: 'agency-sources' },
+    { href: '/premium/market-entry/', label: 'Market Entry', id: 'market-entry' },
+    { href: '/premium/state-medicaid/', label: 'State Medicaid', id: 'state-medicaid' },
     { href: '/premium/dhits-2026/', label: 'DHITS 2026 Slides', id: 'dhits-2026' },
     { href: '/premium/ai-integrations/', label: 'AI & Integrations', id: 'ai-integrations', group: 'Account' },
+    { href: '/premium/team/', label: 'Team', id: 'team' },
     { href: '/premium/settings/', label: 'Settings', id: 'settings' },
   ];
 
@@ -3461,6 +3680,10 @@ async function copyStaticFiles({ archive, feed, newsItems, contracts, contractAr
     '<!-- BUILD:ASK_MMT_CAP_PREMIUM -->': String(askMmtChatCaps.premium),
     '<!-- BUILD:ASK_MMT_CAP_INSTITUTIONAL -->': String(askMmtChatCaps.institutional),
     '<!-- BUILD:ASK_MMT_CAP_FREE -->': String(askMmtFreeCap),
+    '<!-- BUILD:AGENT_ALLOWANCE_FEATURE -->': agentAllowanceCopy.pricingFeature(agentAllowance),
+    '<!-- BUILD:AGENT_ALLOWANCE_GUIDE -->': agentAllowanceCopy.guideSection(agentAllowance),
+    '<!-- BUILD:AGENT_ALLOWANCE_TOC -->': agentAllowanceCopy.guideTocItem(agentAllowance),
+    '<!-- BUILD:AGENT_ALLOWANCE_PANEL -->': agentAllowanceCopy.panelNote(agentAllowance),
     '<!-- BUILD:PRIMER_CTA -->': primerCta(primerData),
     '<!-- BUILD:PRIMER_LIFECYCLE -->': primerLifecycle(primerData),
     '<!-- BUILD:PRIMER_TOOLKIT -->': primerToolkit(primerData, primerDhaDate),
@@ -3507,6 +3730,8 @@ async function copyStaticFiles({ archive, feed, newsItems, contracts, contractAr
     '<!-- BUILD:GAO_SUSTAIN_FRESHNESS -->': generateGaoSustainFreshnessHtml(),
     '<!-- BUILD:CONTRACT_SUMMARY -->': generateContractSummaryHtml(contracts),
     '<!-- BUILD:EVENTS_LIST -->': generateEventsListHtml(),
+    '<!-- BUILD:EVENTS_FEATURED -->': generateEventsFeaturedHtml(),
+    '<!-- BUILD:TOPIC_COUNT -->': String(countTopics(archive)),
     '<!-- BUILD:LATEST_ANALYSIS -->': generateLatestAnalysisHtml(articles || []),
     // Capture Intelligence teasers (source: capture-intelligence.json)
     '<!-- BUILD:CAPTURE_SIGNALS -->': generateCaptureSignalsHtml(captureSheet, captureShown),
@@ -3699,6 +3924,7 @@ ${innerHtml}
     if (fs.existsSync(srcPath)) {
       ensureDir(path.dirname(dest));
       let html = fs.readFileSync(srcPath, 'utf8');
+      if (src === 'intel-capture-intelligence.html') html = renderCaptureSheetPage(html, loadCaptureSheet());
       html = injectBreadcrumbJsonLd(html, src);
       html = html.replace('</head>',
         '  <link rel="manifest" href="/manifest.json">\n' +
@@ -3749,6 +3975,16 @@ ${innerHtml}
       // pattern is `</div>\s*</div>` (inner close, then outer close).
       html = html.replace(/<div\s+class="dash-header"[\s\S]*?<\/div>\s*<\/div>/gi, '');
     }
+    // 2026-10-01: the same source pages carried an inline dash-main; the shell
+    // injected below adds its own, so dist nested two (double padding).
+    const inlineMain = html.match(/<(main|div)\b[^>]*\bclass="dash-main"[^>]*>/i);
+    if (inlineMain) {
+      html = html.replace(inlineMain[0], '<div data-dash-main-stripped="true">');
+      if (inlineMain[1].toLowerCase() === 'main') {
+        const closeAt = html.lastIndexOf('</main>');
+        if (closeAt > -1) html = html.slice(0, closeAt) + '</div>' + html.slice(closeAt + '</main>'.length);
+      }
+    }
 
     const dashCss = `
     .dash-shell { display:grid; grid-template-columns:220px 1fr; min-height:100dvh; }
@@ -3794,8 +4030,11 @@ ${innerHtml}
       { href: '/glossary.html', label: 'Glossary', id: 'glossary', group: 'Reference' },
       { href: '/newswire.html', label: 'Newswire', id: 'newswire' },
       { href: '/agency-sources.html', label: 'Agency Sources', id: 'agency-sources' },
+    { href: '/premium/market-entry/', label: 'Market Entry', id: 'market-entry' },
+    { href: '/premium/state-medicaid/', label: 'State Medicaid', id: 'state-medicaid' },
       { href: '/premium/dhits-2026/', label: 'DHITS 2026 Slides', id: 'dhits-2026' },
       { href: '/premium/ai-integrations/', label: 'AI & Integrations', id: 'ai-integrations', group: 'Account' },
+      { href: '/premium/team/', label: 'Team', id: 'team' },
       { href: '/premium/settings/', label: 'Settings', id: 'settings' },
     ];
 
@@ -3875,9 +4114,15 @@ ${innerHtml}
     'premium/cr-exposure.html': 'cr-exposure',
     // Agent Access (2026-06-16) — AI & Integrations setup UX
     'premium/ai-integrations.html': 'ai-integrations',
+    // Team plan (2026-10-27): seat management for a team's billing contact.
+    'premium/team.html': 'team',
     // DHITS 2026 slide library (2026-09-15): generated by
     // scripts/generate-dhits-slide-library.js from data/dhits-2026-slides.json
     'premium/dhits-2026.html': 'dhits-2026',
+    // Market-entry coverage (2026-09-20): reference pages rendered client-side
+    // from data/reference/*.json (docs/market-entry-coverage-spec.md).
+    'premium/market-entry.html': 'market-entry',
+    'premium/state-medicaid.html': 'state-medicaid',
   };
 
   // Copy premium and agency subdirectory pages
@@ -3902,7 +4147,10 @@ ${innerHtml}
     { src: 'premium/forecast-delta.html', dest: 'premium/forecast-delta/index.html' },
     { src: 'premium/cr-exposure.html', dest: 'premium/cr-exposure/index.html' },
     { src: 'premium/ai-integrations.html', dest: 'premium/ai-integrations/index.html' },
+    { src: 'premium/team.html', dest: 'premium/team/index.html' },
     { src: 'premium/dhits-2026.html', dest: 'premium/dhits-2026/index.html' },
+    { src: 'premium/market-entry.html', dest: 'premium/market-entry/index.html' },
+    { src: 'premium/state-medicaid.html', dest: 'premium/state-medicaid/index.html' },
     // Sprint 6 Phase 3 (2026-05-15) follow-up — the page exists at
     // premium/api-health.html but Sprint 6 missed adding it here, so it
     // never shipped to dist and /admin/api-health redirected to a 404.
@@ -4048,6 +4296,15 @@ ${innerHtml}
         '  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n' +
         '  <meta name="apple-mobile-web-app-title" content="MMT">\n</head>'
       );
+      // Org charts are full-width pages outside the dash shell; give members a
+      // way back in (2026-10-01: 11 pages had no nav and no sidebar).
+      const topbar = '<div class="premium-topbar" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:10px 20px;background:var(--mmt-soft,#F3F4F6);border-bottom:1px solid var(--mmt-border,#D8E0E8);font-size:13px;font-family:Inter,system-ui,sans-serif;">'
+        + '<a href="/premium/dashboard/" style="font-weight:700;color:var(--mmt-navy,#0A192F);text-decoration:none;">&#9733; MMT Premium</a>'
+        + '<a href="/premium/key-people/" style="color:var(--mmt-teal,#457B9D);text-decoration:none;">Key People</a>'
+        + '<a href="/agencies/" style="color:var(--mmt-teal,#457B9D);text-decoration:none;">Agency Profiles</a>'
+        + '<a href="/" style="margin-left:auto;color:var(--mmt-text-secondary,#5C6B7A);text-decoration:none;">missionmeetstech.com</a>'
+        + '</div>';
+      html = html.replace(/<body([^>]*)>/, `<body$1>\n${topbar}`);
       html = html.replace('</body>', siteScriptTag + '\n</body>');
       html = inlineTailwindCss(html);
       fs.writeFileSync(destPath, html);
@@ -4248,11 +4505,18 @@ ${innerHtml}
         </div>
       </div>`;
         // Insert before the "Back to Glossary" link
-        html = html.replace(
-          '<div class="pt-6" style="border-top:1px solid var(--mmt-soft);">',
-          sourcesSection + '\n      <div class="pt-6" style="border-top:1px solid var(--mmt-soft);">'
-        );
-        glossarySourceCount++;
+        // The back-link divider is the anchor. Source pages wrote it with
+        // rgba(0,229,250,0.1) (the strip to var(--mmt-border) runs later in
+        // the pipeline), so an anchor that only knew var(--mmt-soft)
+        // matched nothing and every page shipped without its sources while
+        // the counter reported 67 (2026-11-15). Count a real match only.
+        const backLinkDivider = /<div class="pt-6" style="border-top:1px solid (?:var\(--mmt-(?:soft|border)\)|rgba\(0,229,250,0\.1\));">/;
+        if (backLinkDivider.test(html)) {
+          html = html.replace(backLinkDivider, (m) => sourcesSection + '\n      ' + m);
+          glossarySourceCount++;
+        } else {
+          console.warn(`  glossary/${file}: sources exist but the back-link divider anchor was not found; no Official Sources injected`);
+        }
       }
       // Inject related terms cross-links
       const related = glossaryRelated[slug];
@@ -4347,6 +4611,23 @@ ${innerHtml}
       dataCopied++;
     }
     console.log(`Copied ${dataCopied} data/*.json file(s) to dist/data/`);
+
+    // Market-entry coverage (2026-09-20): data/reference/*.json is the one
+    // subdirectory that IS a public asset. premium/market-entry.html and
+    // premium/state-medicaid.html fetch it client-side, the same way
+    // key-people.html reads /data/key-people.json.
+    const refSrcDir = path.join(dataSrcDir, 'reference');
+    if (fs.existsSync(refSrcDir)) {
+      const refDistDir = path.join(dataDistDir, 'reference');
+      ensureDir(refDistDir);
+      let refCopied = 0;
+      for (const f of fs.readdirSync(refSrcDir)) {
+        if (!f.endsWith('.json')) continue;
+        fs.copyFileSync(path.join(refSrcDir, f), path.join(refDistDir, f));
+        refCopied++;
+      }
+      console.log(`Copied ${refCopied} data/reference/*.json file(s) to dist/data/reference/`);
+    }
 
     // single-bidder.json: prefer Supabase Storage (cron output), fall back to local.
     const sbDestPath = path.join(dataDistDir, 'single-bidder.json');
@@ -4682,7 +4963,7 @@ function generateNewsWidgetHtml(newsItems) {
             </a>\n`;
   });
 
-  html += `            <a href="/newswire.html" class="text-sm font-semibold no-underline hover:opacity-80 inline-block mt-3" style="color:var(--mmt-teal);">View all on News Wire &rarr;</a>
+  html += `            <a href="/newswire.html" class="text-sm font-semibold no-underline hover:opacity-80 inline-block mt-3" style="color:var(--mmt-teal);">View all on Newswire &rarr;</a>
           </div>`;
 
   return html;
@@ -4957,6 +5238,7 @@ ${cards}
   <footer class="wrap"></footer>
   <script src="/js/mmt-paywall.js" defer></script>
   <script src="/js/nav-active.js"></script>
+  <script src="/js/support-widget.js" defer></script>
 </body>
 </html>`;
 }
@@ -5067,6 +5349,7 @@ function generateAgencyProfilePage(agency) {
   <footer class="wrap"></footer>
   <script src="/js/mmt-paywall.js" defer></script>
   <script src="/js/nav-active.js"></script>
+  <script src="/js/support-widget.js" defer></script>
 </body>
 </html>`;
 }
@@ -5615,26 +5898,15 @@ function generatePaginatedNewsletterPages(archive) {
     const total = archive.length;
     const pageArchiveHtml = pageItems.map((item, i) => {
       const issueNum = total - (start + i);
-      const tags = (item.tags || []).map(t =>
-        `<a href="/topics/${slugify(t)}/" class="tag no-underline">${escapeHtml(t)}</a>`
-      ).join('');
-      const isExternal = item.url && item.url.startsWith('http');
-      const linkAttrs = isExternal ? 'target="_blank" rel="noopener"' : '';
-      return `<article class="card p-6 md:p-8">
-          <div class="flex items-start justify-between gap-4 mb-2">
-            <h3 class="text-subsection" style="font-size:clamp(1.1rem, 1.5vw, 1.35rem);"><a href="${item.url}" ${linkAttrs} class="no-underline hover:opacity-80" style="color:var(--mmt-navy);">${escapeHtml(item.title)}</a></h3>
-            <span class="text-eyebrow whitespace-nowrap" style="font-size:0.7rem;">#${issueNum}</span>
-          </div>
-          <p class="text-caption mb-3">${escapeHtml(item.date)}</p>
-          <p class="text-caption leading-relaxed mb-4">${escapeHtml(item.description)}</p>
-          <div class="flex flex-wrap gap-2">${tags}</div>
-        </article>`;
+      return renderArchiveCard(item, issueNum);
     }).join('\n        ');
 
     const pagination = generatePaginationHtml(page, totalPages, '/newsletter/');
     let html = baseHtml;
     html = html.replace('<!-- BUILD:ALL_ISSUES -->', pageArchiveHtml + '\n' + pagination);
     html = html.replace('<!-- BUILD:TOPIC_FILTER_CHIPS -->', '');
+    // Page one carries the archive JSON-LD; later pages must not ship the raw marker.
+    html = html.replace('<!-- BUILD:JSONLD_NEWSLETTER -->', '');
     html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${SITE_URL}/newsletter/page/${page}/">`);
     html = inlineTailwindCss(html);
 
@@ -5940,6 +6212,17 @@ async function build() {
     }
   }
 
+  // 6b. Stamp every /js and /styles URL with its file's hash, so a browser
+  // holding an old cached copy (the pre-May `immutable` header) fetches the
+  // current one. Runs after every page is written. See scripts/lib/asset-version.js.
+  try {
+    const { stampDist } = require('./scripts/lib/asset-version.js');
+    const stamped = stampDist(DIST_DIR);
+    console.log(`Stamped ${stamped.urls} asset URLs across ${stamped.files} pages`);
+  } catch (err) {
+    console.warn('Asset URL stamping failed:', err.message);
+  }
+
   // 7. Write a deploy marker file. This is the simplest way to verify
   // from outside the build pipeline whether a given commit actually
   // reached production. The file is small and served as plain text at
@@ -5977,6 +6260,15 @@ async function build() {
       '',
     ].join('\n');
     fs.writeFileSync(path.join(DIST_DIR, 'deploy-id.txt'), marker);
+    // The same commit for the functions: health.js reports it as `version`.
+    // COMMIT_REF exists only during the build, never in the function runtime,
+    // so the ref has to travel in a file. netlify.toml bundles this one with
+    // the health function alone; the global included_files list would make
+    // every function's bundle change on every deploy.
+    fs.writeFileSync(path.join(__dirname, 'netlify', 'build-info.json'), JSON.stringify({
+      commit: sha, branch, built: new Date().toISOString(),
+      netlify_context: process.env.CONTEXT || 'local', netlify_deploy_id: process.env.DEPLOY_ID || null,
+    }, null, 2) + '\n');
     console.log(`Wrote dist/deploy-id.txt (commit: ${sha.slice(0, 10)})`);
   } catch (err) {
     console.warn('Failed to write deploy marker:', err.message);
@@ -5996,6 +6288,18 @@ async function build() {
     buildCorpus();
   } catch (err) {
     console.warn('Content corpus build failed:', err.message);
+  }
+
+  ensurePremiumGates();
+
+  // Page index for the site help widget. Last on purpose: it reads dist/ as
+  // it ships, after every step above that writes to it. A failure here is
+  // caught by scripts/validate-site-index.js in the netlify.toml chain.
+  try {
+    const { buildIndex: buildSiteIndex } = require('./scripts/build-site-index.js');
+    buildSiteIndex();
+  } catch (err) {
+    console.warn('Site index build failed:', err.message);
   }
 
   console.log('\n=== Build complete! ===');
