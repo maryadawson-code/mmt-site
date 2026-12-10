@@ -41,10 +41,10 @@ function isNonBlockingCheck(name) {
 /**
  * Pure decision. `pr` is a GitHub pull object (draft, user.login, labels,
  * mergeable_state); `failedChecks` are the names of check runs on the head
- * that ended red. Returns { action, reason } with action one of
- * merge | update | label | skip.
+ * that ended red and `pendingChecks` those still running. Returns
+ * { action, reason } with action one of merge | update | label | skip.
  */
-function decide(pr, { owner, tokenKind, failedChecks = [] }) {
+function decide(pr, { owner, tokenKind, failedChecks = [], pendingChecks = [] }) {
   const login = (pr.user && pr.user.login) || "";
   const labels = (pr.labels || []).map((l) => (typeof l === "string" ? l : l.name));
   if (pr.draft) return { action: "skip", reason: "draft: the session has not marked it finished" };
@@ -53,12 +53,15 @@ function decide(pr, { owner, tokenKind, failedChecks = [] }) {
   if (login !== owner) return { action: "skip", reason: `author ${login} is not the repository owner` };
 
   const blocking = failedChecks.filter((n) => !isNonBlockingCheck(n));
+  const running = pendingChecks.filter((n) => !isNonBlockingCheck(n));
   switch (pr.mergeable_state) {
     case "clean":
+      if (running.length) return { action: "skip", reason: `checks still running: ${running.join(", ")}` };
       return { action: "merge", reason: "required checks green and up to date with main" };
     case "unstable":
       if (blocking.length) return { action: "label", reason: `failing checks: ${blocking.join(", ")}` };
-      return { action: "merge", reason: `only non-blocking checks are red (${failedChecks.join(", ")})` };
+      if (running.length) return { action: "skip", reason: `checks still running: ${running.join(", ")}` };
+      return { action: "merge", reason: `only non-blocking checks are red (${failedChecks.join(", ") || "none"})` };
     case "behind":
       if (tokenKind === "pat") return { action: "update", reason: "behind main; merging main in so checks rerun" };
       return { action: "label", reason: "behind main; GITHUB_TOKEN pushes do not rerun CI, so a session must update it" };
@@ -126,12 +129,14 @@ async function pullWithState(client, number) {
   return json;
 }
 
-async function failedChecksFor(client, sha) {
+async function checksFor(client, sha) {
   const { status, json } = await client.checkRuns(sha);
-  if (status !== 200) return [];
-  return (json.check_runs || [])
-    .filter((c) => c.status === "completed" && FAILED_CONCLUSIONS.has(c.conclusion))
-    .map((c) => c.name);
+  if (status !== 200) return { failedChecks: [], pendingChecks: [] };
+  const runs = json.check_runs || [];
+  return {
+    failedChecks: runs.filter((c) => c.status === "completed" && FAILED_CONCLUSIONS.has(c.conclusion)).map((c) => c.name),
+    pendingChecks: runs.filter((c) => c.status !== "completed").map((c) => c.name),
+  };
 }
 
 async function act(client, pr, decision, dry) {
@@ -179,8 +184,8 @@ async function main() {
   const rows = [];
   for (const summary of await client.openPulls()) {
     const pr = await pullWithState(client, summary.number);
-    const failedChecks = await failedChecksFor(client, pr.head.sha);
-    const decision = decide(pr, { owner, tokenKind, failedChecks });
+    const { failedChecks, pendingChecks } = await checksFor(client, pr.head.sha);
+    const decision = decide(pr, { owner, tokenKind, failedChecks, pendingChecks });
     const outcome = await act(client, pr, decision, dry);
     rows.push({ number: pr.number, title: pr.title, state: pr.mergeable_state, action: decision.action, reason: decision.reason, outcome });
     console.log(`#${pr.number} [${pr.mergeable_state}] ${decision.action}: ${decision.reason} -> ${outcome}`);

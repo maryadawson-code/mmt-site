@@ -55,6 +55,12 @@ describe("pr-keeper decide()", () => {
     expect(decide(base({ mergeable_state: "blocked" }), ctx({ failedChecks: ["help-widget-answers"] })).action).toBe("skip");
   });
 
+  it("never merges while a blocking check is still running, even on clean or unstable", () => {
+    expect(decide(base({ mergeable_state: "clean" }), ctx({ pendingChecks: ["build-check"] })).action).toBe("skip");
+    expect(decide(base({ mergeable_state: "unstable" }), ctx({ pendingChecks: ["build-check"] })).action).toBe("skip");
+    expect(decide(base({ mergeable_state: "unstable" }), ctx({ pendingChecks: ["Header rules - curious-pony-0dec76"] })).action).toBe("merge");
+  });
+
   it("skips an unknown or missing mergeable_state", () => {
     expect(decide(base({ mergeable_state: "unknown" }), ctx()).action).toBe("skip");
     expect(decide(base({ mergeable_state: null }), ctx()).action).toBe("skip");
