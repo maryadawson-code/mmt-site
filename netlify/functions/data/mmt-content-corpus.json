@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T12:54:07.879Z",
-  "total": 655,
+  "generated_at": "2026-12-14T20:26:15.285Z",
+  "total": 657,
   "counts": {
-    "articles": 153,
-    "friday_briefs": 58,
+    "articles": 154,
+    "friday_briefs": 59,
     "monthly_briefs": 4,
     "contracts": 70,
     "capture_intel": 30,
@@ -2787,6 +2787,29 @@
       "premium": false
     },
     {
+      "id": "article-the-answer-key",
+      "type": "article",
+      "title": "The Answer Key",
+      "slug": "the-answer-key",
+      "date": "2026-12-11",
+      "description": "A notice posted December 3 asks industry to help the Walter Reed Army Institute of Research and Vanderbilt teach a model to recognize adjustment disorder, the most frequently diagnosed mental health condition in the active-duty force, from records the Military Health System already keeps. Responses are due December 17. Followed forward, the notice shows how the next clinical AI could reach a military exam room, and what it will be graded against on the way.",
+      "tags": [
+        "artificial intelligence",
+        "clinical decision support",
+        "behavioral health",
+        "adjustment disorder",
+        "WRAIR",
+        "Military Health System",
+        "MHS GENESIS",
+        "suicide prevention",
+        "sources sought",
+        "federal acquisition"
+      ],
+      "url": "/newsletter/the-answer-key/",
+      "excerpt": "The Answer Key A notice posted December 3 asks industry to help the Walter Reed Army Institute of Research and Vanderbilt teach a model to recognize adjustment disorder, the most frequently diagnosed mental health condition in the active-duty force, from records the Military Health System already keeps. Responses are due December 17. Followed forward, the notice shows how the next clinical AI could reach a military exam room, and what it will be graded against on the way. Friends, The Army's data describe two soldiers. One is in the first four years of an enlistment, and sometime in the past month a clinician entered a code in the record for trouble in a marriage. The other is a senior noncommissioned officer somewhere between year 17 and year 20, with retirement in view. A study of Regular Army enlisted soldiers published in June found those were the two points in a career when a first diagnosis of adjustment disorder was most likely. For 63.7 percent of the soldiers who received one, it was the first mental health diagnosis of their service. [1] Adjustment disorder is the diagnosis for someone struggling after a specific stressor, with symptoms that are real and fall short of another disorder. It is the most frequently diagnosed mental health condition among active-duty service members, at 27.3 percent of new mental health diagnoses from 2021 through 2025. [2][3] What follows it splits three ways. In a study of 10,720 service members with a new diagnosis, 43.7 percent carried no diagnosis at follow-up, 8.9 percent had the chronic form, and 24.3 percent had been moved to a different psychiatric diagnosis. [4] Earlier Army research found that soldiers with the diagnosis carry a suicide risk nearly five times higher. [1] At the first visit, a provider with a full schedule cannot see which of those roads the soldier across the desk is on. On December 3 the Defense Health Agency's medical research contracting office at Fort Detrick posted a request for help building something that might. Its subject line reads \"Artificial Intelligence Machine Learning Tool to Predict Adjustment Disorder (AjD) with Vanderbilt.\" The work belongs to the Walter Reed Army Institute of Research's western branch, WRAIR-West, at Joint Base Lewis-McChord. The request describes an algorithm that reads records the Military Health System already keeps, estimates which service members have the condition, and shows \"differential diagnostic performance relative to related conditions\" such as PTSD. It names \"diagnostic decision complexity\" and \"high provider burden\" as what stands in the way today. DefenseScoop reported the notice on December 7. Responses are due December 17 in no more than five pages, the base year would start March 22, 2027, and no dollar figure is published. [2][5] The department named the need itself. In a report covering 2018, DHA's psychological health center ranked the research gaps on this condition and put prevention first and long-term trajectories second. [6] The notice is easy to pass over. DHA's first annual report on its AI work lists more than 400 projects and use cases, and few of them can be followed from the outside. [7] This one can. The partner has taken a model down this road once before and published each step, and read against that record the notice shows how a clinical model travels from a research contract to a provider's screen. On the ladder from Tuesday's issue it sits on the second rung, where the AI sorts and a person decides. [8] Four things decide whether a tool like this helps those two soldiers: what it learns from, how it is tested, what the provider sees, and what the result can be used for. The first is the least visible. A model learns from cases where the answer is already written down, and that answer key sets the ceiling on everything built from it. For this diagnosis the department holds two. Nashville, then Portsmouth In 2023 a team from Vanderbilt University Medical Center published a test of a suicide-risk model built on its own civilian patients in Nashville, run against the records of 260,583 active-duty sailors seen at Naval Medical Center Portsmouth's clinics. The question was whether a model raised in one health system would hold up in another, on a population it was never built for. It held up well enough to use. Unchanged, it scored 0.77 on the standard measure of how well a model ranks risk, a level the team called feasible for clinical deployment. Retrained on Navy records it reached 0.92, and military-specific variables added a little more. [9] The paper cautions that the retrained figures run more optimistic than the outside test. Even so, the gain points one way: a model does its best work on the population whose records it learned from. Portsmouth was the third of four stages, and each left a paper behind. The team first built the model on past records, and it has run across Vanderbilt's hospital system since June 2019, reading the diagnostic codes, medications, visit history, and demographics already in the chart. [10] They ran it silently on live patients to see whether its predictions came true, which is what researchers mean by prospective validation. [11] They took it to the Navy. Then they ran a randomized trial of how the result reaches a clinician. [12] The Navy stage bears most on this notice. The team drew on four Military Health System data sources covering inpatient, outpatient, purchased-care, and theater records from 2007 through 2017. [9] Its design work in military primary care, with site visits and focus groups, was funded in part through the department's Military Suicide Research Consortium and overseen by a Navy review board. [13] A civilian research team has already learned its way around military health data once. WRAIR-West's project points straight at that record. A National Academies fellowship listing for a postdoctoral position at Lewis-McChord gives the effort a name, \"Early and Accurate Prediction of Adjustment Disorder (AjD) with Scalable AI/ML,\" and describes it as a collaboration between WRAIR-West and Vanderbilt University Medical Center. Its three references are the Vanderbilt team's 2021 prospective validation, the 2023 Navy study, and the 2025 alert trial. The listing describes a \"multi-site\" project drawing on \"multi-modal clinical and administrative military databases,\" names the model types to be tried, from penalized regression to random forests to neural networks, and sets the aim as \"rapid, objective, and equitable early-screening support that reduces provider burden.\" [11] That history makes sense of two phrases in the request. The algorithm is to be \"trained and prospectively validated on a large, retrospective cohort\" of service member records, and the contractor is to \"modify the software code to run the intervention study.\" [2] A retrospective cohort is past data, and prospective validation looks forward. I read the plan as following Vanderbilt's stages: build on the past, test forward, then test the alert. The notice does not define the forward test or name a study site, and the solicitation is the place to say where it runs, for how long, and what providers see while it does. The calendar gives all of it three years at most. The base year runs to March 21, 2028, and two one-year options carry the work to March 2030. [2] The method arrives with seven years of evidence behind it. What it is being pointed at is new. The answer key A suicide-risk model is graded against an event that later appears in the record or does not. Adjustment disorder gives a model a softer target, because the answer is a provider's judgment recorded as a code. It is a diagnosis of exclusion, which means it cannot be given if the criteria for a closely related condition are met. It runs on a clock, with symptoms that have to begin within one month of the stressor under the international classification and within three months under the American one. [14] For about one in four service members ",
+      "premium": false
+    },
+    {
       "id": "brief-capture-corner-2026-04-29",
       "type": "premium_brief",
       "title": "DHA Reorganization: Sixteen Changes, Five That Move Your Pipeline",
@@ -3552,6 +3575,21 @@
       "premium": true
     },
     {
+      "id": "brief-capture-corner-2026-12-11",
+      "type": "premium_brief",
+      "title": "Who Checks the Answer Key",
+      "slug": "capture-corner-2026-12-11",
+      "date": "2026-12-11",
+      "description": "Who Checks the Answer Key The WRAIR-West adjustment disorder notice item by item, the response rules for December 17, the project record behind it, the partner's federal award history, two acquisition",
+      "tags": [
+        "premium",
+        "friday-brief"
+      ],
+      "url": "/premium/briefs/capture-corner-2026-12-11.html",
+      "excerpt": "Who Checks the Answer Key The WRAIR-West adjustment disorder notice item by item, the response rules for December 17, the project record behind it, the partner's federal award history, two acquisition structures that fit the text, the contractor tasks still open, the field, and the calendar to March 2030 This issue is the companion to \"The Answer Key.\" The public piece follows one research notice from WRAIR-West as an example of how clinical AI could travel from a research contract to the exam room. This brief reads the same notice as a buy and adds what the public piece leaves out: the notice's terms item by item, the response rules, the partner's federal award history, the two acquisition structures that fit the text, the contractor tasks that remain open, and the calendar. Capture Corner is the premium BD intelligence companion to Mission Meets Tech. Independent analysis. Not a recommendation, not vendor advocacy, not capture material. Built for federal health BD, capture, and proposal leaders who need analytical depth, not headlines. This issue is the companion to \"The Answer Key.\" The public piece follows one research notice from WRAIR-West as an example of how clinical AI could travel from a research contract to the exam room. This brief reads the same notice as a buy and adds what the public piece leaves out: the notice's terms item by item, the response rules, the partner's federal award history, the two acquisition structures that fit the text, the contractor tasks that remain open, and the calendar. The suggestions in the public piece about the solicitation and the concept documents are the author's. They are not WRAIR-West or DHA requirements, and this brief does not handicap them. Companies and institutions are named where they are the subject of the public record or the source of a cited study or statement, and company figures are company-reported unless a study is cited. Nothing here is a view on how any open requirement should be written. Status as of December 10, 2026 SAM.gov labels the notice \"Sources Sought (Updated).\" The attachment calls itself \"strictly a Request for Information.\" This brief calls it the notice. It was posted December 3 and updated December 4, and the original attachment was replaced with a larger file in the update. [CC1] Responses are due by 10:00 a.m. Eastern on Thursday, December 17, by email to the two contracting contacts on the notice, in no more than five pages of 12-point type. The notice states that \"No questions will be addressed.\" [CC1] No dollar value, contract type, or acquisition strategy is published. No set-aside is used. [CC1] The notice names Vanderbilt University Medical Center (VUMC) as the collaborator and says \"VUMC's lead researcher will work closely with WRAIR-WEST.\" It states no sole-source intent and does not say whether VUMC would hold the award or work with a separate prime. [CC1] No amendment, extension, solicitation, or justification for a directed award has posted since the December 4 update, per an aggregator listing checked December 10. The stated base period begins March 22, 2027. [CC1] No public comment on the notice from WRAIR-West, VUMC, or DHA was found. The one news report quotes only the notice. [CC2] 1. The picture at a glance Field Detail Notice PANDHA-27-P-0000_051954, \"Artificial Intelligence Machine Learning Tool,\" sources sought, posted December 3, 2026, updated December 4. Subject line of the attachment: \"Artificial Intelligence Machine Learning Tool to Predict Adjustment Disorder (AjD) with Vanderbilt\" [CC1] Buyer and user DHA Medical Research and Development Contracting Division 1, Fort Detrick, for the Walter Reed Army Institute of Research - WEST (WRAIR-West) [CC1] Codes NAICS 541715; PSC AJ12, General Science and Technology R&D, Applied Research; \"No Set aside used.\" The general size standard for 541715 is 1,000 employees, per an aggregator citing SBA [CC1][CC3] Period Base March 22, 2027, to March 21, 2028; two one-year options through March 21, 2030 [CC1] Place The attachment says \"the contractor's facility\" and names no study sites. The SAM.gov listing field says Joint Base Lewis-McChord, Washington [CC1] Value None published in the listing or the attachment [CC1] Data A \"large, retrospective cohort of ADSM records,\" routinely collected \"clinical and administrative data,\" and \"behavioral health data that is already collected as part of standard care practice\" [CC1] Deliverable A \"foundational Knowledge Product (KP)\": the validated algorithm with a refined concept of operations and concept of employment, \"with a potential to scale up\" [CC1] Named partner VUMC, which the notice says \"possesses the infrastructure, regulatory experience, and technical personnel necessary to receive, store, process, and analyze approved datasets\" [CC1] Method lineage VUMC's suicide-risk model: live in its hospital system since June 2019; tested on 260,583 Navy service members in a 2023 study, scoring 0.77 unchanged and 0.92 after retraining on Navy data; alert design tested in a randomized trial at three neurology clinics [CC4][CC5] Related department work The Uniformed Services University's adjustment disorder program, about $4 million, with a $2.9 million study funded 2023 through 2026 to validate the ADNM-20-MIL questionnaire. Its current trial targets 60 participants and is listed through January 2028. The notice does not mention it [CC6] Response 10:00 a.m. Eastern, Thursday, December 17, 2026; email; five pages, 12-point type; \"No questions will be addressed\" [CC1] Confidence: High on the notice terms, which are quoted from the SAM.gov listing and attachment as carried in the research record; the attachment was not re-read for this brief. High on the peer-reviewed studies as cited. Medium on the award history, which rests on one USAspending query and one aggregator record. Low on the size standard, which comes from an aggregator, and on company-reported figures. Analytical on every read. The lead finding for a capture team The partner is named and the prime is not. The subject line says \"with Vanderbilt,\" and the notice credits VUMC with the data environment and the people. It does not say who signs the contract. Two structures fit the text. A directed award to VUMC and a competed prime that works with VUMC are both consistent with what is posted. Section 5 sets them side by side. Compute is spoken for. Secure storage, processing, and analysis are assigned to VUMC. The tasks left to a contractor are agreements and approvals, variable engineering, external validation, the concept documents, and code for the intervention study. The deliverable is a knowledge product. It ends in recommendations for integration and scale. No follow-on, transition sponsor, or fielding program is named. Five pages, no questions. The response is the only channel to the contracting office before the deadline. The award history points to a first. No prior DHA or Army contract to VUMC for AI, record-based prediction, or behavioral health informatics was found. Section 4 has the record. 2. The notice, item by item Confidence: High on each quoted term. Analytical on the reads. Item What the notice says Read Subject line \"Artificial Intelligence Machine Learning Tool to Predict Adjustment Disorder (AjD) with Vanderbilt\" The research partner was chosen before market research closed Partner's role VUMC \"possesses the infrastructure, regulatory experience, and technical personnel necessary to receive, store, process, and analyze approved datasets while complying with all applicable privacy and data protection requirements.\" The requirement also says \"VUMC's lead researcher will work closely with WRAIR-WEST\" and states no sole-source intent Secure computing, data governance, and the core modeling team are accounted for. A response that leads with compute answers a question the notice has closed Self-description \"This proposal addresses these critical gaps\" The notice uses \"proposal\" for its own text, whic",
+      "premium": true
+    },
+    {
       "id": "brief-decision-assurance-2026-11-13",
       "type": "premium_brief",
       "title": "Who Proves the Decision Was Right",
@@ -3772,7 +3810,7 @@
       "type": "contract_intel",
       "title": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "slug": "dha-data-governance-data-methods-and-strategy-ht001126ce015-",
-      "date": "2026-12-09",
+      "date": "2026-12-13",
       "description": "Update Oct 19, 2026: awarded. USASpending carries contract HT001126CE015 to Taurian Consulting 2 LLC (the Guidehouse and ReefPoint joint venture I reported in the Sep 11, 2026 brief) at $8,466,696, period Feb 25, 2026 to Jun 28, 2027, NAICS",
       "tags": [
         "Defense Health Agency (DHA)",
@@ -3925,7 +3963,7 @@
       "type": "contract_intel",
       "title": "VA IE&O (TISTA, task order 36C10B26F0468)",
       "slug": "va-ie-o-tista-task-order-36c10b26f0468-",
-      "date": "2026-12-09",
+      "date": "2026-12-13",
       "description": "Update Oct 5, 2026: OrangeSlices reported on Oct 2, 2026 that TISTA Science and Technology won a 5-year VA IE&O award, task order 36C10B26F0468 at about $164.1M, over 14 other bidders, alongside a separate SCM DSO award (36C10B26F0452, abou",
       "tags": [
         "Department of Veterans Affairs / VA TAC",
@@ -4076,7 +4114,7 @@
       "type": "contract_intel",
       "title": "VA Health Connect / IHT 2.0",
       "slug": "va-health-connect-iht-2-0",
-      "date": "2026-12-09",
+      "date": "2026-12-13",
       "description": "Update Oct 5, 2026: OrangeSlices reports that the IHT 2.0 protest forced VHA to award sole-source bridges for continuity, including a health informatics professional and technical services bridge to SDVOSB Rock Ferry dba MD Informatix and a",
       "tags": [
         "Department of Veterans Affairs / VHA",
@@ -4433,7 +4471,7 @@
       "type": "contract_intel",
       "title": "Swingtide — Market Intelligence Support",
       "slug": "swingtide-market-intelligence-support",
-      "date": "2026-12-09",
+      "date": "2026-12-13",
       "description": "Update Aug 17, 2026: Swingtide Inc awarded a 10-month DHA PEO DHMS Market Intelligence Support Services contract, HT003826CE001, $745,000, single bidder, posted January 2026. Market intelligence support, ~$745K, awarded Jan 2026. Solicitati",
       "tags": [
         "Defense Health Agency",
@@ -4552,7 +4590,7 @@
       "type": "contract_intel",
       "title": "IHS Four Directions Warehouse (4DW) — Clinical Data Repository",
       "slug": "ihs-four-directions-warehouse-4dw-clinical-data-repository",
-      "date": "2026-12-09",
+      "date": "2026-12-13",
       "description": "Update Aug 17, 2026: Cherokee Nation Integrated Health, LLC won the IHS 4DW modernization contract (140D0424C0039), $36,367,134.84, PoP Sept 24, 2024 to Sept 23, 2029; ISBEE set-aside. IHS Health IT Modernization program contract for develo",
       "tags": [
         "Indian Health Service (IHS) / HHS",
@@ -10936,7 +10974,7 @@
       "type": "cso_aoi",
       "title": "DHA Enterprise-Wide Commercial Solutions Opening (HT003826SC005)",
       "slug": "dha-enterprise-wide-cso-ht003826sc005",
-      "date": "2026-12-09",
+      "date": "2026-12-12",
       "description": "Usable by any current or future PAE or PMO across the DHA enterprise: Medical Digital Solutions, Medical Services, Medical Products.",
       "tags": [
         "cso",
@@ -10953,7 +10991,7 @@
       "type": "cso_aoi",
       "title": "HT003826SC005 AoI HT003826SC005-AOI0001: PAE Medical Digital Solutions End User Services (EUS): Application, Workflow, Adoption, and Change Support (AWACS)",
       "slug": "dha-enterprise-wide-cso-ht003826sc005-aoi-ht003826sc005-aoi0001",
-      "date": "2026-12-09",
+      "date": "2026-12-12",
       "description": "First requirement competed under the enterprise CSO. PAE MDS (the seat succeeding PEO DHMS) is moving end user services for its portfolio from legacy labor-intensive support contracts to a unified outcome-based delivery model across 11 user",
       "tags": [
         "cso",
@@ -10971,7 +11009,7 @@
       "type": "cso_aoi",
       "title": "DHA PARATUS (Profiling Action and Readiness Tracking Unified System) Commercial Solutions Opening (HT003826SC004)",
       "slug": "dha-paratus-cso-ht003826sc004",
-      "date": "2026-12-09",
+      "date": "2026-12-12",
       "description": "Third DHA CSO on file beside HT003826SC005 and HT003825SC001. Scope beyond AoI 1 is not stated in the notice read on 2026-10-19; the CSO's active dates are pending.",
       "tags": [
         "cso",
@@ -10988,7 +11026,7 @@
       "type": "cso_aoi",
       "title": "HT003826SC004 AoI 1: Periodic Health Assessment Modernization",
       "slug": "dha-paratus-cso-ht003826sc004-aoi-1",
-      "date": "2026-12-09",
+      "date": "2026-12-12",
       "description": "First and so far only AoI under PARATUS. Four-day response window, July 23 to July 27 2026. Award not verified as of October 19 2026; the notice does not state a PSC, a set-aside or a value.",
       "tags": [
         "cso",
@@ -11113,7 +11151,7 @@
       "type": "cso_aoi",
       "title": "PEO DHMS Innovation Solutions CSO (HT003826SC001)",
       "slug": "dha-peo-dhms-workforce-3-0-wf3-idiq",
-      "date": "2026-12-09",
+      "date": "2026-12-12",
       "description": "NAICS 541618. Tracked because DHA is migrating discrete, project-scoped work off the Workforce 3.0 IDIQ into this CSO and HT003825SC001. OCI mitigation is a defined Phase 1a proposal element rather than a bar to entry.",
       "tags": [
         "cso",
