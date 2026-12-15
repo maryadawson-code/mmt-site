@@ -98,20 +98,13 @@ Medicare Advantage Rates & Statistics
 Medicare-Medicaid coordination
 Back to menu
 section title h3
+Medicare-Medicaid Coordination Overview
 Qualified Medicare beneficiary program
-Resources
-Qualified Medicare beneficiary program
-Spotlight
-Events
 Financial alignment initiative
-Initiative to reduce avoidable hospitalizations
-Reports & Guidance
 Program of All-Inclusive Care for the Elderly (PACE)
-Reporting Fraud
 Resources for Medicare-Medicaid plans
-Resources for State Medicaid Agencies
-Healthcare Fraud Prevention Partnership
-Clinical Templates
+Medicaid Integrity Institute
+Integrated care resources
 Appeals & grievances
 Back to menu
 section title h3
@@ -187,6 +180,7 @@ Medicare Prescription Payment Plan
 Coordination of benefits & recovery
 Back to menu
 section title h3
+Insurer services
 Overview
 Mandatory Insurer Reporting for Group Health Plans (GHP)
 Mandatory insurer reporting (NGHP)
@@ -195,7 +189,6 @@ Attorney services
 Beneficiary services
 COBA Trading Partners
 Employer services
-Insurer services
 Prescription drug assistance programs
 Provider services
 Settlements
@@ -203,6 +196,12 @@ Back to menu
 section title h3
 Jimmo Settlement
 Ryan Settlement
+Program Integrity
+Back to menu
+section title h3
+Clinical Templates
+Healthcare Fraud Prevention Partnership
+Medicaid Integrity Institute
 Medicaid/CHIP
 Back to main menu
 section title h2
@@ -215,10 +214,13 @@ Visit CHIP.gov
 Medicare-Medicaid Coordination
 Back to menu
 section title h3
-Integrated care resources
-Initiative to reduce avoidable hospitalizations
+Medicare-Medicaid Coordination Overview
+Qualified Medicare beneficiary program
 Financial alignment initiative
+Program of All-Inclusive Care for the Elderly (PACE)
+Resources for Medicare-Medicaid plans
 Medicaid Integrity Institute
+Integrated care resources
 RG-Placeholder-1
 IC-Placeholder-2
 Community engagement support
@@ -341,6 +343,7 @@ Electronic Prior Authorization
 Back to menu
 section title h3
 Overview
+Employer Statement of Support
 Flu
 Back to menu
 section title h3
@@ -508,11 +511,11 @@ Instagram.com/drozcms
 Linkedin.com/showcase/administrator-oz
 Administration
 Rebekah Armstrong
-Chief of Staff
+Deputy Administrator & Chief of Staff
 Stephanie Carlton
 Deputy Administrator, Chief Clinical AI Officer
 John Brooks
-Deputy Administrator and Director
+Deputy Administrator & Director of Medicare
 Kimberly Brandt
 Deputy Administrator & Chief Operating Officer
 John Czajkowski
@@ -520,17 +523,14 @@ Deputy Chief Operating Officer
 Offices
 Office of the Administrator
 Office of the Actuary
-Office of Healthcare Experience and Interoperability
 Office of Communications
 Office of Enterprise Data & Analytics
 Federal Coordinated Health Care Office
 Office of Legislation
-Office of Minority Health
 Office of Program Operations & Local Engagement
 Office of Strategic Operations & Regulatory Affairs
 Operations
 Chief Operating Officer
-Digital Service at CMS
 Emergency Preparedness & Response Operations
 Office of Acquisition & Grants Management
 Office of Financial Management
@@ -580,9 +580,9 @@ No Fear Act
 Inspector General
 USA.gov
 Connect with CMS
-Linkedin link
-Youtube link
-Facebook link
-Twitter link
+Linkedin
+Youtube
+Facebook
+Twitter
 A federal government website managed and paid for by the U.S. Centers for Medicare & Medicaid Services.
 7500 Security Boulevard, Baltimore, MD 21244

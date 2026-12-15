@@ -18,7 +18,7 @@ Home
 Staff Biographies
 An index of VA senior leadership with links to their biographies. This does not provide contact information.
 Staff Biographies Department of Veterans Affairs (smw) 2026-05-11T08:54:56-04:00
-115 Biographies
+111 Biographies
 Biography Search
 Search content
 Clear
@@ -58,6 +58,7 @@ Office of Small and Disadvantaged Business Utilization
 Office of the Secretary
 Center for Faith
 Office of Survivors Assistance
+Office of the Deputy Secretary
 Office of Tribal Government Relations (OTGR)
 VA History Office
 Veterans Experience Office (VEO)
@@ -65,7 +66,6 @@ Veterans Benefits Administration (VBA)
 Automated Benefits Delivery
 Office of Business Integration
 Chief of Staff
-Office of Financial Management
 Office of Performance Analysis and Integrity
 Field Operations
 Policy and Oversight
@@ -129,7 +129,7 @@ Pete Kasperowicz
 Assistant Secretary for the Office of Public and Intergovernmental Affairs
 Office of Public and Intergovernmental Affairs
 Paul R. Lawrence, Ph.D.
-Performing the Delegable Duties of the Assistant Secretary for Information and Technology and Chief Information Officer
+Deputy Secretary of Veterans Affairs
 Office of the Secretary
 Cheryl L. Mason
 Inspector General
@@ -142,7 +142,7 @@ Operations, Security, and Preparedness (OSP)
 Richard F. Topping
 Assistant Secretary for Management and Chief Financial Officer
 Office of the Secretary
-Load more biographies (95)
+Load more biographies (91)
 We’re here anytime, day or night - 24/7
 If you are a Veteran in crisis
 or concerned about one, connect with our caring, qualified responders for confidential help. Many of
