@@ -83,6 +83,7 @@ Mary's voice: warm but fierce, story-first, conversational, technical but access
 - MMT's own published briefs are an in-repo source for correcting tracker status.
 - Frontmatter titles containing a colon must be quoted (gray-matter silently skips them).
 - A GAO Sustain entry's `decision_url` is the gao.gov permalink of a sustained decision; trade press is not the decision and a denial never goes in the tracker (`scripts/validate-gao-sustain.js` gates the build). A partial forecast re-pull records `_schema.reverified` so the corpus dates each row by its own pull. Every date gate, validators included, reads `scripts/lib/publish-gate.js`.
+- A passed deadline in `data/cr-deadlines.json` carries an `outcome` (as_of, source_url, text) within five days, `appropriations_status.fy27_status_as_of` is never older than a passed cliff, and the next cliff is always listed; `scripts/validate-cr-deadlines.js` gates the build (2026-12-17: the December 11 CR cliff sat six days unrecorded under a red freshness warning).
 - `state-medicaid.json` fields fill only through `scripts/merge-state-medicaid-research.js` (https source, retrieved date, `As of` suffix, out of `pending`); a field no source supports stays null and says not yet covered.
 
 ## Platform rules (do not regress)
