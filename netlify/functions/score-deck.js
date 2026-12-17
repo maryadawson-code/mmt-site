@@ -74,6 +74,19 @@ function officeparserText(parsed) {
     return typeof t === "string" ? t : null;
   }
   if (typeof parsed.content === "string") return parsed.content;
+  // officeparser 8.x: content is an array of blocks ({ type, text, children }).
+  if (Array.isArray(parsed.content)) {
+    const parts = [];
+    const walk = (node) => {
+      if (!node || typeof node !== "object") return;
+      if (typeof node.text === "string" && node.text.trim()) { parts.push(node.text); return; }
+      if (Array.isArray(node.children)) node.children.forEach(walk);
+      if (Array.isArray(node.rows)) node.rows.forEach(walk);
+      if (Array.isArray(node.cells)) node.cells.forEach(walk);
+    };
+    parsed.content.forEach(walk);
+    return parts.length ? parts.join("\n") : null;
+  }
   return null;
 }
 
@@ -101,7 +114,7 @@ async function extractText(base64Data, resolvedType) {
     //
     // Unwrapped defensively so this cannot break again on either side of an
     // officeparser upgrade: a plain string passes through, otherwise take
-    // toText() (6.x and 7.x) and fall back to content.
+    // toText() (6.x and 7.x), a content string, or 8.x's block array.
     const parsed = await officeparser.parseOffice(buffer);
     return officeparserText(parsed);
   }
