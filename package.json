@@ -30,7 +30,7 @@
   "dependencies": {
     "@netlify/blobs": "^11.0.3",
     "@sentry/node": "^10.65.0",
-    "@supabase/supabase-js": "^2.116.0",
+    "@supabase/supabase-js": "^2.120.0",
     "bcryptjs": "^3.0.3",
     "gray-matter": "^4.0.3",
     "mammoth": "^1.13.0",

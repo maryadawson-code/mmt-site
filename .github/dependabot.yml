@@ -15,3 +15,8 @@ updates:
       # migration PR moves the build to @tailwindcss/cli.
       - dependency-name: "tailwindcss"
         update-types: ["version-update:semver-major"]
+      # A Stripe SDK major pins a new Stripe API version; checkout, webhooks
+      # and billing are revenue code and move only by a migration PR verified
+      # in Stripe test mode, never by an unattended bump.
+      - dependency-name: "stripe"
+        update-types: ["version-update:semver-major"]
