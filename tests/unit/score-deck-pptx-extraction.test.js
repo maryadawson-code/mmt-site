@@ -49,6 +49,27 @@ const v7Result = (text) => ({
   to: () => text,
 });
 
+describe("officeparserText against the installed officeparser (no mock)", () => {
+  it("parseOffice on a real .docx resolves to something officeparserText turns into a string", async () => {
+    const officeparser = require_("officeparser");
+    const { readFileSync } = await import("node:fs");
+    const buffer = readFileSync(join(REPO, "tests", "fixtures", "officeparser-smoke.docx"));
+    const parsed = await officeparser.parseOffice(buffer);
+    const text = officeparserText(parsed);
+    expect(typeof text).toBe("string");
+    expect(text).toContain("Hello MMT smoke test");
+  });
+
+  it("unwraps the 8.x block array shape", () => {
+    const v8 = { type: "pptx", content: [
+      { type: "paragraph", text: "Slide one", children: [{ type: "text", text: "Slide one" }] },
+      { type: "table", rows: [{ cells: [{ children: [{ type: "text", text: "cell" }] }] }] },
+    ] };
+    expect(officeparserText(v8)).toBe("Slide one\ncell");
+    expect(officeparserText({ content: [] })).toBeNull();
+  });
+});
+
 describe("officeparserText unwraps parseOffice results", () => {
   it("unwraps the officeparser 6.x result object", () => {
     expect(officeparserText(v6Result("DHA Data Governance SOW"))).toBe("DHA Data Governance SOW");
