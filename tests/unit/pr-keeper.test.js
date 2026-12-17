@@ -56,6 +56,14 @@ describe("pr-keeper decide()", () => {
     expect(decide(base({ mergeable_state: "unstable" }), ctx({ failedChecks: [...soft, "lint"] })).action).toBe("label");
   });
 
+  it("re-requests empty check suites when blocked with the required check green", () => {
+    const green = ctx({ passedChecks: ["test", "lint", "build-check"], emptySuites: 3 });
+    expect(decide(base({ mergeable_state: "blocked" }), green).action).toBe("rerequest");
+    expect(decide(base({ mergeable_state: "blocked" }), ctx({ passedChecks: ["lint"], emptySuites: 3 })).action).toBe("skip");
+    expect(decide(base({ mergeable_state: "blocked" }), ctx({ passedChecks: ["test"], emptySuites: 0 })).action).toBe("skip");
+    expect(decide(base({ mergeable_state: "blocked" }), ctx({ passedChecks: ["test"], emptySuites: 2, pendingChecks: ["build-check"] })).action).toBe("skip");
+  });
+
   it("waits on blocked while checks run, labels once a blocking check failed", () => {
     expect(decide(base({ mergeable_state: "blocked" }), ctx()).action).toBe("skip");
     expect(decide(base({ mergeable_state: "blocked" }), ctx({ failedChecks: ["test"] })).action).toBe("label");
