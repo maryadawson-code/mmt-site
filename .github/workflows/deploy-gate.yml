@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # pr-keeper starts this on a branch it has just brought up to date with main.
+  workflow_dispatch:
 
 jobs:
   build-check:

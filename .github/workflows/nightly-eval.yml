@@ -21,12 +21,53 @@ on:
         default: "https://missionmeetstech.com/.netlify/functions/premium-assistant"
         required: false
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   run-eval:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      # The eval failed every night from 2026-12-03 to 2026-12-17 for want of
+      # this secret, and nothing outside the Actions tab said so. A missing
+      # key now opens one issue (deduplicated by title) and fails the run
+      # with the fix in the log.
+      - name: Check the eval key is configured
+        id: key
+        env:
+          KEY_PRESENT: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          if [ "$KEY_PRESENT" != "true" ]; then
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+            echo "::error::ANTHROPIC_API_KEY is not set in this repository's Actions secrets. Settings > Secrets and variables > Actions > New repository secret."
+          fi
+      - name: Open the one issue that names the missing secret
+        if: steps.key.outputs.missing == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "[MMT Watch] nightly eval cannot run: ANTHROPIC_API_KEY secret is missing";
+            const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "sentinel-alert", per_page: 100 });
+            if (open.data.some(i => i.title === title)) { console.log("issue already open"); return; }
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo, title, labels: ["sentinel-alert"],
+              body: [
+                "The nightly Ask MMT eval (`.github/workflows/nightly-eval.yml`) has no `ANTHROPIC_API_KEY` to score with, so every run fails before it starts. It has been failing this way since at least 2026-12-03.",
+                "",
+                "**Fix (repository owner only):** Settings > Secrets and variables > Actions > New repository secret, name `ANTHROPIC_API_KEY`, value an Anthropic API key. The next scheduled run (03:00 UTC) picks it up; `workflow_dispatch` runs it sooner.",
+                "",
+                "A session cannot add this: the Actions secrets API is not reachable from a cloud session, and no session holds the key.",
+                "",
+                `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              ].join("\n"),
+            });
+      - name: Stop when the key is missing
+        if: steps.key.outputs.missing == 'true'
+        run: exit 1
 
       - uses: actions/setup-node@v4
         with:
