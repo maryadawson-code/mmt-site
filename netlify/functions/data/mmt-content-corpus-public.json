@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T12:54:07.879Z",
-  "total": 310,
+  "generated_at": "2026-12-17T18:02:24.462Z",
+  "total": 311,
   "note": "Public subset of mmt-content-corpus.json (premium=false items only, entitlement-gated fields removed). For unauthenticated endpoints. Per Sprint C 2026-05-14 and 2026-11-15.",
   "counts": {
-    "articles": 153,
+    "articles": 154,
     "contracts": 70,
     "glossary": 52,
     "idiq_vehicles": 35
@@ -2779,6 +2779,29 @@
       "premium": false
     },
     {
+      "id": "article-the-answer-key",
+      "type": "article",
+      "title": "The Answer Key",
+      "slug": "the-answer-key",
+      "date": "2026-12-11",
+      "description": "A notice posted December 3 asks industry to help the Walter Reed Army Institute of Research and Vanderbilt teach a model to recognize adjustment disorder, the most frequently diagnosed mental health condition in the active-duty force, from records the Military Health System already keeps. Responses are due December 17. Followed forward, the notice shows how the next clinical AI could reach a military exam room, and what it will be graded against on the way.",
+      "tags": [
+        "artificial intelligence",
+        "clinical decision support",
+        "behavioral health",
+        "adjustment disorder",
+        "WRAIR",
+        "Military Health System",
+        "MHS GENESIS",
+        "suicide prevention",
+        "sources sought",
+        "federal acquisition"
+      ],
+      "url": "/newsletter/the-answer-key/",
+      "excerpt": "The Answer Key A notice posted December 3 asks industry to help the Walter Reed Army Institute of Research and Vanderbilt teach a model to recognize adjustment disorder, the most frequently diagnosed mental health condition in the active-duty force, from records the Military Health System already keeps. Responses are due December 17. Followed forward, the notice shows how the next clinical AI could reach a military exam room, and what it will be graded against on the way. Friends, The Army's data describe two soldiers. One is in the first four years of an enlistment, and sometime in the past month a clinician entered a code in the record for trouble in a marriage. The other is a senior noncommissioned officer somewhere between year 17 and year 20, with retirement in view. A study of Regular Army enlisted soldiers published in June found those were the two points in a career when a first diagnosis of adjustment disorder was most likely. For 63.7 percent of the soldiers who received one, it was the first mental health diagnosis of their service. [1] Adjustment disorder is the diagnosis for someone struggling after a specific stressor, with symptoms that are real and fall short of another disorder. It is the most frequently diagnosed mental health condition among active-duty service members, at 27.3 percent of new mental health diagnoses from 2021 through 2025. [2][3] What follows it splits three ways. In a study of 10,720 service members with a new diagnosis, 43.7 percent carried no diagnosis at follow-up, 8.9 percent had the chronic form, and 24.3 percent had been moved to a different psychiatric diagnosis. [4] Earlier Army research found that soldiers with the diagnosis carry a suicide risk nearly five times higher. [1] At the first visit, a provider with a full schedule cannot see which of those roads the soldier across the desk is on. On December 3 the Defense Health Agency's medical research contracting office at Fort Detrick posted a request for help building something that might. Its subject line reads \"Artificial Intelligence Machine Learning Tool to Predict Adjustment Disorder (AjD) with Vanderbilt.\" The work belongs to the Walter Reed Army Institute of Research's western branch, WRAIR-West, at Joint Base Lewis-McChord. The request describes an algorithm that reads records the Military Health System already keeps, estimates which service members have the condition, and shows \"differential diagnostic performance relative to related conditions\" such as PTSD. It names \"diagnostic decision complexity\" and \"high provider burden\" as what stands in the way today. DefenseScoop reported the notice on December 7. Responses are due December 17 in no more than five pages, the base year would start March 22, 2027, and no dollar figure is published. [2][5] The department named the need itself. In a report covering 2018, DHA's psychological health center ranked the research gaps on this condition and put prevention first and long-term trajectories second. [6] The notice is easy to pass over. DHA's first annual report on its AI work lists more than 400 projects and use cases, and few of them can be followed from the outside. [7] This one can. The partner has taken a model down this road once before and published each step, and read against that record the notice shows how a clinical model travels from a research contract to a provider's screen. On the ladder from Tuesday's issue it sits on the second rung, where the AI sorts and a person decides. [8] Four things decide whether a tool like this helps those two soldiers: what it learns from, how it is tested, what the provider sees, and what the result can be used for. The first is the least visible. A model learns from cases where the answer is already written down, and that answer key sets the ceiling on everything built from it. For this diagnosis the department holds two. Nashville, then Portsmouth In 2023 a team from Vanderbilt University Medical Center published a test of a suicide-risk model built on its own civilian patients in Nashville, run against the records of 260,583 active-duty sailors seen at Naval Medical Center Portsmouth's clinics. The question was whether a model raised in one health system would hold up in another, on a population it was never built for. It held up well enough to use. Unchanged, it scored 0.77 on the standard measure of how well a model ranks risk, a level the team called feasible for clinical deployment. Retrained on Navy records it reached 0.92, and military-specific variables added a little more. [9] The paper cautions that the retrained figures run more optimistic than the outside test. Even so, the gain points one way: a model does its best work on the population whose records it learned from. Portsmouth was the third of four stages, and each left a paper behind. The team first built the model on past records, and it has run across Vanderbilt's hospital system since June 2019, reading the diagnostic codes, medications, visit history, and demographics already in the chart. [10] They ran it silently on live patients to see whether its predictions came true, which is what researchers mean by prospective validation. [11] They took it to the Navy. Then they ran a randomized trial of how the result reaches a clinician. [12] The Navy stage bears most on this notice. The team drew on four Military Health System data sources covering inpatient, outpatient, purchased-care, and theater records from 2007 through 2017. [9] Its design work in military primary care, with site visits and focus groups, was funded in part through the department's Military Suicide Research Consortium and overseen by a Navy review board. [13] A civilian research team has already learned its way around military health data once. WRAIR-West's project points straight at that record. A National Academies fellowship listing for a postdoctoral position at Lewis-McChord gives the effort a name, \"Early and Accurate Prediction of Adjustment Disorder (AjD) with Scalable AI/ML,\" and describes it as a collaboration between WRAIR-West and Vanderbilt University Medical Center. Its three references are the Vanderbilt team's 2021 prospective validation, the 2023 Navy study, and the 2025 alert trial. The listing describes a \"multi-site\" project drawing on \"multi-modal clinical and administrative military databases,\" names the model types to be tried, from penalized regression to random forests to neural networks, and sets the aim as \"rapid, objective, and equitable early-screening support that reduces provider burden.\" [11] That history makes sense of two phrases in the request. The algorithm is to be \"trained and prospectively validated on a large, retrospective cohort\" of service member records, and the contractor is to \"modify the software code to run the intervention study.\" [2] A retrospective cohort is past data, and prospective validation looks forward. I read the plan as following Vanderbilt's stages: build on the past, test forward, then test the alert. The notice does not define the forward test or name a study site, and the solicitation is the place to say where it runs, for how long, and what providers see while it does. The calendar gives all of it three years at most. The base year runs to March 21, 2028, and two one-year options carry the work to March 2030. [2] The method arrives with seven years of evidence behind it. What it is being pointed at is new. The answer key A suicide-risk model is graded against an event that later appears in the record or does not. Adjustment disorder gives a model a softer target, because the answer is a provider's judgment recorded as a code. It is a diagnosis of exclusion, which means it cannot be given if the criteria for a closely related condition are met. It runs on a clock, with symptoms that have to begin within one month of the stressor under the international classification and within three months under the American one. [14] For about one in four service members ",
+      "premium": false
+    },
+    {
       "id": "contract-community-care-network-next-gen-ccn-ng-",
       "type": "contract_intel",
       "title": "Community Care Network Next Gen (CCN NG)",
@@ -2831,7 +2854,7 @@
       "type": "contract_intel",
       "title": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "slug": "dha-data-governance-data-methods-and-strategy-ht001126ce015-",
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "description": "Update Oct 19, 2026: awarded. USASpending carries contract HT001126CE015 to Taurian Consulting 2 LLC (the Guidehouse and ReefPoint joint venture I reported in the Sep 11, 2026 brief) at $8,466,696,",
       "tags": [
         "Defense Health Agency (DHA)",
@@ -2975,7 +2998,7 @@
       "type": "contract_intel",
       "title": "VA IE&O (TISTA, task order 36C10B26F0468)",
       "slug": "va-ie-o-tista-task-order-36c10b26f0468-",
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "description": "Update Oct 5, 2026: OrangeSlices reported on Oct 2, 2026 that TISTA Science and Technology won a 5-year VA IE&O award, task order 36C10B26F0468 at about $164.1M, over 14 other",
       "tags": [
         "Department of Veterans Affairs / VA TAC",
@@ -3119,7 +3142,7 @@
       "type": "contract_intel",
       "title": "VA Health Connect / IHT 2.0",
       "slug": "va-health-connect-iht-2-0",
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "description": "Update Oct 5, 2026: OrangeSlices reports that the IHT 2.0 protest forced VHA to award sole-source bridges for continuity, including a health informatics professional and technical services bridge to SDVOSB",
       "tags": [
         "Department of Veterans Affairs / VHA",
@@ -3455,7 +3478,7 @@
       "type": "contract_intel",
       "title": "Swingtide — Market Intelligence Support",
       "slug": "swingtide-market-intelligence-support",
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "description": "Update Aug 17, 2026: Swingtide Inc awarded a 10-month DHA PEO DHMS Market Intelligence Support Services contract, HT003826CE001, $745,000, single bidder, posted January 2026. Market intelligence support, ~$745K, awarded Jan",
       "tags": [
         "Defense Health Agency",
@@ -3567,7 +3590,7 @@
       "type": "contract_intel",
       "title": "IHS Four Directions Warehouse (4DW) — Clinical Data Repository",
       "slug": "ihs-four-directions-warehouse-4dw-clinical-data-repository",
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "description": "Update Aug 17, 2026: Cherokee Nation Integrated Health, LLC won the IHS 4DW modernization contract (140D0424C0039), $36,367,134.84, PoP Sept 24, 2024 to Sept 23, 2029; ISBEE set-aside. IHS Health IT",
       "tags": [
         "Indian Health Service (IHS) / HHS",
