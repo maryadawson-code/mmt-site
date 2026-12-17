@@ -13,6 +13,8 @@
 // ============================================================
 
 const API_BASE = "https://api.sam.gov/opportunities/v2/wageDeterminations";
+// 2026-12-17: key rotated; this line changes so proposal-enrichment's
+// bundle, which reaches SAM only through this lib, re-creates with it.
 const API_KEY = process.env.SAM_GOV_API_KEY || "";
 
 /**

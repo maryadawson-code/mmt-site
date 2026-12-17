@@ -44,6 +44,9 @@ const { cacheGet, cacheSet } = require("./fetch-cache");
 // consumer (premium-chat, signal-chain, compliance-check, pursuit-calendar,
 // loop-opportunity-discovery) so the next deploy re-creates them with the
 // current environment.
+// 2026-12-17: SAM_GOV_API_KEY rotated again (the 2026-09-14 key expired
+// 2026-12-13). Same reason as above: this line changes so every SAM
+// consumer re-bundles and the Lambdas start with the new key.
 const DEFAULT_DAILY_QUOTA = 10;
 const INTERACTIVE_RESERVE = 6;
 
