@@ -38,6 +38,10 @@
     .deadline-card .capture strong { color:var(--mmt-navy); }
     .deadline-card .agencies { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
     .deadline-card .chip { font-size:11px; padding:2px 8px; border-radius:10px; background:rgba(10,25,47,0.05); color:var(--mmt-navy); font-weight:600; }
+    .deadline-card .outcome { font-size:13px; color:var(--mmt-navy); line-height:1.6; padding:10px 14px; background:var(--mmt-surface); border-radius:6px; border-left:2px solid var(--mmt-teal); margin:10px 0; }
+    .deadline-card .outcome .asof { color:var(--mmt-text-secondary); font-size:12px; }
+    .deadline-card .outcome.missing { border-left-color:#E63946; color:#E63946; font-weight:600; }
+    .deadline-card.passed .outcome { opacity:1; }
     .deadline-card .related { font-size:12px; color:var(--mmt-text-secondary); margin:8px 0 0; }
     .deadline-card .related ul { margin:4px 0 0; padding-left:18px; }
     .deadline-card .related li { line-height:1.5; }
@@ -161,7 +165,7 @@
         var ap = d.appropriations_status || {};
         sb.innerHTML =
           '<p><strong>FY26 status:</strong> ' + esc(ap.fy26_status||'') + '</p>' +
-          '<p><strong>FY27 status:</strong> ' + esc(ap.fy27_status||'') + '</p>' +
+          '<p><strong>FY27 status:</strong> ' + esc(ap.fy27_status||'') + (ap.fy27_status_as_of ? ' <span style="color:var(--mmt-text-secondary);font-size:12px;">(status as of ' + esc(ap.fy27_status_as_of) + ')</span>' : '') + '</p>' +
           (ap.cr_history_note ? '<p style="margin-top:6px;color:var(--mmt-text-secondary);font-size:12px;">' + esc(ap.cr_history_note) + '</p>' : '');
 
         // Freshness of the curated deadline list itself. This file is hand-
@@ -181,6 +185,21 @@
             ? '<span class="label passed">Passed ' + (-left) + 'd ago</span>'
             : (left === 0 ? '<span class="label soon">Today</span>' : '<span class="label' + (left <= 30 ? ' soon' : '') + '">' + left + ' days out</span>'));
           var agencies = (item.agencies_affected||[]).map(function(a){ return '<span class="chip">'+esc(a)+'</span>'; }).join('');
+          // A passed deadline says what happened. The outcome is required by
+          // scripts/validate-cr-deadlines.js within five days; inside that
+          // window the card says the outcome is not yet recorded, so a read
+          // written before the date never passes as current (2026-12-17).
+          var outcome = '';
+          if (left !== null && left < 0) {
+            if (item.outcome && item.outcome.text) {
+              outcome = '<div class="outcome"><strong>What happened:</strong> ' + esc(item.outcome.text) +
+                (item.outcome.as_of ? ' <span class="asof">(as of ' + esc(item.outcome.as_of) + ')</span>' : '') +
+                (item.outcome.source_url ? ' <a class="src" href="' + esc(item.outcome.source_url) + '" target="_blank" rel="noopener">Source &rarr;</a>' : '') +
+                '</div>';
+            } else {
+              outcome = '<div class="outcome missing">Outcome not yet recorded. The read above was written before this date passed; treat it as history, not status.</div>';
+            }
+          }
           var related = '';
           if (item.related_expirations && item.related_expirations.length) {
             related = '<div class="related"><strong>Co-incident expirations on this date:</strong><ul>' +
@@ -196,6 +215,7 @@
             '<p class="impact">'+esc(item.fy_impact)+'</p>' +
             (agencies ? '<div class="agencies">'+agencies+'</div>' : '') +
             '<div class="capture"><strong>Capture read:</strong> '+esc(item.capture_read)+'</div>' +
+            outcome +
             related +
             (item.source_url ? '<a class="src" href="'+esc(item.source_url)+'" target="_blank" rel="noopener">Source &rarr;</a>' : '') +
           '</div>';
