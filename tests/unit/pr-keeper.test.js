@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { decide, isNonBlockingCheck } from "../../scripts/pr-keeper.js";
+import { decide, isNonBlockingCheck, CI_WORKFLOWS } from "../../scripts/pr-keeper.js";
+import { readFileSync } from "node:fs";
 
 const OWNER = "maryadawson-code";
 const base = (over = {}) => ({
@@ -10,7 +11,7 @@ const base = (over = {}) => ({
   mergeable_state: "clean",
   ...over,
 });
-const ctx = (over = {}) => ({ owner: OWNER, tokenKind: "actions", failedChecks: [], ...over });
+const ctx = (over = {}) => ({ owner: OWNER, failedChecks: [], ...over });
 
 describe("pr-keeper decide()", () => {
   it("merges a clean, ready, owner-authored PR", () => {
@@ -23,7 +24,7 @@ describe("pr-keeper decide()", () => {
 
   it("never touches a PR labeled hold, whatever its state", () => {
     expect(decide(base({ labels: [{ name: "hold" }] }), ctx()).action).toBe("skip");
-    expect(decide(base({ labels: ["hold"], mergeable_state: "behind" }), ctx({ tokenKind: "pat" })).action).toBe("skip");
+    expect(decide(base({ labels: ["hold"], mergeable_state: "behind" }), ctx()).action).toBe("skip");
   });
 
   it("skips bot authors so a session verifies dependency bumps", () => {
@@ -34,9 +35,15 @@ describe("pr-keeper decide()", () => {
     expect(decide(base({ user: { login: "someone-else" } }), ctx()).action).toBe("skip");
   });
 
-  it("updates a behind PR only with a PAT, labels it under GITHUB_TOKEN", () => {
-    expect(decide(base({ mergeable_state: "behind" }), ctx({ tokenKind: "pat" })).action).toBe("update");
-    expect(decide(base({ mergeable_state: "behind" }), ctx({ tokenKind: "actions" })).action).toBe("label");
+  it("updates a behind PR (CI is then started by workflow_dispatch)", () => {
+    expect(decide(base({ mergeable_state: "behind" }), ctx()).action).toBe("update");
+  });
+
+  it("every workflow the keeper dispatches accepts workflow_dispatch", () => {
+    for (const wf of CI_WORKFLOWS) {
+      const yml = readFileSync(new URL(`../../.github/workflows/${wf}`, import.meta.url), "utf8");
+      expect(yml, `${wf} must declare workflow_dispatch or the keeper cannot start it`).toMatch(/^\s*workflow_dispatch:/m);
+    }
   });
 
   it("labels a conflicting PR", () => {
