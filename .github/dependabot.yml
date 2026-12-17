@@ -9,3 +9,9 @@ updates:
     labels:
       - "dependencies"
       - "automated"
+    ignore:
+      # tailwindcss 4 ships no node_modules/.bin/tailwindcss; build.js calls
+      # that binary. Staying on 3.x is deliberate (the ~ range) until a
+      # migration PR moves the build to @tailwindcss/cli.
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]

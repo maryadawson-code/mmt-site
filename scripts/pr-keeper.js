@@ -19,7 +19,11 @@
  *                does, so no personal token is needed.
  *   dirty     -> label `needs-session` (conflict only a session can resolve)
  *   blocked   -> label `needs-session` when a blocking check failed; skip
- *                while checks are still running
+ *                while checks are still running. When every named check is
+ *                green but GitHub still says blocked, the cause is the empty
+ *                check suites it creates for pull_request workflows after a
+ *                GITHUB_TOKEN push (conclusion action_required, no runs):
+ *                re-request those so the suites run and protection clears.
  *
  * Decisions live in `decide()` so they can be unit-tested without GitHub.
  * The run fails loudly if the token cannot read the repository, so a dead
@@ -31,6 +35,8 @@ const API = "https://api.github.com";
 const NEEDS_SESSION = "needs-session";
 const HOLD = "hold";
 const NON_BLOCKING_CHECKS = new Set(["help-widget-answers"]);
+/** The one status check branch protection on main requires. */
+const REQUIRED_CHECK = "test";
 const FAILED_CONCLUSIONS = new Set(["failure", "timed_out", "cancelled", "action_required", "startup_failure"]);
 
 /** Checks CLAUDE.md documents as never holding a merge or a deploy. */
@@ -44,7 +50,7 @@ function isNonBlockingCheck(name) {
  * that ended red and `pendingChecks` those still running. Returns
  * { action, reason } with action one of merge | update | label | skip.
  */
-function decide(pr, { owner, failedChecks = [], pendingChecks = [] }) {
+function decide(pr, { owner, failedChecks = [], pendingChecks = [], passedChecks = [], emptySuites = 0 }) {
   const login = (pr.user && pr.user.login) || "";
   const labels = (pr.labels || []).map((l) => (typeof l === "string" ? l : l.name));
   if (pr.draft) return { action: "skip", reason: "draft: the session has not marked it finished" };
@@ -68,6 +74,10 @@ function decide(pr, { owner, failedChecks = [], pendingChecks = [] }) {
       return { action: "label", reason: "merge conflict with main" };
     case "blocked":
       if (blocking.length) return { action: "label", reason: `failing checks: ${blocking.join(", ")}` };
+      if (running.length) return { action: "skip", reason: `checks still running: ${running.join(", ")}` };
+      if (emptySuites > 0 && passedChecks.includes(REQUIRED_CHECK)) {
+        return { action: "rerequest", reason: `${REQUIRED_CHECK} is green but ${emptySuites} empty check suite(s) hold the merge; re-requesting them` };
+      }
       return { action: "skip", reason: "checks still running or a review is required" };
     default:
       return { action: "skip", reason: `mergeable_state ${pr.mergeable_state || "unknown"}` };
@@ -110,6 +120,8 @@ function makeClient(token, repo) {
     merge: (n, title) => call("PUT", `${r}/pulls/${n}/merge`, { merge_method: "squash", commit_title: title }),
     updateBranch: (n, sha) => call("PUT", `${r}/pulls/${n}/update-branch`, { expected_head_sha: sha }),
     dispatch: (workflow, ref) => call("POST", `${r}/actions/workflows/${workflow}/dispatches`, { ref }),
+    checkSuites: (sha) => call("GET", `${r}/commits/${sha}/check-suites?per_page=50`),
+    rerequestSuite: (id) => call("POST", `${r}/check-suites/${id}/rerequest`),
     addLabel: (n, name) => call("POST", `${r}/issues/${n}/labels`, { labels: [name] }),
     ensureLabel: (name, color, description) => call("POST", `${r}/labels`, { name, color, description }),
   };
@@ -143,12 +155,33 @@ async function pullWithState(client, number) {
 
 async function checksFor(client, sha) {
   const { status, json } = await client.checkRuns(sha);
-  if (status !== 200) return { failedChecks: [], pendingChecks: [] };
+  if (status !== 200) return { failedChecks: [], pendingChecks: [], passedChecks: [], emptySuites: [] };
   const runs = json.check_runs || [];
   return {
     failedChecks: runs.filter((c) => c.status === "completed" && FAILED_CONCLUSIONS.has(c.conclusion)).map((c) => c.name),
     pendingChecks: runs.filter((c) => c.status !== "completed").map((c) => c.name),
+    passedChecks: runs.filter((c) => c.status === "completed" && c.conclusion === "success").map((c) => c.name),
+    emptySuites: await emptyActionsSuites(client, sha),
   };
+}
+
+/** GitHub Actions check suites on the commit that hold no runs (the artifact of a GITHUB_TOKEN push). */
+async function emptyActionsSuites(client, sha) {
+  const { status, json } = await client.checkSuites(sha);
+  if (status !== 200) return [];
+  return (json.check_suites || [])
+    .filter((cs) => cs.app && cs.app.slug === "github-actions" && cs.latest_check_runs_count === 0 && cs.conclusion === "action_required")
+    .map((cs) => cs.id);
+}
+
+async function rerequestEmptySuites(client, sha) {
+  const ids = await emptyActionsSuites(client, sha);
+  const results = [];
+  for (const id of ids) {
+    const { status } = await client.rerequestSuite(id);
+    results.push(`${id}=${status === 201 ? "re-requested" : `HTTP ${status}`}`);
+  }
+  return results;
 }
 
 async function act(client, pr, decision, dry) {
@@ -171,6 +204,10 @@ async function act(client, pr, decision, dry) {
         started.push(`${wf}=${d.status === 204 ? "started" : `HTTP ${d.status}`}`);
       }
       return `branch updated to ${newHead.slice(0, 8)}; ${started.join(", ")}`;
+    }
+    case "rerequest": {
+      const results = await rerequestEmptySuites(client, pr.head.sha);
+      return results.length ? `empty suites: ${results.join(", ")}` : "no empty suites found";
     }
     case "label": {
       const has = (pr.labels || []).some((l) => l.name === NEEDS_SESSION);
@@ -205,8 +242,8 @@ async function main() {
   const rows = [];
   for (const summary of await client.openPulls()) {
     const pr = await pullWithState(client, summary.number);
-    const { failedChecks, pendingChecks } = await checksFor(client, pr.head.sha);
-    const decision = decide(pr, { owner, failedChecks, pendingChecks });
+    const { failedChecks, pendingChecks, passedChecks, emptySuites } = await checksFor(client, pr.head.sha);
+    const decision = decide(pr, { owner, failedChecks, pendingChecks, passedChecks, emptySuites: emptySuites.length });
     const outcome = await act(client, pr, decision, dry);
     rows.push({ number: pr.number, title: pr.title, state: pr.mergeable_state, action: decision.action, reason: decision.reason, outcome });
     console.log(`#${pr.number} [${pr.mergeable_state}] ${decision.action}: ${decision.reason} -> ${outcome}`);
@@ -220,7 +257,7 @@ async function main() {
   }
 }
 
-module.exports = { decide, isNonBlockingCheck, NON_BLOCKING_CHECKS, NEEDS_SESSION, HOLD, CI_WORKFLOWS };
+module.exports = { decide, isNonBlockingCheck, NON_BLOCKING_CHECKS, NEEDS_SESSION, HOLD, CI_WORKFLOWS, REQUIRED_CHECK };
 
 if (require.main === module) {
   main().catch((err) => {

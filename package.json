@@ -35,7 +35,7 @@
     "gray-matter": "^4.0.3",
     "mammoth": "^1.13.0",
     "marked": "^17.0.5",
-    "officeparser": "^7.8.0",
+    "officeparser": "^8.9.0",
     "pdf-parse": "~1.1.1",
     "pdfkit": "^0.18.0",
     "rss-parser": "^3.13.0",
