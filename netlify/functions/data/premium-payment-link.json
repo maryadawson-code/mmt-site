@@ -1,0 +1,5 @@
+{
+  "_comment": "MMT Premium Stripe payment link, the one pricing.html sends people to. The price it sells is STRIPE_PRICE_FOUNDING (lib/stripe-ids.js). Read by lib/expired-checkouts.js; never copy these ids into code.",
+  "payment_link": "plink_1TLUrdR7Vg1dZJSLrSg8FPMm",
+  "buy_url": "https://buy.stripe.com/fZu7sNag6bUM0iAc554c800"
+}

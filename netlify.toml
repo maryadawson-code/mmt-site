@@ -107,6 +107,14 @@
 [functions."agent-overage-report"]
   schedule = "20 9 * * *"
 
+# MMT Premium checkouts that expired unpaid, reported to Mary once each so she
+# can follow up (lib/expired-checkouts.js). Daily. Claims the day through
+# lib/cron-claim.js before any Stripe call; 3-day lookback with a floor; the
+# Blobs ledger is written only after the email was accepted. Silent when
+# there is nothing new.
+[functions."expired-checkout-report"]
+  schedule = "40 13 * * *"
+
 # Agent Access — abuse/harvest alert sweep (Phase 5, §5). No-op until
 # AGENT_ALERTS_ENABLED=true. Hourly (Netlify's smallest reliable cadence here);
 # tighten if real-time §5 detection is needed once traffic exists.
