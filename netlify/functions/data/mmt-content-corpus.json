@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T18:17:39.425Z",
-  "total": 657,
+  "generated_at": "2026-12-20T23:05:13.188Z",
+  "total": 659,
   "counts": {
-    "articles": 154,
-    "friday_briefs": 59,
+    "articles": 155,
+    "friday_briefs": 60,
     "monthly_briefs": 4,
     "contracts": 70,
     "capture_intel": 30,
@@ -2810,6 +2810,30 @@
       "premium": false
     },
     {
+      "id": "article-call-the-number",
+      "type": "article",
+      "title": "Call the Number",
+      "slug": "call-the-number",
+      "date": "2026-12-18",
+      "description": "On November 30, the Government Accountability Office reported that its investigators, posing as patients, called 404 providers listed in TRICARE's directories and could book an appointment through 32 percent of the listings in the East region and 15 percent in the West. A week later the Justice Department announced an indictment alleging that defendants holding 333 fraudulently obtained Missouri broker licenses enrolled at least 536,000 fictitious people in subsidized Affordable Care Act coverage. On Wednesday the House failed to pass a defense bill, and a provision that would make GAO's kind of test a routine part of TRICARE oversight has no clear path before Congress adjourns. The indictment alleges a crime, and the directory is a record-keeping failure. Both programs were paying against a list whose accuracy was vouched for mainly by the party that built it.",
+      "tags": [
+        "TRICARE",
+        "provider directory",
+        "GAO",
+        "DHA",
+        "T-5",
+        "Humana Military",
+        "TriWest",
+        "ACA marketplace fraud",
+        "Medicare Advantage",
+        "NDAA",
+        "network adequacy"
+      ],
+      "url": "/newsletter/call-the-number/",
+      "excerpt": "Call the Number On November 30, the Government Accountability Office reported that its investigators, posing as patients, called 404 providers listed in TRICARE's directories and could book an appointment through 32 percent of the listings in the East region and 15 percent in the West. A week later the Justice Department announced an indictment alleging that defendants holding 333 fraudulently obtained Missouri broker licenses enrolled at least 536,000 fictitious people in subsidized Affordable Care Act coverage. On Wednesday the House failed to pass a defense bill, and a provision that would make GAO's kind of test a routine part of TRICARE oversight has no clear path before Congress adjourns. The indictment alleges a crime, and the directory is a record-keeping failure. Both programs were paying against a list whose accuracy was vouched for mainly by the party that built it. Friends, A Marine Corps spouse in the San Antonio area needed a speech therapist for her children. TRICARE's provider directory showed several close to her home. She told Task & Purpose that none of them worked out, because each one either was not taking new TRICARE patients or did not offer speech therapy at all. She has a routine for this by now. When one of her children needs a provider, she knows \"to plan at least an hour of calling around,\" and then a second hour of follow-up with TRICARE. [1] From January through March, investigators from the Government Accountability Office did what she does. Posing as beneficiaries who wanted a new-patient appointment, they completed 404 calls to providers listed in TRICARE's two regional directories, 207 in the East and 197 in the West. In the East, 32 percent of those calls ended with an appointment they could have booked. In the West, 15 percent did. One listed number rang at a U.S. Postal Service office. [1][2] GAO published those results on November 30. On December 7 the Justice Department announced an indictment, returned by a grand jury in Kansas City, that charges 31 defendants with using other people's identities to obtain 333 Missouri insurance broker licenses and then enrolling at least 536,000 fictitious people in Affordable Care Act coverage. The Treasury paid about $730 million in premiums on those policies. The charges are allegations, and the case has not been tried. [3] Then, on Wednesday, the House failed to pass its year-end version of the fiscal 2027 defense bill, 205 to 216. A section of the bill text posted by the Senate Armed Services Committee would require covert-call tests of TRICARE's specialty listings at least twice a year, the same kind of test GAO had just finished. That section's path is now unclear. [4][5] Three questions sort all of this: who writes the list, who checks it, and who finally caught the problem. My read is that the answers describe one control gap in three programs. A federal health program pays against a list, whether of enrollees, provider numbers, or network doctors. The party that builds the list is also the main source of assurance that it is right, and the gap stays hidden until someone outside tests an entry against a real person or a working phone. The cases differ in guilt. The ACA and Medicare cases that follow are alleged crimes. Nothing in GAO's report accuses either TRICARE contractor of fraud, and a directory decays for ordinary reasons: providers move, retire, change networks, and ignore update forms. The three share the design of the check. Three hundred thirty-three licenses The broker list looked like the safest of the three. The Centers for Medicare & Medicaid Services checks that a broker enrolling people through HealthCare.gov is licensed by a state and registered with the agency. GAO reviewed that arrangement in a report this July and concluded that \"those CMS controls do not protect consumers from unauthorized activity.\" Consent procedures were weak, brokers could open the records of consumers they had no tie to, and the agency took limited steps to confirm that a consumer was who the application said. Confirmed complaints about unauthorized enrollments and plan switches more than quadrupled from 2023 to 2025, and GAO identified at least 160,000 applications for plan year 2024 with likely unauthorized changes. [6] The Kansas City indictment describes a way through that check, and it ran through the license. According to the indictment as reported by KCUR, Missouri required no fingerprints, no verifiable background check, and no in-person step. The defendants allegedly sat the state's remote licensing exam 418 times to obtain 333 licenses, often in wigs, beards, and other disguises, and one of them allegedly took it 69 times under different identities. Each license was issued by the state, so each identity cleared a federal check that asks whether the broker is licensed. [7] The enrollees came next. The indictment alleges at least 536,000 fictitious people placed into about 144,800 subsidized policies. Brokers are paid a commission for each member each month, and the defendants allegedly collected at least $9 million. Premiums were fully subsidized in most or all cases, so no bill went to a real household that might have called to ask what it was for. Had the policies run their full terms, the government's exposure would have been about $1.69 billion. [3] The catch came from outside the federal program. Missouri's Department of Commerce and Insurance says its testing vendor, Pearson VUE, identified evidence of fraudulent testing and briefed the department's director, Angela Nelson, in May 2025, and that she then ended virtual testing. The Justice Department credits the company with \"substantial assistance.\" The indictment was returned on November 19, 2026, about eighteen months after the vendor's flag. Missouri says it knows of similar investigations and arrests in other states, and it is working with Governor Mike Kehoe on legislation for a specialized fraud unit and emergency license revocation. [3][7] A simple check is already in use. California, Georgia, and New Mexico run their own marketplaces and send the consumer a one-time passcode to verify consent before a broker acts on the account. A passcode answers GAO's finding about real consumers switched without consent. It would not stop an enrollee who never existed, because whoever invented the person can hold the phone. For that, the check has to sit where this one broke, at the license, where the testing vendor, NAIC and the national producer registry already helped prosecutors. The Department of Health and Human Services concurred with GAO's recommendations in July. [3][6] If the indictment is right, a wig could beat Missouri's license exam. Medicare runs a different kind of check, data analytics on claims, and its cases show how the people on the other side adapt to it. Built to fit the metric Medicare screens claims with data analytics. In the national health care fraud takedown announced June 23, the Justice Department charged 455 defendants, 90 of them licensed medical professionals, in schemes involving more than $6.5 billion in alleged false claims. [8] A Los Angeles hospice owner allegedly paid a funeral home employee $1,000 to $3,000 apiece for the personal information of Medicare beneficiaries who had died, then billed short hospice stays in their names. Part of the purpose, prosecutors allege, was to improve the hospice's live-discharge rate, a number Medicare's analytics watch. The alleged scheme was shaped to fit the check. [8] Prosecutors in New Hampshire charged a money laundering operation tied to a transnational network that allegedly submitted nearly $3 billion in claims for medical equipment, and hundreds of thousands of beneficiaries reported statements listing equipment they never received. Part of the detection system, in that case, was beneficiaries opening the mail. In Miami, a defendant allegedly impersonated a neurologist who had died, using the doctor's name, license, and National P",
+      "premium": false
+    },
+    {
       "id": "brief-capture-corner-2026-04-29",
       "type": "premium_brief",
       "title": "DHA Reorganization: Sixteen Changes, Five That Move Your Pipeline",
@@ -3590,6 +3614,21 @@
       "premium": true
     },
     {
+      "id": "brief-capture-corner-2026-12-18",
+      "type": "premium_brief",
+      "title": "Who Makes the Call",
+      "slug": "capture-corner-2026-12-18",
+      "date": "2026-12-18",
+      "description": "Who Makes the Call The T-5 directory requirement item by item, what DHA has enforced and what it has promised, Section 731 read as a requirement set and which contracts it would bind, the campaign pla",
+      "tags": [
+        "premium",
+        "friday-brief"
+      ],
+      "url": "/premium/briefs/capture-corner-2026-12-18.html",
+      "excerpt": "Who Makes the Call The T-5 directory requirement item by item, what DHA has enforced and what it has promised, Section 731 read as a requirement set and which contracts it would bind, the campaign plan's directory tasks, the civilian rules the market is already building to, the field, and the calendar through 2032 This issue is the companion to \"Call the Number.\" The public piece argues that federal health programs pay against lists checked mainly by the parties that build them, and that the remedy is an outsider testing the list. This brief reads the TRICARE half of that argument as a buy: what the T-5 contracts require of a provider directory today, what the Defense Health Agency has enforced and what it has told GAO it will change, what Section 731 of the Senate-posted defense bill would require and of whom, the civilian rules that have already created a commercial market for this work, and the calendar. Capture Corner is the premium BD intelligence companion to Mission Meets Tech. Independent analysis. Not a recommendation, not vendor advocacy, not capture material. Built for federal health BD, capture, and proposal leaders who need analytical depth, not headlines. This issue is the companion to \"Call the Number.\" The public piece argues that federal health programs pay against lists checked mainly by the parties that build them, and that the remedy is an outsider testing the list. This brief reads the TRICARE half of that argument as a buy: what the T-5 contracts require of a provider directory today, what the Defense Health Agency has enforced and what it has told GAO it will change, what Section 731 of the Senate-posted defense bill would require and of whom, the civilian rules that have already created a commercial market for this work, and the calendar. The proposals in the public piece for covert-call surveys, a withhold tied to them, and a published score are the author's. They are not DHA requirements, and this brief does not handicap them. Companies are named where they are the subject of the public record or the source of a cited statement, and company figures are company-reported. Nothing here is a view on how any open requirement should be written. Status as of December 17, 2026 GAO published its TRICARE directory report, GAO-27-108194, on November 30 with one recommendation. The Department of War partially agreed and gave no dates for its planned actions. [CC1] DHA is revising the contractors' monthly audit and reporting requirements. Federal News Network reports that a beneficiary reporting tool and contractor proposals on finding providers who accept new patients are in development, with approvals pending. [CC1][CC2] Section 731, the directory provision in the defense bill text posted by the Senate Armed Services Committee, is not law. The House's year-end bill failed on December 16, 205 to 216, and the 119th Congress ends January 3. [CC3][CC4] No announcement of Option Period Three, covering 2027, was found for either T-5 contract as of December 17. The 2026 options were announced on December 17 and 19, 2025. [CC5] Two campaign plan tasks that touch the directory come due December 31. [CC6] No market research notice for the next generation of managed care support contracts was found. DHA posted next-generation documents for two adjacent TRICARE contracts in 2026, including a full request for proposals for the TRICARE Medicare Eligible Program, with proposals due December 3, 2026. [CC7] GAO referred four directory listings to the department's inspector general as a potential fraud scheme. No public action on the referral was found. [CC1] 1. The picture at a glance Field Detail Contracts T-5 East, HT9402-23-C-0001, Humana Government Business (Humana Military). T-5 West, HT9402-23-C-0002, TriWest Healthcare Alliance [CC8] Type A combination of fixed-price and cost-reimbursement with financial incentives, per GAO. The department's award announcement describes cost-plus-award-fee with fixed-price items [CC9][CC8] Value East total potential value $70,846,618,321 at award. West about $65.1 billion. The 2026 option years were announced at $7,342,637,605 East and $6,812,165,714 West, inclusive of estimated health care costs [CC8][CC5] Term A one-year base and eight one-year options, through 2032 if all are exercised. Health care delivery began January 1, 2025 [CC1][CC9] Competition last time Two bids per region, down from four in the East and three in the West [CC9] Contracting activity DHA Managed Care Contracting Division, Aurora, Colorado [CC5] Requirement owner TRICARE Health Plan, the lead office on the campaign plan's directory task. Federal News Network identifies its director as Dan Gall [CC6][CC2] Directory size More than 200,000 unique providers in the East and close to 700,000 in the West [CC1] Standard Minimum accuracy of 74 percent in 2025, 75 percent in 2026, and 76 to 81 percent in later years, measured on six data elements [CC1] Consequence $250,000 withheld for each quarter below standard. Used twice in 2025, against one contractor GAO does not name [CC1] GAO's measurement 43 percent of East listings and 25 percent of West listings accurate on four elements. An appointment could be scheduled on 32 percent of East calls and 15 percent of West calls [CC1] Department response Partial agreement. Revised audit and reporting requirements, spot checks in place of continuous validation, resources to be explored. No dates [CC1] Statute Section 731 of the Senate-posted bill text. Not law [CC3] Confidence: High on the GAO findings, which were read in GAO's published report. High on Section 731 as paraphrased from the Senate-posted text, which is not law and may change. Medium on contract type and value, which come from the award announcement as carried by an aggregator and from GAO's contract survey. Medium on the reporting by Federal News Network. Analytical on every read. The lead finding for a capture team The statute would mostly bind the next contracts. Section 731's contractor terms apply to managed care contracts entered after enactment. For T-5 it would add Inspector General tests, GAO reviews, and briefings. Section 4 has the text. The T-5 fix is a modification DHA is already writing. Revised audit and reporting requirements, a beneficiary reporting tool, and contractor proposals are in motion with no published dates. Independent measurement has no owner yet. The department told GAO that continuous independent validation \"may not be achievable with current staffing.\" It named no office, vehicle, or budget for the spot checks it said could work. The contract scores fields. Beneficiaries experience appointments. The standard scores six data elements. Whether a provider takes TRICARE or new patients is not among them, and those two answers ended about 11 percent of GAO's calls in each region. The civilian market has tooled up. Medicare Advantage, employer plans, Medicaid managed care, and one state settlement require, or will require by 2028, 90-day verification or independent secret-shopper testing. The vendors exist. The penalty is small. The record is not. A missed quarter costs $250,000. Under Section 731, three years of GAO reviews would inform the next competition. 2. The requirement as written, item by item Confidence: High on each requirement as GAO describes it. The contracts themselves were not read for this brief. Analytical on the reads. Item What T-5 requires, per GAO What GAO found about how it works Read Listing content Name, gender, practice address, appointment phone, primary care manager flag, provider type, specialty, subspecialty, quality indicators, website, and telehealth availability. Some mental health providers carry a TRICARE readiness designation Accuracy is scored on six of these elements Most of what a listing shows is outside the score Accuracy measure Six elements: name, phone, fax, address, specialty, subspecialty GAO tested four of them and estimated 57 percent of East listings and 75 percent ",
+      "premium": true
+    },
+    {
       "id": "brief-decision-assurance-2026-11-13",
       "type": "premium_brief",
       "title": "Who Proves the Decision Was Right",
@@ -3810,7 +3849,7 @@
       "type": "contract_intel",
       "title": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "slug": "dha-data-governance-data-methods-and-strategy-ht001126ce015-",
-      "date": "2026-12-16",
+      "date": "2026-12-19",
       "description": "Update Oct 19, 2026: awarded. USASpending carries contract HT001126CE015 to Taurian Consulting 2 LLC (the Guidehouse and ReefPoint joint venture I reported in the Sep 11, 2026 brief) at $8,466,696, period Feb 25, 2026 to Jun 28, 2027, NAICS",
       "tags": [
         "Defense Health Agency (DHA)",
@@ -3963,7 +4002,7 @@
       "type": "contract_intel",
       "title": "VA IE&O (TISTA, task order 36C10B26F0468)",
       "slug": "va-ie-o-tista-task-order-36c10b26f0468-",
-      "date": "2026-12-16",
+      "date": "2026-12-19",
       "description": "Update Oct 5, 2026: OrangeSlices reported on Oct 2, 2026 that TISTA Science and Technology won a 5-year VA IE&O award, task order 36C10B26F0468 at about $164.1M, over 14 other bidders, alongside a separate SCM DSO award (36C10B26F0452, abou",
       "tags": [
         "Department of Veterans Affairs / VA TAC",
@@ -4114,7 +4153,7 @@
       "type": "contract_intel",
       "title": "VA Health Connect / IHT 2.0",
       "slug": "va-health-connect-iht-2-0",
-      "date": "2026-12-16",
+      "date": "2026-12-19",
       "description": "Update Oct 5, 2026: OrangeSlices reports that the IHT 2.0 protest forced VHA to award sole-source bridges for continuity, including a health informatics professional and technical services bridge to SDVOSB Rock Ferry dba MD Informatix and a",
       "tags": [
         "Department of Veterans Affairs / VHA",
@@ -4471,7 +4510,7 @@
       "type": "contract_intel",
       "title": "Swingtide — Market Intelligence Support",
       "slug": "swingtide-market-intelligence-support",
-      "date": "2026-12-16",
+      "date": "2026-12-19",
       "description": "Update Aug 17, 2026: Swingtide Inc awarded a 10-month DHA PEO DHMS Market Intelligence Support Services contract, HT003826CE001, $745,000, single bidder, posted January 2026. Market intelligence support, ~$745K, awarded Jan 2026. Solicitati",
       "tags": [
         "Defense Health Agency",
@@ -4590,7 +4629,7 @@
       "type": "contract_intel",
       "title": "IHS Four Directions Warehouse (4DW) — Clinical Data Repository",
       "slug": "ihs-four-directions-warehouse-4dw-clinical-data-repository",
-      "date": "2026-12-16",
+      "date": "2026-12-19",
       "description": "Update Aug 17, 2026: Cherokee Nation Integrated Health, LLC won the IHS 4DW modernization contract (140D0424C0039), $36,367,134.84, PoP Sept 24, 2024 to Sept 23, 2029; ISBEE set-aside. IHS Health IT Modernization program contract for develo",
       "tags": [
         "Indian Health Service (IHS) / HHS",
@@ -10974,7 +11013,7 @@
       "type": "cso_aoi",
       "title": "DHA Enterprise-Wide Commercial Solutions Opening (HT003826SC005)",
       "slug": "dha-enterprise-wide-cso-ht003826sc005",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "description": "Usable by any current or future PAE or PMO across the DHA enterprise: Medical Digital Solutions, Medical Services, Medical Products.",
       "tags": [
         "cso",
@@ -10991,7 +11030,7 @@
       "type": "cso_aoi",
       "title": "HT003826SC005 AoI HT003826SC005-AOI0001: PAE Medical Digital Solutions End User Services (EUS): Application, Workflow, Adoption, and Change Support (AWACS)",
       "slug": "dha-enterprise-wide-cso-ht003826sc005-aoi-ht003826sc005-aoi0001",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "description": "First requirement competed under the enterprise CSO. PAE MDS (the seat succeeding PEO DHMS) is moving end user services for its portfolio from legacy labor-intensive support contracts to a unified outcome-based delivery model across 11 user",
       "tags": [
         "cso",
@@ -11009,7 +11048,7 @@
       "type": "cso_aoi",
       "title": "DHA PARATUS (Profiling Action and Readiness Tracking Unified System) Commercial Solutions Opening (HT003826SC004)",
       "slug": "dha-paratus-cso-ht003826sc004",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "description": "Third DHA CSO on file beside HT003826SC005 and HT003825SC001. Scope beyond AoI 1 is not stated in the notice read on 2026-10-19; the CSO's active dates are pending.",
       "tags": [
         "cso",
@@ -11026,7 +11065,7 @@
       "type": "cso_aoi",
       "title": "HT003826SC004 AoI 1: Periodic Health Assessment Modernization",
       "slug": "dha-paratus-cso-ht003826sc004-aoi-1",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "description": "First and so far only AoI under PARATUS. Four-day response window, July 23 to July 27 2026. Award not verified as of October 19 2026; the notice does not state a PSC, a set-aside or a value.",
       "tags": [
         "cso",
@@ -11151,7 +11190,7 @@
       "type": "cso_aoi",
       "title": "PEO DHMS Innovation Solutions CSO (HT003826SC001)",
       "slug": "dha-peo-dhms-workforce-3-0-wf3-idiq",
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "description": "NAICS 541618. Tracked because DHA is migrating discrete, project-scoped work off the Workforce 3.0 IDIQ into this CSO and HT003825SC001. OCI mitigation is a defined Phase 1a proposal element rather than a bar to entry.",
       "tags": [
         "cso",
@@ -11278,7 +11317,7 @@
       "agency": "VA-OIT",
       "slug": "va-oit",
       "date": "2026-10-19",
-      "description": "Paul Lawrence, Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer; Zachary Schwartz, Principal Deputy Assistant Secretary for Information and Technology",
+      "description": "Gary Shatswell, Assistant Secretary for Information and Technology and Chief Information Officer (Senate confirmed December 20, 2026; swearing-in pending official VA announcement); Paul Lawrence, Performing the delegable duties of the Assis",
       "tags": [
         "key-people",
         "leadership",
@@ -11286,7 +11325,7 @@
       ],
       "url": "/premium/key-people",
       "source_url": "https://department.va.gov/administrations-and-offices/information-and-technology/",
-      "excerpt": "Agency: Department of Veterans Affairs — Office of Information & Technology (VA-OIT)\nKey people (2), verified 2026-10-19:\nPaul Lawrence, Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer, VA CIO role; OIT-wide direction.\nZachary Schwartz, Principal Deputy Assistant Secretary for Information and Technology, Day-to-day OIT operations.\nSource: https://department.va.gov/administrations-and-offices/information-and-technology/",
+      "excerpt": "Agency: Department of Veterans Affairs — Office of Information & Technology (VA-OIT)\nKey people (3), verified 2026-10-19:\nGary Shatswell, Assistant Secretary for Information and Technology and Chief Information Officer (Senate confirmed December 20, 2026; swearing-in pending official VA announcement), VA CIO role; OIT-wide direction once sworn in.\nPaul Lawrence, Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer (until Shatswell is sworn in), VA CIO role; OIT-wide direction.\nZachary Schwartz, Principal Deputy Assistant Secretary for Information and Technology, Day-to-day OIT operations.\nSource: https://department.va.gov/administrations-and-offices/information-and-technology/",
       "premium": true
     },
     {

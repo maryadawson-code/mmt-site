@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T12:54:08.002Z",
-  "node_count": 527,
-  "edge_count": 766,
+  "generated_at": "2026-12-20T23:04:51.967Z",
+  "node_count": 528,
+  "edge_count": 769,
   "nodes": [
     {
       "id": "peo-dhms-deployment",
@@ -663,7 +663,7 @@
         "classification": "Solicitation",
         "status": "awarded",
         "naics": "541512",
-        "last_verified": "2026-12-09"
+        "last_verified": "2026-12-19"
       }
     },
     {
@@ -774,7 +774,7 @@
         "classification": "Vendor-Announced",
         "status": "awarded",
         "naics": "541512",
-        "last_verified": "2026-12-09"
+        "last_verified": "2026-12-19"
       }
     },
     {
@@ -961,7 +961,7 @@
         "classification": "IDIQ",
         "status": "awarded",
         "naics": "621999",
-        "last_verified": "2026-12-09"
+        "last_verified": "2026-12-19"
       }
     },
     {
@@ -1378,7 +1378,7 @@
         "classification": "Award",
         "status": "awarded",
         "naics": "541618",
-        "last_verified": "2026-12-09"
+        "last_verified": "2026-12-19"
       }
     },
     {
@@ -1473,7 +1473,7 @@
         "classification": "Award",
         "status": "awarded",
         "naics": "541519",
-        "last_verified": "2026-12-09"
+        "last_verified": "2026-12-19"
       }
     },
     {
@@ -2745,11 +2745,19 @@
       }
     },
     {
+      "id": "gary-shatswell",
+      "type": "Person",
+      "canonical_name": "Gary Shatswell",
+      "properties": {
+        "title": "Assistant Secretary for Information and Technology and Chief Information Officer (Senate confirmed December 20, 2026; swearing-in pending official VA announcement)"
+      }
+    },
+    {
       "id": "paul-lawrence",
       "type": "Person",
       "canonical_name": "Paul Lawrence",
       "properties": {
-        "title": "Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer"
+        "title": "Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer (until Shatswell is sworn in)"
       }
     },
     {
@@ -4466,6 +4474,28 @@
       }
     },
     {
+      "id": "article-the-answer-key",
+      "type": "Article",
+      "canonical_name": "The Answer Key",
+      "properties": {
+        "slug": "the-answer-key",
+        "type": "article",
+        "url": "/newsletter/the-answer-key/",
+        "published": "2026-12-11"
+      }
+    },
+    {
+      "id": "article-call-the-number",
+      "type": "Article",
+      "canonical_name": "Call the Number",
+      "properties": {
+        "slug": "call-the-number",
+        "type": "article",
+        "url": "/newsletter/call-the-number/",
+        "published": "2026-12-18"
+      }
+    },
+    {
       "id": "article-capture-corner-2026-04-29",
       "type": "Article",
       "canonical_name": "DHA Reorganization: Sixteen Changes, Five That Move Your Pipeline",
@@ -4958,28 +4988,6 @@
         "type": "premium_brief",
         "url": "/premium/briefs/capture-corner-2026-11-06.html",
         "published": "2026-11-06"
-      }
-    },
-    {
-      "id": "article-capture-corner-2026-11-13",
-      "type": "Article",
-      "canonical_name": "Who Times the Second Yes",
-      "properties": {
-        "slug": "capture-corner-2026-11-13",
-        "type": "premium_brief",
-        "url": "/premium/briefs/capture-corner-2026-11-13.html",
-        "published": "2026-11-13"
-      }
-    },
-    {
-      "id": "article-capture-corner-2026-11-20",
-      "type": "Article",
-      "canonical_name": "Who Keeps the Inventory",
-      "properties": {
-        "slug": "capture-corner-2026-11-20",
-        "type": "premium_brief",
-        "url": "/premium/briefs/capture-corner-2026-11-20.html",
-        "published": "2026-11-20"
       }
     }
   ],
@@ -7763,11 +7771,20 @@
       "weight": 1
     },
     {
+      "from_id": "gary-shatswell",
+      "to_id": "va-oit",
+      "relation": "leads",
+      "properties": {
+        "title": "Assistant Secretary for Information and Technology and Chief Information Officer (Senate confirmed December 20, 2026; swearing-in pending official VA announcement)"
+      },
+      "weight": 1
+    },
+    {
       "from_id": "paul-lawrence",
       "to_id": "va-oit",
       "relation": "leads",
       "properties": {
-        "title": "Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer"
+        "title": "Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer (until Shatswell is sworn in)"
       },
       "weight": 1
     },
@@ -8975,6 +8992,34 @@
       "weight": 1
     },
     {
+      "from_id": "article-the-answer-key",
+      "to_id": "defense-health-agency",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-the-answer-key",
+      "to_id": "mhs",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-call-the-number",
+      "to_id": "centers-for-medicare-medicaid-services",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
+      "from_id": "article-call-the-number",
+      "to_id": "department-of-health-and-human-services",
+      "relation": "mentions",
+      "properties": {},
+      "weight": 1
+    },
+    {
       "from_id": "article-capture-corner-2026-04-29",
       "to_id": "dhmsm",
       "relation": "mentions",
@@ -9950,20 +9995,6 @@
     {
       "from_id": "article-capture-corner-2026-11-06",
       "to_id": "mhs-genesis",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-capture-corner-2026-11-13",
-      "to_id": "ota",
-      "relation": "mentions",
-      "properties": {},
-      "weight": 1
-    },
-    {
-      "from_id": "article-capture-corner-2026-11-20",
-      "to_id": "far",
       "relation": "mentions",
       "properties": {},
       "weight": 1
