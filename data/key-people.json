@@ -510,13 +510,22 @@
       "agency_name": "Department of Veterans Affairs — Office of Information & Technology",
       "source_url": "https://department.va.gov/administrations-and-offices/information-and-technology/",
       "verified_date": "2026-10-19",
-      "note": "Largest civilian IT shop in the federal government. Owns VA EHRM, legacy VistA, and VA-wide infrastructure. Both names re-read on the VA OIT page 2026-10-19. The nominee for the permanent seat, Gary Shatswell, had a Senate Veterans' Affairs Committee hearing in June 2026 and was not confirmed as of 2026-10-19 (no confirmation found).",
+      "note": "Largest civilian IT shop in the federal government. Owns VA EHRM, legacy VistA, and VA-wide infrastructure. Lawrence and Schwartz re-read on the VA OIT page 2026-10-19. The Senate confirmed Gary Shatswell as Assistant Secretary for Information and Technology (PN931-7) on 2026-12-20 per the Senate's Nominations Confirmed (Civilian) list; VA has not announced a swearing-in and the VA OIT page has not been re-read since, so Lawrence stays listed as performing the duties until it is.",
       "people": [
         {
+          "name": "Gary Shatswell",
+          "title": "Assistant Secretary for Information and Technology and Chief Information Officer (Senate confirmed December 20, 2026; swearing-in pending official VA announcement)",
+          "scope": "VA CIO role; OIT-wide direction once sworn in.",
+          "why_watch": "First confirmed VA CIO since Kurt DelBene left in January 2025. Senior Advisor to Secretary Collins since December 2025, so expect continuity with the Collins and Lawrence posture on EHRM, VistA and T4NG2 task orders.",
+          "verified_date": "2026-12-20",
+          "verification_note": "Confirmed by the Senate on 2026-12-20 per senate.gov Nominations Confirmed (Civilian), PN931-7, read 2026-12-20. Not yet on the VA OIT page or the VA Staff Biographies index; title and start date pending official VA confirmation.",
+          "source_url": "https://www.senate.gov/pagelayout/legislative/one_item_and_teasers/nom_confc.htm"
+        },
+        {
           "name": "Paul Lawrence",
-          "title": "Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer",
+          "title": "Performing the delegable duties of the Assistant Secretary for Information and Technology and Chief Information Officer (until Shatswell is sworn in)",
           "scope": "VA CIO role; OIT-wide direction.",
-          "why_watch": "Acting/delegated CIO. Sets posture on EHRM, VistA, and T4NG2 task-order strategy."
+          "why_watch": "Deputy Secretary performing the CIO duties through the handoff. Sets posture on EHRM, VistA, and T4NG2 task-order strategy."
         },
         {
           "name": "Zachary Schwartz",
