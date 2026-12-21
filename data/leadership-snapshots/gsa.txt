@@ -19,31 +19,26 @@ Government property for sale or lease
 Toggle submenu
 Personal property (tangible goods)
 Vehicle sales
-Products and services
-Toggle submenu
-Human capital
-Industrial products and services
-Office management
-Professional services
-Security and protection
-Transportation and logistics services
 Purchasing programs
 Toggle submenu
 Assisted acquisition
+Centralized acquisition
 Commercial platforms
 Emergency acquisition basic ordering agreements
 Federal strategic sourcing initiative
 Fleet management
 Governmentwide acquisition contracts
-HCaTS and HCaTS SB
 Multiple award schedule, or MAS
-OASIS and OASIS SB
 OneGov
 Requisition programs
+Professional services
+Toggle submenu
+OASIS Plus
 Shared services
 Toggle submenu
 HR and payroll services
 Support services for CABs
+Transportation and logistics services
 Featured Topics
 Auctions
 Federal assets available via auction to the general public.
@@ -146,18 +141,15 @@ Suggested training for doing business with us.
 Travel
 Toggle submenu
 Explore travel
-Plan a trip
-Toggle submenu
-Per diem rates
-Transportation (airfare rates, POV rates, etc.)
-Lodging
-Travel charge card
-Travel and lodging services
-Toggle submenu
-E-gov travel service (ETS)
-Rideshare
-Travel category schedule
+City Pair airfare
+Emergency lodging
+Employee relocation
 Federal travel regulation
+FedRooms
+GO.gov — federal travel and expense solution
+Long-term lodging
+Rail travel
+Rideshare
 Featured Topics
 Per diem rates look-up
 Allowances for lodging, meal and incidental costs while on official government travel.
@@ -175,12 +167,12 @@ MAS information technology
 USAccess
 Government initiatives
 Toggle submenu
-Super Intelligence
 Cybersecurity
 Emerging citizen technology
 FedRAMP
 Federal identity, credentials, and access management
 Robotic process automation community
+Super Intelligence
 Technology modernization fund
 Featured Topics
 Data.gov
@@ -190,11 +182,6 @@ Information technology products, services and solutions.
 About GSA
 Toggle submenu
 Explore About GSA
-Background and history
-Toggle submenu
-Overview
-Mission and strategic goals
-Role in presidential transitions
 Careers
 Toggle submenu
 Discover special hiring paths
@@ -206,17 +193,19 @@ Contact us
 Toggle submenu
 Request a speaker
 Events and training
-Leadership directory
-Toggle submenu
-Federal Acquisition Service
-Public Buildings Service
-Staff offices
+Mission and background
 Newsroom
 Toggle submenu
 Agency blog
 Congressional testimony
 News releases
 Speeches
+Organization
+Toggle submenu
+Leadership directory
+Federal Acquisition Service
+Public Buildings Service
+Role in presidential transitions
 Featured Topics
 Blog
 Read the latest GSA news, updates and analysis.
@@ -232,31 +221,26 @@ Government property for sale or lease
 expand menu
 Personal property (tangible goods)
 Vehicle sales
-Products and services
-expand menu
-Human capital
-Industrial products and services
-Office management
-Professional services
-Security and protection
-Transportation and logistics services
 Purchasing programs
 expand menu
 Assisted acquisition
+Centralized acquisition
 Commercial platforms
 Emergency acquisition basic ordering agreements
 Federal strategic sourcing initiative
 Fleet management
 Governmentwide acquisition contracts
-HCaTS and HCaTS SB
 Multiple award schedule, or MAS
-OASIS and OASIS SB
 OneGov
 Requisition programs
+Professional services
+expand menu
+OASIS Plus
 Shared services
 expand menu
 HR and payroll services
 Support services for CABs
+Transportation and logistics services
 Sell to government
 expand menu
 Explore sell to government
@@ -332,18 +316,15 @@ Register your business
 Travel
 expand menu
 Explore travel
-Plan a trip
-expand menu
-Per diem rates
-Transportation (airfare rates, POV rates, etc.)
-Lodging
-Travel charge card
-Travel and lodging services
-expand menu
-E-gov travel service (ETS)
-Rideshare
-Travel category schedule
+City Pair airfare
+Emergency lodging
+Employee relocation
 Federal travel regulation
+FedRooms
+GO.gov — federal travel and expense solution
+Long-term lodging
+Rail travel
+Rideshare
 Technology
 expand menu
 Explore technology
@@ -356,21 +337,16 @@ MAS information technology
 USAccess
 Government initiatives
 expand menu
-Super Intelligence
 Cybersecurity
 Emerging citizen technology
 FedRAMP
 Federal identity, credentials, and access management
 Robotic process automation community
+Super Intelligence
 Technology modernization fund
 About GSA
 expand menu
 Explore About GSA
-Background and history
-expand menu
-Overview
-Mission and strategic goals
-Role in presidential transitions
 Careers
 expand menu
 Discover special hiring paths
@@ -382,17 +358,19 @@ Contact us
 expand menu
 Request a speaker
 Events and training
-Leadership directory
-expand menu
-Federal Acquisition Service
-Public Buildings Service
-Staff offices
+Mission and background
 Newsroom
 expand menu
 Agency blog
 Congressional testimony
 News releases
 Speeches
+Organization
+expand menu
+Leadership directory
+Federal Acquisition Service
+Public Buildings Service
+Role in presidential transitions
 Home
 About GSA
 Organization
@@ -400,7 +378,7 @@ Leadership directory
 Office of the Administrator
 Edward C. Forst
 Administrator
-Michael Lynch
+Jeffrey Post
 Deputy Administrator
 Saul Japson
 Associate Deputy Administrator
@@ -411,8 +389,8 @@ Deputy Chief of Staff
 Krista Perkins
 White House Liaison
 National services
-Laura Stanton
-Acting Commissioner
+Jennifer Hill
+Commissioner
 Federal Acquisition Service
 Michael Gelber
 Acting Commissioner
@@ -442,7 +420,7 @@ Office of the Chief Financial Officer
 Bob Stafford
 Chief Administrative Services Officer
 Office of Administrative Services
-Mark O’Connell
+Vacant
 Associate Administrator
 Office of Congressional and Intergovernmental Affairs
 Greg Justice
@@ -460,7 +438,7 @@ Chair
 Civilian Board of Contract Appeals
 Print Page
 Email Page
-Last updated: Oct 2, 2026
+Last updated: Dec 18, 2026
 Top
 Glossary
 Home
@@ -471,7 +449,6 @@ Federal employees
 GSA employees
 Native American affairs
 Presidential or congressional commissions and boards
-Small business
 Governmentwide initiatives
 Centers of Excellence
 Digital experience

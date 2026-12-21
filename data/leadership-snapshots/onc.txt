@@ -167,17 +167,17 @@ News
 Events
 Latest News & Events
 Quarterly Newsletter
-September 30, 2026
-Coordinator's Quarterly – September 2026
+December 17, 2026
+Coordinator's Quarterly – December 2026
 Upcoming Event
 February 3, 2027, Washington
 ONC Annual Meeting
 Latest Blog
-September 30, 2026
-Less Pajama Time, More Patient Time: How Better Interoperability Can Reduce Physician Burden
+December 14, 2026
+Hospital Participation in the Trusted Exchange Framework and Common Agreement Grows
 Recent News
-October 6, 2026
-HHS Announces 2026 LEAP in Health IT Awardees to Accelerate the Use of Agentic AI in Clinical Care and Close Gaps in Laboratory Interoperability
+November 12, 2026
+ONC and CMS Launch Industry Electronic Prior Authorization Testing Initiative
 About
 Overview
 About ONC
@@ -192,11 +192,7 @@ Investments
 Strategic investments in programs, policies, and technology.
 Reports to Congress
 Annual health data and technology progress updates to Congress.
-Careers
 Careers at ONC
-View opportunities with ONC.
-Working at ONC
-Overview of workplace culture and employee experience.
 Contact
 Contact Us
 Reach ONC with general inquiries.
@@ -225,9 +221,7 @@ Overview
 Leadership
 History
 Open Government @ ONC
-Careers
 Careers at ONC
-Working at ONC
 Budget & Performance
 Funding & Grants
 Funding Announcements
@@ -239,9 +233,7 @@ Overview
 Leadership
 History
 Open Government @ ONC
-Careers
 Careers at ONC
-Working at ONC
 Budget & Performance
 Funding & Grants
 Funding Announcements
@@ -265,8 +257,6 @@ Elise Sweeney Anthony, JD
 Deputy National Coordinator for Health IT; Executive Director, Office of Programs and Implementation
 Avinash Shanbhag
 Deputy National Coordinator for Health IT; Executive Director, Office of Standards, Certification, and Analysis
-Molly Prieto
-Principal Deputy Director, Office of Standards, Certification, and Analysis
 John Rancourt
 Deputy Director, Office of Standards, Certification, and Analysis
 Zhan Caplan, MBA
@@ -293,7 +283,7 @@ Last Updated: April 1, 2026
 Submit Feedback
 Step 1 of 3
 33%
-Facebook
+LinkedIn
 This field is for validation purposes and should be left unchanged.
 Name (Required)
 First
@@ -323,7 +313,7 @@ If you have any screenshots or files related to the issue, please upload them he
 Previous Submit
 Cancel
 Subscribe for Email Updates
-Comments
+URL
 This field is for validation purposes and should be left unchanged.
 Email (Required)
 Submit

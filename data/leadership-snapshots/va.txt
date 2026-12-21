@@ -58,21 +58,19 @@ Office of Small and Disadvantaged Business Utilization
 Office of the Secretary
 Center for Faith
 Office of Survivors Assistance
+Office of the Deputy Secretary
 Office of Tribal Government Relations (OTGR)
 VA History Office
 Veterans Experience Office (VEO)
 Veterans Benefits Administration (VBA)
-Automated Benefits Delivery
-Office of Business Integration
 Chief of Staff
-Office of Financial Management
 Office of Performance Analysis and Integrity
 Field Operations
+Military to Civilian Readiness
 Policy and Oversight
 Compensation Service
 Education Service
 Insurance Service
-Loan Guaranty Service
 Medical Disability Examinations Office
 Pension and Fiduciary Service
 Veteran Readiness and Employment Service
@@ -104,7 +102,6 @@ S
 T
 V
 W
-Z
 James Baehr
 General Counsel
 Office of the General Counsel
@@ -129,7 +126,7 @@ Pete Kasperowicz
 Assistant Secretary for the Office of Public and Intergovernmental Affairs
 Office of Public and Intergovernmental Affairs
 Paul R. Lawrence, Ph.D.
-Performing the Delegable Duties of the Assistant Secretary for Information and Technology and Chief Information Officer
+Deputy Secretary of Veterans Affairs
 Office of the Secretary
 Cheryl L. Mason
 Inspector General
