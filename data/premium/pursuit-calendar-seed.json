@@ -1,11 +1,26 @@
 {
   "_meta": {
     "description": "Pursuit Calendar seed events. Source of truth when Supabase pursuit_calendar table is unreachable. Times are America/New_York (ET). Status is computed dynamically by the renderer for date-based events; explicit status values (Protest, Protest Due, Watch, Needs Source) are honored as-is.",
-    "last_curated_at": "2026-12-14",
+    "last_curated_at": "2026-12-21",
     "curator": "automated",
     "timezone": "America/New_York",
-    "window_start": "2026-12-14",
-    "window_end": "2027-03-14"
+    "window_start": "2026-12-21",
+    "window_end": "2027-03-21"
   },
-  "events": []
+  "events": [
+    {
+      "id": "8f4bc3de-e7f6-40e4-bbd7-c16372103dde",
+      "title": "I-STAT Middleware",
+      "event_date": "2026-12-21",
+      "event_time_et": null,
+      "agency": "DHA",
+      "vehicle": "HT940827QE027",
+      "ref": null,
+      "category": "deadline",
+      "status_override": null,
+      "source_url": "https://sam.gov/workspace/contract/opp/58a02bf4477a4063b91b0782acedd8b8/view",
+      "source_system": "sam.gov",
+      "notes": "Sol: HT940827QE027 · NAICS 541512"
+    }
+  ]
 }
