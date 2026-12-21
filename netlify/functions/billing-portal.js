@@ -20,6 +20,7 @@
 
 const { createClient } = require("@supabase/supabase-js");
 const Stripe = require("stripe");
+const { ensurePortalConfiguration } = require("./lib/billing-portal-config");
 
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -70,8 +71,14 @@ exports.handler = async (event) => {
   }
 
   try {
+    // The configuration is code (lib/billing-portal-config.js): it guarantees
+    // the cancel, payment-method and invoice features the dashboard copy
+    // promises. Without it Stripe falls back to the dashboard default, which
+    // shipped with cancellation switched off (member report, 2026-12-21).
+    const portal = await ensurePortalConfiguration(stripe, { siteUrl: SITE_URL });
     const session = await stripe.billingPortal.sessions.create({
       customer: user.stripe_customer_id,
+      configuration: portal.id,
       return_url: `${SITE_URL}/premium/dashboard.html`,
     });
     try {
@@ -81,7 +88,7 @@ exports.handler = async (event) => {
         error_signature: "customer_portal",
         source_function: "billing-portal",
         user_email: email,
-        details: { email, stripe_customer_id: user.stripe_customer_id, tier: user.subscription_tier, status: user.subscription_status },
+        details: { email, stripe_customer_id: user.stripe_customer_id, tier: user.subscription_tier, status: user.subscription_status, portal_configuration: portal.id, portal_action: portal.action },
       });
       if (logErr) console.error("billing-portal: ops_events insert failed (billing_portal_session_created):", logErr.message);
     } catch (logEx) {

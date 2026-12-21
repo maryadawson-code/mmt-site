@@ -14,6 +14,7 @@ require("./lib/stripe-ids"); // expand consolidated STRIPE_IDS into process.env 
 
 const { createClient } = require("@supabase/supabase-js");
 const Stripe = require("stripe");
+const { ensurePortalConfiguration } = require("./lib/billing-portal-config");
 
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -74,8 +75,10 @@ exports.handler = async (event) => {
       const subs = await stripe.subscriptions.list({ customer: customerId, status: "active", limit: 1 });
       if (subs.data.length > 0) {
         // Already has an active subscription — redirect to billing portal
+        const portal = await ensurePortalConfiguration(stripe, { siteUrl: SITE_URL });
         const portalSession = await stripe.billingPortal.sessions.create({
           customer: customerId,
+          configuration: portal.id,
           return_url: `${SITE_URL}/pricing.html`,
         });
         return {
