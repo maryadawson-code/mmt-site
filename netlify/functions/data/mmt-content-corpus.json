@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T23:05:13.188Z",
+  "generated_at": "2026-12-21T16:42:22.782Z",
   "total": 659,
   "counts": {
     "articles": 155,
@@ -3849,7 +3849,7 @@
       "type": "contract_intel",
       "title": "DHA Data Governance / Data Methods and Strategy (HT001126CE015)",
       "slug": "dha-data-governance-data-methods-and-strategy-ht001126ce015-",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "Update Oct 19, 2026: awarded. USASpending carries contract HT001126CE015 to Taurian Consulting 2 LLC (the Guidehouse and ReefPoint joint venture I reported in the Sep 11, 2026 brief) at $8,466,696, period Feb 25, 2026 to Jun 28, 2027, NAICS",
       "tags": [
         "Defense Health Agency (DHA)",
@@ -4002,7 +4002,7 @@
       "type": "contract_intel",
       "title": "VA IE&O (TISTA, task order 36C10B26F0468)",
       "slug": "va-ie-o-tista-task-order-36c10b26f0468-",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "Update Oct 5, 2026: OrangeSlices reported on Oct 2, 2026 that TISTA Science and Technology won a 5-year VA IE&O award, task order 36C10B26F0468 at about $164.1M, over 14 other bidders, alongside a separate SCM DSO award (36C10B26F0452, abou",
       "tags": [
         "Department of Veterans Affairs / VA TAC",
@@ -4153,7 +4153,7 @@
       "type": "contract_intel",
       "title": "VA Health Connect / IHT 2.0",
       "slug": "va-health-connect-iht-2-0",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "Update Oct 5, 2026: OrangeSlices reports that the IHT 2.0 protest forced VHA to award sole-source bridges for continuity, including a health informatics professional and technical services bridge to SDVOSB Rock Ferry dba MD Informatix and a",
       "tags": [
         "Department of Veterans Affairs / VHA",
@@ -4510,7 +4510,7 @@
       "type": "contract_intel",
       "title": "Swingtide — Market Intelligence Support",
       "slug": "swingtide-market-intelligence-support",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "Update Aug 17, 2026: Swingtide Inc awarded a 10-month DHA PEO DHMS Market Intelligence Support Services contract, HT003826CE001, $745,000, single bidder, posted January 2026. Market intelligence support, ~$745K, awarded Jan 2026. Solicitati",
       "tags": [
         "Defense Health Agency",
@@ -4629,7 +4629,7 @@
       "type": "contract_intel",
       "title": "IHS Four Directions Warehouse (4DW) — Clinical Data Repository",
       "slug": "ihs-four-directions-warehouse-4dw-clinical-data-repository",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "Update Aug 17, 2026: Cherokee Nation Integrated Health, LLC won the IHS 4DW modernization contract (140D0424C0039), $36,367,134.84, PoP Sept 24, 2024 to Sept 23, 2029; ISBEE set-aside. IHS Health IT Modernization program contract for develo",
       "tags": [
         "Indian Health Service (IHS) / HHS",
@@ -11013,7 +11013,7 @@
       "type": "cso_aoi",
       "title": "DHA Enterprise-Wide Commercial Solutions Opening (HT003826SC005)",
       "slug": "dha-enterprise-wide-cso-ht003826sc005",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "Usable by any current or future PAE or PMO across the DHA enterprise: Medical Digital Solutions, Medical Services, Medical Products.",
       "tags": [
         "cso",
@@ -11030,7 +11030,7 @@
       "type": "cso_aoi",
       "title": "HT003826SC005 AoI HT003826SC005-AOI0001: PAE Medical Digital Solutions End User Services (EUS): Application, Workflow, Adoption, and Change Support (AWACS)",
       "slug": "dha-enterprise-wide-cso-ht003826sc005-aoi-ht003826sc005-aoi0001",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "First requirement competed under the enterprise CSO. PAE MDS (the seat succeeding PEO DHMS) is moving end user services for its portfolio from legacy labor-intensive support contracts to a unified outcome-based delivery model across 11 user",
       "tags": [
         "cso",
@@ -11048,7 +11048,7 @@
       "type": "cso_aoi",
       "title": "DHA PARATUS (Profiling Action and Readiness Tracking Unified System) Commercial Solutions Opening (HT003826SC004)",
       "slug": "dha-paratus-cso-ht003826sc004",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "Third DHA CSO on file beside HT003826SC005 and HT003825SC001. Scope beyond AoI 1 is not stated in the notice read on 2026-10-19; the CSO's active dates are pending.",
       "tags": [
         "cso",
@@ -11065,7 +11065,7 @@
       "type": "cso_aoi",
       "title": "HT003826SC004 AoI 1: Periodic Health Assessment Modernization",
       "slug": "dha-paratus-cso-ht003826sc004-aoi-1",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "First and so far only AoI under PARATUS. Four-day response window, July 23 to July 27 2026. Award not verified as of October 19 2026; the notice does not state a PSC, a set-aside or a value.",
       "tags": [
         "cso",
@@ -11190,7 +11190,7 @@
       "type": "cso_aoi",
       "title": "PEO DHMS Innovation Solutions CSO (HT003826SC001)",
       "slug": "dha-peo-dhms-workforce-3-0-wf3-idiq",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "description": "NAICS 541618. Tracked because DHA is migrating discrete, project-scoped work off the Workforce 3.0 IDIQ into this CSO and HT003825SC001. OCI mitigation is a defined Phase 1a proposal element rather than a bar to entry.",
       "tags": [
         "cso",

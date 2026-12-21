@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17T18:06:24.939Z",
-  "candidate_count": 56,
+  "generated_at": "2026-12-21T16:46:22.790Z",
+  "candidate_count": 57,
   "newest_eligible": {
-    "id": "capture-corner-2026-12-11.html",
-    "path": "premium/briefs/capture-corner-2026-12-11.html",
-    "url": "/premium/briefs/capture-corner-2026-12-11.html",
-    "publish_date": "2026-12-11",
+    "id": "capture-corner-2026-12-18.html",
+    "path": "premium/briefs/capture-corner-2026-12-18.html",
+    "url": "/premium/briefs/capture-corner-2026-12-18.html",
+    "publish_date": "2026-12-18",
     "description": "Dated Capture Corner newsletter issue."
   },
-  "redirect_target_in_netlify_toml": "/premium/briefs/capture-corner-2026-12-18.html",
+  "redirect_target_in_netlify_toml": "/premium/briefs/capture-corner-2026-12-22.html",
   "redirect_target_is_pre_staged": true,
   "redirect_stale": false,
   "candidates": [
@@ -381,6 +381,13 @@
       "path": "premium/briefs/capture-corner-2026-12-18.html",
       "url": "/premium/briefs/capture-corner-2026-12-18.html",
       "publish_date": "2026-12-18",
+      "description": "Dated Capture Corner newsletter issue."
+    },
+    {
+      "id": "capture-corner-2026-12-22.html",
+      "path": "premium/briefs/capture-corner-2026-12-22.html",
+      "url": "/premium/briefs/capture-corner-2026-12-22.html",
+      "publish_date": "2026-12-22",
       "description": "Dated Capture Corner newsletter issue."
     },
     {
