@@ -67,16 +67,18 @@ Roles are organized by CDC office, center, and institute.
 Select a role listed on this page to view the leader's biography.
 CDC leadership biographies cover leaders' roles at CDC, professional experience, and education.
 Immediate Office of the Director
-CDC Director
+CDC Director and ATSDR Administrator
 Erica Schwartz, MD, MPH, JD (RADM, USPHS, RET)
-Principal Deputy Director and Chief Operating Officer
-Sean Slovenski
-Deputy Director and Chief Medical Officer
-Jennifer Shuford, MD, MPH
-Chief of Staff &ndash; Acting
+Acting Principal Deputy Director and Chief Operating Officer
+Henry Walke, MD, MPH
+Acting Deputy Director and Chief Medical Officer
+Paige Armstrong, MD, MHS (CAPT, USPHS)
+Acting Chief of Staff
 Mina Zadeh, PhD, MPH
-Acting Deputy Director for Public Affairs, Acting Director of Communications, and Senior Advisor to the Director
-Caroline DeBerry
+Deputy Director for Public Affairs
+Brian Wright
+Deputy Director for Strategic Communications
+Brandon Charochak
 Deputy Director for Legislative Affairs
 Stephen Sayle
 Deputy Director for Global Health
@@ -88,9 +90,9 @@ CDC Centers and Institute
 Center for Forecasting and Outbreak Analytics (CFA) - Director
 Jason Asher, PhD
 Mar 16, 2026
-Global Health Center (GHC) - Director
-Paige Alexandra Armstrong, MD MHS (CAPT, USPHS)
-Aug 17, 2026
+Global Health Center (GHC) - Acting Director
+John Vertefeuille, PhD, MHS
+Nov 9, 2026
 National Center on Birth Defects and Developmental Disabilities (NCBDDD) - Acting Director
 Suzanne Gilboa, PhD
 July 21, 2025
@@ -103,18 +105,18 @@ Apr 15, 2026
 National Center for Environmental Health/Agency for Toxic Substances and Disease Registry (NCEH/ATSDR) - Director
 Aaron (Ari) Bernstein, MD, MPH
 Feb 17, 2026
-National Center for HIV, Viral Hepatitis, STD, and TB Prevention (NCHHSTP) - Acting Director
+National Center for HIV, Viral Hepatitis, STD, and TB Prevention (NCHHSTP) - Director
 Ren&aacute;ta D. Ellington, PhD, MSEd
-Apr 9, 2025
-National Center for Health Statistics (NCHS) &ndash; Acting Director
+Dec 10, 2026
+National Center for Health Statistics (NCHS) &ndash; Director
 Carolyn Greene, MD
-Aug 21, 2026
-National Center for Immunization and Respiratory Diseases (NCIRD) - Acting Director
-Rebecca Greco Kon&eacute;, MPH
-July 6, 2026
-National Center for Injury Prevention and Control (NCIPC) - Acting Director
-Manisha Patel, MD, MS, MBA (CAPT, USPHS)
-July 13, 2026
+Nov 29, 2026
+National Center for Immunization and Respiratory Diseases (NCIRD) - Director
+David Sugerman, MD, MPH (CAPT, USPHS)
+Dec 18, 2026
+National Center for Injury Prevention and Control (NCIPC) - Director
+Kristin Holland, PhD, MPH
+Dec 13, 2026
 National Center for State, Tribal, Local, and Territorial Public Health Infrastructure and Workforce (NCSTLTPHIW) - Director
 Ermias Belay, MD
 Oct 16, 2026
@@ -122,15 +124,12 @@ National Institute for Occupational Safety and Health (NIOSH) - Director
 John Howard, MD, MPH, JD, LLM, MBA
 Jan 19, 2024
 CDC Offices
-Principal Deputy Director and Chief Operating Officer
-Sean Slovenski
-June 3, 2026
-Chief of Staff &ndash; Acting
+Acting Principal Deputy Director and Chief Operating Officer
+Henry Walke, MD, MPH
+Dec 18, 2026
+Acting Chief of Staff
 Mina Zadeh, PhD, MPH
-Oct 8, 2026
-Acting Deputy Director for Public Affairs, Acting Director of Communications, and Senior Advisor to the Director
-Caroline DeBerry
-Aug 21, 2026
+Nov 13, 2026
 Office of Budget Policy and Appropriations (OBPA) - Acting Director
 Rachel Holloway, MPH
 Apr 9, 2025
@@ -140,11 +139,11 @@ Sept 19, 2024
 Office of Policy, Performance, and Evaluation (OPPE) - Acting Director
 Noah Aleshire, JD
 Mar 18, 2025
-Office of Public Health Data, Surveillance, and Technology (OPHDST) - Acting Director
+Office of Public Health Data, Surveillance, and Technology (OPHDST) - Director
 Matt Ritchey, PT, DPT, MPH (CAPT, USPHS)
-Apr 15, 2026
-Office of Readiness and Response (ORR) - Director
-Henry Walke, MD, MPH
+Nov 23, 2026
+Office of Readiness and Response (ORR) - Acting Director
+Athalia Christie, DrPH, MIA
 Jan 18, 2024
 Office of Science (OS) - Director
 Althea Grant-Lenzy, PhD, MSS (RDML, USPHS)
@@ -153,7 +152,6 @@ On This Page
 Immediate Office of the Director
 CDC Centers and Institute
 CDC Offices
-Oct. 16, 2026
 Sources and Page Info
 Print
 Share
@@ -163,11 +161,11 @@ Twitter
 Syndicate
 Content Source
 Centers for Disease Control and Prevention
-About This Page
+About this page
 Published: May 15, 2024
-Updated: October 16, 2026
+Updated: January 1, 2027
 This page was last updated on this date. Updates may include minor edits, image changes, or other modifications to page content.
-Reviewed: October 16, 2026
+Reviewed: January 1, 2027
 The information on this page was last reviewed by subject matter experts to ensure accuracy.
 About CDC
 Learn about CDC&rsquo;s mission to protect you 24-7.

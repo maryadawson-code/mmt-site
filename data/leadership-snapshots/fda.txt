@@ -8,6 +8,7 @@ The .gov means it’s official.
 Federal government websites often end in .gov or .mil. Before sharing sensitive information, make sure you're on a federal government site.
 The site is secure.
 The https:// ensures that you are connecting to the official website and that any information you provide is encrypted and transmitted securely.
+Per Executive Order 14434 , federal agencies are now using "Super Intelligence" (SI) in place of "Artificial Intelligence" (AI). You may see both terms across FDA content during this transition. Learn more at FDA’s Use of “Super Intelligence” and “SI” Under Executive Order 14434 .
 Search
 Menu
 Search FDA
@@ -79,53 +80,50 @@ Oncology Center of Excellence
 FDA Modernization Efforts for Establishing a Unified Human Foods Program, New Model for Field Operations and More
 FDA Organization Charts
 Acting Commissioner of Food and Drugs
-Kyle Diamantas, J.D.
 Principal Deputy Commissioner
-Vacant
-Chief Counsel
-Sean R. Keveney J.D.
-Chief Financial Officer
-Benjamin D. Moncarz
-Chief Scientist
-Steven Kozlowski, M.D.
+Sara Brenner M.D., M.P.H.
 Acting Chief of Staff
 Deputy Commissioner for Strategic Initiatives
 Special Counsel for FDA, Office of the Chief Counsel
 Lowell M. Zeta, J.D.
+Chief Counsel
+Sean R. Keveney J.D.
 Deputy Commissioner for Policy, Legislation, and International Affairs
 Grace Graham
-Acting Deputy Commissioner for Food
-Donald A. Prater, D.V.M.
+Deputy Commissioner for Technology
+Jared Seehafer, M.S.
 Deputy Commissioner for Operations and Chief Operating Officer
 Melanie Keller, MBA
-Deputy Commissioner for Technology and Artificial Intelligence
-Jared Seehafer, M.S.
-Acting Associate Commissioner for External Affairs
+Chief Financial Officer
+Benjamin D. Moncarz
+Acting Associate Commissioner for Public Affairs
 Caleb Michaud
-Associate Commissioner for Minority Health
+Director, Office of Health Advancement
 Vacant
-Associate Commissioner for Women's Health
-Kaveeta Vasisht, M.D., Pharm.D.
-Dr. Elizabeth Miller
-Associate Commissioner for Inspections and Investigations
-Elizabeth Miller, Pharm.D.
+Chief Scientist
+Steven Kozlowski, M.D.
+Acting Deputy Commissioner for Food
+Donald A. Prater, D.V.M.
 Director, Center for Biologics Evaluation and Research
 Karim Mikhail, B.Pharm, MSc
 Director, Center for Devices and Radiological Health
 Michelle E. Tarver, M.D., Ph.D.
 Director, Center for Drug Evaluation and Research
 Michael Davis M.D., Ph.D.
-Director, Oncology Center of Excellence
-Angelo de Claro, M.D.
 Director, Center for Tobacco Products
 Bret Koplow Ph.D., J.D.
 Director, Center for Veterinary Medicine
 Timothy C. Schell, Ph.D.
+Director, Oncology Center of Excellence
+Angelo de Claro, M.D.
+Dr. Elizabeth Miller
+Associate Commissioner for Inspections and Investigations
+Elizabeth Miller, Pharm.D.
 Resources For You
 FDA Organization
 Contact FDA
 Content current as of:
-10/07/2026
+12/14/2026
 Feedback
 FDA Archive
 About FDA
