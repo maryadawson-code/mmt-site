@@ -52,6 +52,20 @@ const SITE_URL = 'https://missionmeetstech.com';
 // Why ET: a file dated 2026-05-15 should publish at 00:00 ET on May 15,
 // not at 00:00 UTC (which is 20:00 ET on May 14). Prior UTC-midnight gates
 // caused the 2026-05-15 build to filter out same-day files until 04:00 UTC.
+// Article age in whole days against the Eastern date: the same arithmetic as
+// checkRecentArticles in scripts/validate-site-index.js, so the 90-day gate
+// and the leak probe flip on the same day. Measured on the UTC clock, an
+// article crossing day 90 went public at 00:00 UTC while the probe still
+// called it recent until 05:00 UTC, and every production build failed in
+// between (2026-12-29, the-floor-at-winston-salem).
+function ageDaysET(date) {
+  const d = date instanceof Date ? date : new Date(date);
+  const dayKey = isNaN(d.getTime()) ? String(date).slice(0, 10) : d.toISOString().slice(0, 10);
+  const day = new Date(`${dayKey}T00:00:00Z`).getTime();
+  const today = new Date(`${todayET()}T00:00:00Z`).getTime();
+  return Math.floor((today - day) / 86400000);
+}
+
 function todayET() {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 }
@@ -626,8 +640,7 @@ function generateArticlePages(articles, glossaryTerms) {
     articleContent = articleContent.replace(/<p>Mary['']s full LinkedIn post[^<]*<a[^>]*>[^<]*<\/a>[^<]*<\/p>/gi, '');
 
     // Calculate article age in days for paywall gating
-    const articleDate = new Date(article.date);
-    const ageDays = Math.floor((Date.now() - articleDate.getTime()) / 86400000);
+    const ageDays = ageDaysET(article.date);
     const isEarlyAccess = ageDays <= 2;
     const accessTier = ageDays <= 90 ? 'premium' : 'email';
 
@@ -1170,7 +1183,7 @@ function generateLatestArticlesHtml(archive, count) {
     ).join('');
     const isExternal = item.url && item.url.startsWith('http');
     const linkAttrs = isExternal ? ' target="_blank" rel="noopener"' : '';
-    const itemAge = Math.floor((Date.now() - new Date(item.date).getTime()) / 86400000);
+    const itemAge = ageDaysET(item.date);
     const isPremium = itemAge <= 90;
     const premiumBadge = isPremium ? '<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#92710A;background:rgba(146,113,10,0.08);border:1px solid rgba(146,113,10,0.2);border-radius:999px;padding:2px 8px;margin-left:6px;">&#9733; Premium</span>' : '';
     return `<a href="${item.url}"${linkAttrs} class="article-card no-underline">
@@ -1443,7 +1456,7 @@ function generateLatestAllHtml(archive, feed, excludeSlugs) {
     const isExternal = item.url && item.url.startsWith('http');
     const linkAttrs = isExternal ? 'target="_blank" rel="noopener"' : '';
     const externalIcon = isExternal ? ' <svg width="0.75em" height="0.75em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:baseline;opacity:0.5;" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>' : '';
-    const itemAgeDays = Math.floor((Date.now() - item.sortDate.getTime()) / 86400000);
+    const itemAgeDays = ageDaysET(item.sortDate);
     const isPremiumArticle = itemAgeDays <= 90;
     const premiumBadge = isPremiumArticle ? ' <a href="/pricing.html" class="premium-badge no-underline" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#92710A;background:rgba(146,113,10,0.08);border:1px solid rgba(146,113,10,0.2);border-radius:999px;padding:2px 8px;" title="Premium article — see plans">&#9733; Premium</a>' : '';
     return `<article class="card rounded-xl p-6 archive-item" data-content-type="article" data-topics="${topicSlugs}" data-age-days="${itemAgeDays}" data-access="${isPremiumArticle ? 'premium' : 'email'}">
