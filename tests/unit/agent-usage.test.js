@@ -3,7 +3,7 @@
 
 import { describe, it, expect } from "vitest";
 import {
-  monthKey, monthWindow, allowanceState, alertsCrossed, summarizeRows, sendAllowanceAlerts, alertCopy, ownerPauseNotice, ALERT_FROM, statement, isMissingColumn,
+  monthKey, monthWindow, allowanceState, alertsCrossed, summarizeRows, isProtocolRow, isBillableRow, sendAllowanceAlerts, alertCopy, ownerPauseNotice, ALERT_FROM, statement, isMissingColumn,
 } from "../../netlify/functions/lib/agent-usage.js";
 
 const rowsFor = (n, refOf) => Array.from({ length: n }, (_, i) => ({
@@ -187,5 +187,34 @@ describe("alerts", () => {
     const out = await sendAllowanceAlerts({ email: "m@x.com", tokenId: "tok-r", month: "2026-10", alerts: ["paused"], calls: 10000, pricingConfirmed: true, notifyOwner: true, pause: { code: "OVERAGE_LIMIT_REACHED", limit: 5000, resumes: "November 1" }, ...d });
     expect(out).toEqual(["paused"]);
     expect(d.store.size).toBe(1);
+  });
+});
+
+describe("MCP protocol rows", () => {
+  const row = (tool, status = 200, i = 0) => ({
+    created_at: `2026-12-01T00:00:${String(i).padStart(2, "0")}Z`, status_code: status,
+    endpoint: tool.startsWith("/api/mcp:") ? tool : "/api/mcp:tools/call", tool, client_ref: null, records_returned: 1,
+  });
+  it("a handshake row is a protocol row; a tool call and a REST row are not", () => {
+    expect(isProtocolRow(row("/api/mcp:initialize"))).toBe(true);
+    expect(isProtocolRow(row("/api/mcp:notifications/initialized"))).toBe(true);
+    expect(isProtocolRow(row("/api/mcp:tools/list"))).toBe(true);
+    expect(isProtocolRow(row("/api/mcp:server/discover"))).toBe(true);
+    expect(isProtocolRow(row("mmt_list_contracts"))).toBe(false);
+    expect(isProtocolRow({ endpoint: "/api/v1/opportunities", tool: null, status_code: 200 })).toBe(false);
+    expect(isBillableRow(row("/api/mcp:initialize"))).toBe(false);
+    expect(isBillableRow(row("mmt_list_contracts"))).toBe(true);
+    expect(isBillableRow(row("mmt_list_contracts", 409))).toBe(false);
+  });
+  it("the statement lists handshakes as calls and never as billable or overage", () => {
+    // Codex's pattern: three handshake rows before every real call.
+    const kinds = ["/api/mcp:initialize", "/api/mcp:notifications/initialized", "/api/mcp:server/discover", "mmt_list_contracts"];
+    const rows = Array.from({ length: 12 }, (_, i) => row(kinds[i % 4], 200, i));
+    const s = summarizeRows(rows, { month: "2026-12", allowance: 2, rate: 0.01, limit: 10 });
+    expect(s.calls).toBe(12);
+    expect(s.billable_calls).toBe(3);
+    expect(s.overage_calls).toBe(1);
+    expect(s.overage_usd).toBe(0.01);
+    expect(s.by_tool.find((t) => t.tool === "/api/mcp:initialize").calls).toBe(3);
   });
 });

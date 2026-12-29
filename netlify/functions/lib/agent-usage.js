@@ -45,6 +45,25 @@ function isBillableStatus(statusCode) {
   return s > 0 && s < 400;
 }
 
+/**
+ * An MCP protocol row: the handshake a connector sends before any tool call
+ * (initialize, notifications/initialized, ping, tools/list, server/discover).
+ * Codex opens a fresh MCP session for nearly every tool batch, which is three
+ * handshake rows per real call, so a member would pay for the protocol. A
+ * protocol row is logged and shows on the statement as a call, but it is never
+ * counted toward the allowance and never billed. lib/agent-auth.js applies the
+ * same rule to the gate's month count as a PostgREST filter.
+ */
+function isProtocolRow(row) {
+  const t = String((row && (row.tool || row.endpoint)) || "");
+  return t.startsWith("/api/mcp:") && t !== "/api/mcp:tools/call";
+}
+
+/** A real call that returned data: the one kind counted toward the allowance and billed past it. */
+function isBillableRow(row) {
+  return isBillableStatus(row && row.status_code) && !isProtocolRow(row);
+}
+
 /** "YYYY-MM" for a Date or ISO string (UTC). */
 function monthKey(d) {
   const dt = d instanceof Date ? d : new Date(d || Date.now());
@@ -115,7 +134,7 @@ function summarizeRows(rows, { month, allowance = ALLOWANCE.CALLS_PER_MONTH, rat
     const status = Number(r.status_code) || 0;
     const isErr = status >= 400;
     if (isErr) errors += 1;
-    if (isBillableStatus(status)) billable += 1;
+    if (isBillableRow(r)) billable += 1;
     const rec = Number(r.records_returned) || 0;
     records += rec;
     cost += Number(r.cost_usd) || 0;
@@ -132,7 +151,7 @@ function summarizeRows(rows, { month, allowance = ALLOWANCE.CALLS_PER_MONTH, rat
   // Overage is priced in call order over the billable calls only: the first
   // `allowance` calls that returned data are included, every one after that is
   // overage, attributed to the client_ref that made it.
-  const ordered = (rows || []).filter((r) => isBillableStatus(r.status_code)).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  const ordered = (rows || []).filter((r) => isBillableRow(r)).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
   const overageByRef = new Map();
   ordered.forEach((r, i) => {
     if (i >= allowance && (cap == null || i < allowance + cap)) {
@@ -164,7 +183,7 @@ function summarizeRows(rows, { month, allowance = ALLOWANCE.CALLS_PER_MONTH, rat
     response_bytes: bytes,
     by_client_ref: byClientRef,
     by_tool: [...byTool.values()].sort((x, y) => y.calls - x.calls),
-    note: "Only calls that returned data (status below 400) count against the allowance; errors and rejected calls are listed and never billed. Overage is priced in call order: the first billable calls up to the allowance are included; each one after that, up to overage_limit_calls, is billed at overage_usd_per_call and attributed to the client_ref that made it. At the limit the connection pauses until the next month; nothing past it is billed. client_ref is opaque to MMT.",
+    note: "Only calls that returned data (status below 400) count against the allowance; errors and rejected calls are listed and never billed, and neither are MCP handshake rows (initialize, tools/list, notifications), which a connector sends before its tool calls. Overage is priced in call order: the first billable calls up to the allowance are included; each one after that, up to overage_limit_calls, is billed at overage_usd_per_call and attributed to the client_ref that made it. At the limit the connection pauses until the next month; nothing past it is billed. client_ref is opaque to MMT.",
   };
 }
 
@@ -331,6 +350,8 @@ module.exports = {
   UNATTRIBUTED,
   ALERT_KINDS,
   isBillableStatus,
+  isProtocolRow,
+  isBillableRow,
   monthKey,
   monthWindow,
   allowanceState,

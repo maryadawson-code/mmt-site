@@ -147,3 +147,16 @@ describe("runtime data files are bundled with the functions", () => {
     }
   });
 });
+
+describe("Contract Tracker empty-result hint", () => {
+  it("an unmatched filter returns the agencies, statuses and classifications on file; a match carries no hint", () => {
+    const out = fed.listContracts({ agency: "zzz-no-such-agency" }, PG, NOW);
+    expect(out.total_count).toBe(0);
+    expect(out.hint.agencies.length).toBeGreaterThan(5);
+    expect(out.hint.agencies.some((a) => /Defense Health Agency/.test(a))).toBe(true);
+    expect(out.hint.statuses).toContain("awarded");
+    expect(out.hint.classifications.length).toBeGreaterThan(0);
+    expect(fed.listContracts({}, PG, NOW).hint).toBeUndefined();
+    expect(fed.listContracts({ agency: "Veterans" }, PG, NOW).hint).toBeUndefined();
+  });
+});
