@@ -16,6 +16,7 @@ const { logOpsEvent } = require("./lib/ops-ledger");
 const { buildFoundingMemberWelcome, buildPremiumWelcome } = require("./lib/email-templates/founding-member-welcome");
 const { Sentry } = require("./lib/sentry");
 const team = require("./lib/team-plan");
+const failedRenewal = require("./lib/failed-renewal");
 
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY;
 const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
@@ -140,6 +141,18 @@ function isMmtEvent(stripeEvent) {
     if (subMeta.app && subMeta.app !== "mmt") return { mmt: false, reason: `invoice_metadata_app_${subMeta.app}` };
     if (subMeta.app === "mmt" || subMeta.product === "mmt_premium" || subMeta.product === team.TEAM_PRODUCT) {
       return { mmt: true, reason: "invoice_subscription_metadata" };
+    }
+    // Payment-Link Premium subscriptions carry no metadata at all, so their
+    // invoices reached here and were dropped as foreign: every
+    // invoice.payment_failed for a monthly or annual member was logged as
+    // FOREIGN_EVENT_IGNORED and the stripe_payment_failed branch never ran
+    // (two declines on 2026-12-25 and 2026-12-28 went unseen). The lines'
+    // price ids are the same signal the subscription check below uses.
+    const linePrice = failedRenewal.invoiceLinePriceIds(obj)
+      .find((id) => ALL_MMT_PREMIUM_PRICE_IDS.includes(id) || AGENT_ACCESS_ADDON_PRICE_IDS.includes(id));
+    if (linePrice) return { mmt: true, reason: `invoice_line_price:${linePrice}` };
+    if (failedRenewal.invoiceLineLookupKeys(obj).includes(team.SEAT_LOOKUP_KEY)) {
+      return { mmt: true, reason: "invoice_line_team_seat" };
     }
   }
   // Subscription-shaped objects carry items.data[].price.id — accept any
@@ -952,19 +965,15 @@ exports.handler = async (event) => {
     }
 
     case "invoice.payment_failed": {
+      // A member's renewal charge was declined. lib/failed-renewal.js emails
+      // the member once per invoice (from Mary, hosted invoice link), alerts
+      // Mary on the first attempt and when Stripe gives up, and writes one
+      // ops row per attempt. It never throws; failures land in the row.
       const invoice = stripeEvent.data.object;
-      console.log(`stripe-webhook: payment failed — invoice ${invoice.id} (customer: ${invoice.customer})`);
-      {
-        const { error: logErr } = await supabase.from("ops_events").insert({
-          event_type: "stripe_payment_failed",
-          source_function: "stripe-webhook",
-          severity: "error",
-          details: { type: stripeEvent.type, invoice_id: invoice.id, customer: invoice.customer, amount_due: invoice.amount_due },
-        });
-        if (logErr) console.error("stripe-webhook: ops_events insert failed (stripe_payment_failed):", logErr.message);
-      }
+      console.log(`stripe-webhook: payment failed — invoice ${invoice.id} (customer: ${invoice.customer}, attempt ${invoice.attempt_count})`);
+      const outcome = await failedRenewal.handleFailedRenewal({ stripe, supabase, invoice, sendEmail });
       await recordEventProcessed();
-      return { statusCode: 200, body: JSON.stringify({ received: true, type: stripeEvent.type }) };
+      return { statusCode: 200, body: JSON.stringify({ received: true, type: stripeEvent.type, outcome }) };
     }
 
     default:
