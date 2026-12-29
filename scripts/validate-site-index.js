@@ -35,7 +35,8 @@ const GOLDENS = require("./lib/support-goldens");
 const { isExcluded, isMemberPage, SCRIPT_GATED_PAGES, TITLE_ONLY_PAGES } = require("./build-site-index");
 const { loadSiteIndex, urlKey, INDEX_FILE } = require("../netlify/functions/lib/site-index");
 const { retrieve, visibleItems, INTENTS } = require("../netlify/functions/lib/support-retrieval");
-const { loadCorpus, todayET } = require("../netlify/functions/lib/content-index");
+const { loadCorpus } = require("../netlify/functions/lib/content-index");
+const { ageDaysET } = require("./lib/publish-gate");
 
 const ROOT = path.join(__dirname, "..");
 const DIST_DIR = path.join(ROOT, "dist");
@@ -154,12 +155,15 @@ function checkPaywall(index, fail) {
  */
 function checkRecentArticles(index, fail) {
   const byUrl = new Map((index.pages || []).map((p) => [p.url, p]));
-  const today = new Date(`${todayET()}T00:00:00Z`).getTime();
   let checked = 0;
   for (const item of loadCorpus().items || []) {
     if (item.type !== "article" || !item.date) continue;
-    const ageDays = Math.floor((today - new Date(`${String(item.date).slice(0, 10)}T00:00:00Z`).getTime()) / 86400000);
-    if (ageDays < 0 || ageDays > ARTICLE_GATE_DAYS) continue;
+    // Same age build.js gates on (publish-gate.js). Until 2026-12-28 this
+    // counted ET calendar days while build.js counted UTC days from
+    // Date.now(), so between 00:00 and 05:00 UTC on an article's 91st day
+    // the build had opened the body and this probe still expected it gated.
+    const ageDays = ageDaysET(item.date);
+    if (!Number.isFinite(ageDays) || ageDays < 0 || ageDays > ARTICLE_GATE_DAYS) continue;
     const page = byUrl.get(urlKey(item.url));
     if (!page) continue;
     const body = bare(item.excerpt);

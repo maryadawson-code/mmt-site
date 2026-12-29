@@ -20,7 +20,7 @@ const { CHAT_CAPS: askMmtChatCaps, FREE_CAP: askMmtFreeCap } = require('./netlif
 // number the bill does not use. Unconfirmed pricing renders nothing at all.
 const { ALLOWANCE: agentAllowance } = require('./netlify/functions/lib/agent-config');
 const agentAllowanceCopy = require('./netlify/functions/lib/agent-allowance-copy');
-const { isFutureDated } = require('./scripts/lib/publish-gate');
+const { isFutureDated, ageDaysET } = require('./scripts/lib/publish-gate');
 
 // Autonomous feature-vote system: which vote features are live this build.
 // Populated once at build start from the Supabase `feature_flags` table
@@ -626,8 +626,11 @@ function generateArticlePages(articles, glossaryTerms) {
     articleContent = articleContent.replace(/<p>Mary['']s full LinkedIn post[^<]*<a[^>]*>[^<]*<\/a>[^<]*<\/p>/gi, '');
 
     // Calculate article age in days for paywall gating
-    const articleDate = new Date(article.date);
-    const ageDays = Math.floor((Date.now() - articleDate.getTime()) / 86400000);
+    // ET calendar days, the same clock as the publish gate and the site-index
+    // validator (scripts/lib/publish-gate.js). Date.now() here opened a
+    // body at 00:00 UTC on its 91st day while the validator, on ET dates,
+    // still probed it until 05:00 UTC (2026-12-28).
+    const ageDays = ageDaysET(article.date);
     const isEarlyAccess = ageDays <= 2;
     const accessTier = ageDays <= 90 ? 'premium' : 'email';
 
@@ -1170,7 +1173,7 @@ function generateLatestArticlesHtml(archive, count) {
     ).join('');
     const isExternal = item.url && item.url.startsWith('http');
     const linkAttrs = isExternal ? ' target="_blank" rel="noopener"' : '';
-    const itemAge = Math.floor((Date.now() - new Date(item.date).getTime()) / 86400000);
+    const itemAge = ageDaysET(item.date);
     const isPremium = itemAge <= 90;
     const premiumBadge = isPremium ? '<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#92710A;background:rgba(146,113,10,0.08);border:1px solid rgba(146,113,10,0.2);border-radius:999px;padding:2px 8px;margin-left:6px;">&#9733; Premium</span>' : '';
     return `<a href="${item.url}"${linkAttrs} class="article-card no-underline">
@@ -1443,7 +1446,7 @@ function generateLatestAllHtml(archive, feed, excludeSlugs) {
     const isExternal = item.url && item.url.startsWith('http');
     const linkAttrs = isExternal ? 'target="_blank" rel="noopener"' : '';
     const externalIcon = isExternal ? ' <svg width="0.75em" height="0.75em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:baseline;opacity:0.5;" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>' : '';
-    const itemAgeDays = Math.floor((Date.now() - item.sortDate.getTime()) / 86400000);
+    const itemAgeDays = ageDaysET(item.sortDate);
     const isPremiumArticle = itemAgeDays <= 90;
     const premiumBadge = isPremiumArticle ? ' <a href="/pricing.html" class="premium-badge no-underline" style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#92710A;background:rgba(146,113,10,0.08);border:1px solid rgba(146,113,10,0.2);border-radius:999px;padding:2px 8px;" title="Premium article — see plans">&#9733; Premium</a>' : '';
     return `<article class="card rounded-xl p-6 archive-item" data-content-type="article" data-topics="${topicSlugs}" data-age-days="${itemAgeDays}" data-access="${isPremiumArticle ? 'premium' : 'email'}">
