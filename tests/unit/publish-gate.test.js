@@ -6,7 +6,45 @@ import { describe, it, expect } from "vitest";
 import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
-const { isFutureDated, todayET } = require("../../scripts/lib/publish-gate.js");
+const { isFutureDated, todayET, ageDaysET } = require("../../scripts/lib/publish-gate.js");
+
+// The 2026-12-28 failure: an article dated 2026-09-29 is 90 ET days old all
+// of Dec 28 ET, and 91 from midnight ET on Dec 29. build.js, floored on
+// Date.now() against UTC midnight, called it 91 from 00:00 UTC Dec 29 (7 PM
+// ET Dec 28) and opened the body; the validator, on ET days, still probed
+// it. Both now read ageDaysET.
+describe("ageDaysET", () => {
+  const sep29 = "2026-09-29";
+  const eveningEtDec28 = new Date("2026-12-29T00:01:00Z"); // 7:01 PM ET, Dec 28
+  const justAfterMidnightEtDec29 = new Date("2026-12-29T05:01:00Z");
+
+  it("counts ET calendar days, so 7 PM ET on Dec 28 is still day 90", () => {
+    expect(ageDaysET(sep29, eveningEtDec28)).toBe(90);
+    expect(ageDaysET(sep29, justAfterMidnightEtDec29)).toBe(91);
+  });
+
+  it("gates and probes agree at the 90-day boundary", () => {
+    const gated = (at) => ageDaysET(sep29, at) <= 90;
+    expect(gated(eveningEtDec28)).toBe(true);
+    expect(gated(justAfterMidnightEtDec29)).toBe(false);
+  });
+
+  it("accepts the UTC-midnight Date gray-matter hands build.js", () => {
+    expect(ageDaysET(new Date("2026-09-29T00:00:00Z"), eveningEtDec28)).toBe(90);
+  });
+
+  it("is 0 on the publish day and negative for a future date", () => {
+    expect(ageDaysET("2026-12-28", eveningEtDec28)).toBe(0);
+    expect(ageDaysET("2026-12-29", eveningEtDec28)).toBe(-1);
+  });
+
+  it("is NaN for anything unparseable, which no <= comparison treats as recent", () => {
+    expect(ageDaysET(undefined, eveningEtDec28)).toBeNaN();
+    expect(ageDaysET("September 29, 2026", eveningEtDec28)).toBeNaN();
+    expect(ageDaysET(new Date("nope"), eveningEtDec28)).toBeNaN();
+    expect(ageDaysET("September 29, 2026", eveningEtDec28) <= 90).toBe(false);
+  });
+});
 
 describe("isFutureDated", () => {
   it("holds a publish date that is after today (ET)", () => {
