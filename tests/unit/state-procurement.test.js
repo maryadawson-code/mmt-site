@@ -106,3 +106,26 @@ describe("entity lists", () => {
     expect(sp.listStateAgencies({}, { limit: 100, offset: 0 }, NOW).total_count).toBe(56);
   });
 });
+
+describe("solicitation search empty-result hint", () => {
+  it("says what is on file for the state, or which states have rows, and carries no hint when rows match", () => {
+    const rows = DATA.state_solicitations;
+    const byState = {};
+    for (const r of rows) (byState[r.state] = byState[r.state] || new Set()).add(r.status);
+    const found = Object.entries(byState).find(([, s]) => !s.has("open"));
+    if (found) {
+      const [code, statuses] = found;
+      const out = sp.searchSolicitations({ state: code, status: "open" }, PG, NOW);
+      if (!out._coverageGap) {
+        expect(out.total_count).toBe(0);
+        expect(out.hint.statuses_on_file).toEqual([...statuses].sort());
+        expect(out.hint.states_with_rows).toContain(code);
+        expect(out.hint.message).toContain(code);
+      }
+    }
+    const none = sp.searchSolicitations({ module: "zzz-no-such-module" }, PG, NOW);
+    expect(none.total_count).toBe(0);
+    expect(none.hint.states_with_rows.length).toBeGreaterThan(0);
+    expect(sp.searchSolicitations({}, PG, NOW).hint).toBeUndefined();
+  });
+});

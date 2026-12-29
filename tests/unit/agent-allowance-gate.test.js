@@ -113,7 +113,7 @@ function fakeDb({ monthBillable, audit = [] }) {
   return { from: (table) => {
     const b = {
       _lt: false,
-      select() { return b; }, gte() { return b; }, is() { return b; }, ilike() { return b; }, order() { return b; }, limit() { return b; }, update() { return b; },
+      select() { return b; }, gte() { return b; }, or() { return b; }, is() { return b; }, ilike() { return b; }, order() { return b; }, limit() { return b; }, update() { return b; },
       lt() { b._lt = true; return b; },
       eq() { return b; },
       insert(row) { if (table === "api_audit_log") audit.push(row); return Promise.resolve({ error: null }); },

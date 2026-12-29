@@ -111,9 +111,26 @@ function listContracts({ agency, status, classification, q, naics } = {}, paging
   if (classification) rows = rows.filter((r) => lc(r.classification).includes(lc(classification)));
   if (naics) rows = rows.filter((r) => String(r.naics || "").includes(String(naics)));
   if (q) rows = rows.filter((r) => lc(`${r.name} ${r.vendor} ${r.description}`).includes(lc(q)));
-  return envelope(rows.map((r) => serializeContract(r, now)), paging, now, contractsStamp(), {
+  const extra = {
     note: "MMT's hand-maintained Contract Tracker. retrieved_at is the row's last_verified; confidence reads stale past the tracker's 45-day standard, which means re-verify before relying on it, not that the row is wrong.",
-  });
+  };
+  if (rows.length === 0 && (agency || status || classification || q || naics)) extra.hint = contractsFilterHint();
+  return envelope(rows.map((r) => serializeContract(r, now)), paging, now, contractsStamp(), extra);
+}
+
+/**
+ * What an agent can retry with when a filtered tracker query comes back empty.
+ * One subscriber's agent hit nine empty answers in a week on agency strings
+ * the tracker does not use; an empty list with no values on file is a dead end.
+ */
+function contractsFilterHint() {
+  const distinct = (key) => [...new Set(contracts().map((r) => String(r[key] || "").trim()).filter(Boolean))].sort();
+  return {
+    message: "No tracker row matched these filters. agency, classification and q match as case-insensitive substrings; status and naics match as given. The values below are the ones on file: try a short agency string such as DHA, VA or CMS, or drop a filter.",
+    agencies: distinct("agency"),
+    statuses: distinct("status"),
+    classifications: distinct("classification"),
+  };
 }
 
 function getContract(slug, now) {

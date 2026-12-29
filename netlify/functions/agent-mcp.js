@@ -518,7 +518,8 @@ exports.handler = async (event) => {
   }
 
   // Metering: one audit row per tool call (tool, scope, status, records
-  // returned); a POST with no tool call audits once as the connection method.
+  // returned); a POST with no tool call audits once as the connection method,
+  // flagged protocol so the handshake is logged but never counted as a call.
   const method = !isBatch && payload && payload.method ? payload.method : "batch";
   const bodyOut = isBatch ? responses : (responses[0] || null);
   const bodyStr = bodyOut == null ? "" : JSON.stringify(bodyOut);
@@ -532,7 +533,7 @@ exports.handler = async (event) => {
   } else {
     await finalizeAudit(ctx, {
       statusCode: 200, responseBytes: Buffer.byteLength(bodyStr),
-      endpoint: `/api/mcp:${method}`, method: "POST", llmModel: null, tool: `/api/mcp:${method}`, scope: null,
+      endpoint: `/api/mcp:${method}`, method: "POST", llmModel: null, tool: `/api/mcp:${method}`, scope: null, protocol: true,
     });
   }
 

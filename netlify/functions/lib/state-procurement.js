@@ -160,10 +160,25 @@ function searchSolicitations({ state, module, status, posted_from, due_before } 
   if (status) rows = rows.filter((r) => r.status === status);
   if (posted_from) rows = rows.filter((r) => r.posted && r.posted >= String(posted_from));
   if (due_before) rows = rows.filter((r) => r.due && r.due <= String(due_before));
-  return envelope(rows.map((r) => contract(r, "state_solicitation", now)), paging, now, {
+  const extra = {
     coverage: sc.coverage,
     feed_status: "No live state portal feed yet. Rows are the notices MMT found and dated; an open status is only as current as retrieved_at.",
-  });
+  };
+  if (rows.length === 0) extra.hint = solicitationHint(sc.code);
+  return envelope(rows.map((r) => contract(r, "state_solicitation", now)), paging, now, extra);
+}
+
+/** Why a solicitation search came back empty, and what is on file instead. */
+function solicitationHint(code) {
+  const all = ds().state_solicitations;
+  const inState = code ? all.filter((r) => r.state === code) : all;
+  const statuses = [...new Set(inState.map((r) => r.status).filter(Boolean))].sort();
+  const states = [...new Set(all.map((r) => r.state))].sort();
+  let message;
+  if (code && inState.length) message = `${code} has ${inState.length} solicitation row(s) on file, none matching these filters. The statuses on file for the state are listed; drop the status, module or date filter to see them all.`;
+  else if (code) message = `No solicitation row on file for ${code} yet. The states with rows are listed; mmt_states_coverage says what else is on file for ${code}.`;
+  else message = "No solicitation row matched these filters. The states with rows and the statuses on file are listed.";
+  return { message, statuses_on_file: statuses, states_with_rows: states };
 }
 
 // ---- module landscape ------------------------------------------------------

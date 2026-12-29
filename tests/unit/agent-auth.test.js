@@ -14,7 +14,7 @@ let scenario;
 function fakeDb() {
   const make = (table) => {
     const b = {
-      select() { return b; }, eq() { return b; }, gte() { return b; }, is() { return b; },
+      select() { return b; }, eq() { return b; }, gte() { return b; }, or() { return b; }, is() { return b; },
       ilike() { return b; }, order() { return b; }, limit() { return b; }, update() { return b; },
       insert() { return Promise.resolve({ error: null }); },
       async single() {

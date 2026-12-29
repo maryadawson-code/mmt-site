@@ -31,7 +31,7 @@ function fakeDb(audit = []) {
   return { from: (table) => {
     const b = {
       _hash: null,
-      select() { return b; }, gte() { return b; }, is() { return b; }, ilike() { return b; }, order() { return b; }, limit() { return b; }, update() { return b; },
+      select() { return b; }, gte() { return b; }, or() { return b; }, is() { return b; }, ilike() { return b; }, order() { return b; }, limit() { return b; }, update() { return b; },
       eq(k, v) { if (k === "token_hash") b._hash = v; return b; },
       insert(row) { if (table === "api_audit_log") audit.push(row); return Promise.resolve({ error: null }); },
       async single() {

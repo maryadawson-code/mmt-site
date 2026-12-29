@@ -136,7 +136,11 @@ async function listRecommended(db, userId, paging) {
     { opportunity_id: r.opportunity_id, fit_score: Number(r.fit_score), rationale: r.rationale, scored_model: r.scored_model, scored_at: r.scored_at },
     { type: "member_data", retrievedAt: r.scored_at || null, asOf: r.scored_at || null, derived: "scored_model and scored_at (a nightly batch, never a live model call)" },
   ));
-  return envelope(rows, count ?? (offset + rows.length), limit, offset);
+  const out = envelope(rows, count ?? (offset + rows.length), limit, offset);
+  if (rows.length === 0 && offset === 0) {
+    out.note = "No recommendations yet. A nightly batch scores opportunities for each member with Agent Access, so a connection created today has rows tomorrow. Scores are personalized from the agencies and NAICS codes saved in the member's MMT preferences; with none saved they are generic fit scores.";
+  }
+  return out;
 }
 
 module.exports = { parsePaging, listOpportunities, getOpportunity, listTracker, listRecommended };

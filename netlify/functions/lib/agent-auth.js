@@ -122,17 +122,28 @@ function isUuid(s) {
   return typeof s === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 }
 
+/**
+ * MCP handshake rows (initialize, tools/list, notifications/*) are logged but
+ * never counted as calls: a connector such as Codex opens a fresh session for
+ * nearly every tool batch, three handshake rows per real call, which on
+ * 2026-12-23 tripped the per-minute limit for a paying member and would have
+ * used up three quarters of his allowance. Same rule as usage.isProtocolRow,
+ * written as a PostgREST filter: a REST row (tool null) or a tool row stays.
+ */
+const PROTOCOL_ROW_EXCLUSION = "tool.is.null,tool.not.like./api/mcp:*";
+
 /** Count audit rows for a token since `sinceIso` (rate + session windows). */
-async function countAudit(db, filter, sinceIso) {
+async function countAudit(db, filter, sinceIso, { excludeProtocol = false } = {}) {
   let q = db.from("api_audit_log").select("id", { count: "exact", head: true }).gte("created_at", sinceIso);
   for (const [k, v] of Object.entries(filter)) q = q.eq(k, v);
+  if (excludeProtocol) q = q.or(PROTOCOL_ROW_EXCLUSION);
   const { count } = await q;
   return count || 0;
 }
 
 /**
  * The month's billable calls for one agent: the same rows, the same rule
- * (status below 400), that the statement and the Stripe report count, so the
+ * (status below 400, not an MCP handshake row), that the statement and the Stripe report count, so the
  * gate, the statement and the bill cannot disagree. null when the count could
  * not be read: the gate then serves the call (a database blip never pauses a
  * paying customer) and says so in the log.
@@ -141,7 +152,7 @@ async function countBillableThisMonth(db, tokenId, now) {
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
   try {
     const { count, error } = await db.from("api_audit_log").select("id", { count: "exact", head: true })
-      .eq("token_id", tokenId).gte("created_at", monthStart).lt("status_code", 400);
+      .eq("token_id", tokenId).gte("created_at", monthStart).lt("status_code", 400).or(PROTOCOL_ROW_EXCLUSION);
     if (error) { console.error("agent-auth allowance gate count (serving the call):", error.message); return null; }
     return count || 0;
   } catch (e) {
@@ -303,7 +314,7 @@ async function authenticateAgent(event, requiredScope, dbOverride, gateDeps) {
   // 8. RATE LIMIT — per-key 60/min + 5k/day, global 1k/min
   const minAgo = new Date(now.getTime() - 60 * 1000).toISOString();
   const [perMin, perDay, globalMin, monthCalls] = await Promise.all([
-    countAudit(db, { token_id: token.id }, minAgo),
+    countAudit(db, { token_id: token.id }, minAgo, { excludeProtocol: true }), // a handshake burst is not a call burst
     countAudit(db, { token_id: token.id }, dayStart),
     countAudit(db, {}, minAgo),
     countBillableThisMonth(db, token.id, now),
@@ -368,9 +379,10 @@ async function insertAudit(db, row) {
  * Write the audit row + bump last_used_at + the call ledger, then fire any
  * allowance alert the month's count just crossed. Never throws.
  * tool: the MCP tool name or REST endpoint; scope: the scope the call needed;
+ * protocol: true for an MCP handshake row, which is logged but never counted as a call;
  * recordsReturned: rows in data[] (null when the response has no list).
  */
-async function finalizeAudit(ctx, { statusCode, responseBytes = 0, llmModel = null, costUsd = 0, cacheHit = false, endpoint, method = "GET", tool = null, scope = null, recordsReturned = null }) {
+async function finalizeAudit(ctx, { statusCode, responseBytes = 0, llmModel = null, costUsd = 0, cacheHit = false, endpoint, method = "GET", tool = null, scope = null, recordsReturned = null, protocol = false }) {
   const { db, token, userId, sessionId } = ctx;
   try {
     await db.from("api_tokens").update({ last_used_at: new Date().toISOString() }).eq("id", token.id);
@@ -387,9 +399,10 @@ async function finalizeAudit(ctx, { statusCode, responseBytes = 0, llmModel = nu
     if (!r.ok) console.error("finalizeAudit insert:", r.error && r.error.message);
   } catch (e) { console.error("finalizeAudit insert threw:", e.message); }
   // A call counts toward the month's allowance when it returned data (status
-  // below 400), whether or not it cost money: the same rule the statement and
-  // the Stripe report use, so the alert, the statement and the bill agree.
-  const billable = usage.isBillableStatus(statusCode);
+  // below 400) and was a real call, not an MCP handshake, whether or not it
+  // cost money: the same rule the statement and the Stripe report use, so the
+  // alert, the statement and the bill agree.
+  const billable = !protocol && usage.isBillableStatus(statusCode);
   let monthCalls = null;
   try { monthCalls = await bumpLedger(ctx, costUsd, billable); } catch (e) { console.error("ledger:", e.message); }
   if (billable && monthCalls != null) {
