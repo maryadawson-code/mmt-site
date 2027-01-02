@@ -39,7 +39,7 @@
     "pdf-parse": "~1.1.1",
     "pdfkit": "^0.18.0",
     "rss-parser": "^3.13.0",
-    "sharp": "^0.35.3",
+    "sharp": "^0.35.6",
     "stripe": "^22.0.0"
   },
   "devDependencies": {
